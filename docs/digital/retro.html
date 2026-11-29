@@ -1111,16 +1111,28 @@
     chainCtx.beginPath();
 
     if (modIdx === 0) {
-      // Drive waveshaper transfer curve
-      const drive = 1.0 + eff * (ch === 4 ? 10.0 : 5.5);
+      // Drive waveshaper transfer curve (matches WdRetro.h:240-271, 703-715)
+      const drive = Math.pow(10, (eff * 18.0) / 20.0);
+      const tubeB = ch === 1 ? 0.35 * Math.tanh((drive - 1.0) * 0.25) : 0.0;
       for (let i = 0; i <= 24; ++i) {
         const u = (i / 24) * 2 - 1;
-        let yv = Math.tanh(u * drive) / Math.tanh(drive);
-        if (ch === 1) yv = Math.tanh((u + 0.18 * eff) * drive) - Math.tanh(0.18 * eff * drive);
-        else if (ch === 3) yv = u >= 0 ? Math.tanh(u * drive * 1.4) : 0.45 * Math.tanh(u * drive * 0.7);
-        else if (ch === 4) yv = clamp(u * drive, -0.95, 0.95);
+        const ud = u * drive;
+        let yv;
+        if (ch === 1) {
+          const t = Math.tanh(ud);
+          yv = t + tubeB * t * t;
+        } else if (ch === 2) {
+          yv = ud / Math.sqrt(1.0 + ud * ud);
+        } else if (ch === 3) {
+          yv = clamp(ud, -1.0, 1.0);
+        } else if (ch === 4) {
+          const aud = Math.abs(ud);
+          yv = aud > 0.7 ? Math.sign(ud) * (0.7 + 0.3 * Math.tanh((aud - 0.7) / 0.3)) : ud;
+        } else {
+          yv = Math.tanh(ud);
+        }
         const px = vx0 + (i / 24) * vw;
-        const py = vyMid - clamp(yv, -1.1, 1.1) * vh * 0.78;
+        const py = vyMid - clamp(yv, -1.35, 1.35) * vh * 0.78;
         i ? chainCtx.lineTo(px, py) : chainCtx.moveTo(px, py);
       }
       chainCtx.stroke();
