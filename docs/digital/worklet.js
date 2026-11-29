@@ -6,8 +6,8 @@
 
 // on, shape, chan, freq, gain, q, slope,
 // dynOn, dynRange, dynAuto, dynThr, dynAtk, dynRel, detTrack, detFreq,
-// dynRatio, dynKnee, dynLink, satOn, satDrive, satModel, tsMode, tsAmount
-const BAND_STRIDE = 23;
+// dynRatio, dynKnee, dynLink, satOn, satDrive, satModel, tsMode, tsAmount, muted
+const BAND_STRIDE = 24;
 const MAX_BLOCK = 2048;
 
 function stubImports(module) {
@@ -68,7 +68,8 @@ class PrismWorklet extends AudioWorkletProcessor {
                                b[o + 7], b[o + 8], b[o + 9], b[o + 10],
                                b[o + 11], b[o + 12], b[o + 13], b[o + 14],
                                b[o + 15], b[o + 16], b[o + 17], b[o + 18],
-                               b[o + 19], b[o + 20], b[o + 21], b[o + 22]);
+                               b[o + 19], b[o + 20], b[o + 21], b[o + 22],
+                               b[o + 23]);
     }
     this.wasm.prism_apply();
   }

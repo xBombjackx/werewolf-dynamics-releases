@@ -14,19 +14,21 @@
     --line-hi: rgba(255, 255, 255, 0.16);
     --hover-bg:rgba(255, 255, 255, 0.06);
     --text:    #f2f5fa;
-    --label:   #8b96a8;
+    --label:   #95a0b2;
     --muted:   #586274;
     --well:    #06070a;
     --cream:   #f2f5fa;
 
     --accent:     #5b7fc7;
     --accent-lit: #8fb0ec;
+    --accent-ink: #8fb0ec;
     --accent-deep:#2d4c85;
 
     --sage:      #34d399;
     --sage-tint: rgba(52, 211, 153, 0.14);
     --sage-deep: #6ee7b7;
     --warn:      #f59e0b;
+    --warn-ink:  #f59e0b;
     --danger:    #f43f5e;
 
     --r-panel: 8px;
@@ -43,14 +45,16 @@
     --line-hi: rgba(242, 237, 228, 0.16);
     --hover-bg:rgba(242, 237, 228, 0.06);
     --text:    #f2ede4;
-    --label:   #9e978c;
+    --label:   #a69f94;
     --muted:   #666057;
     --well:    #090a0c;
     --cream:   #f2ede4;
+    --accent-ink: #8fb0ec;
     --accent-deep:#3b5d99;
     --sage:      #7a9171;
     --sage-tint: rgba(122, 145, 113, 0.18);
     --sage-deep: #b8cfb0;
+    --warn-ink:  #f59e0b;
   }
   :root[data-theme="japandi-light"] {
     --bg:      #e6e1d8;
@@ -61,14 +65,16 @@
     --line-hi: rgba(24, 25, 28, 0.22);
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
-    --label:   #635f58;
-    --muted:   #8c867c;
+    --label:   #4f4b44;
+    --muted:   #565149;
     --well:    #141518;
     --cream:   #f2ede4;
+    --accent-ink: #1a3b7a;
     --accent-deep:#2d4c85;
     --sage:      #4d6b47;
     --sage-tint: rgba(77, 107, 71, 0.16);
     --sage-deep: #2d4229;
+    --warn-ink:  #733b00;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -447,42 +453,68 @@
   .brow {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     height: 34px;
     overflow: hidden;
     padding: 4px 7px;
     border-radius: 5px;
     border: 1px solid var(--line);
-    background: var(--track);
+    background-color: var(--track);
     color: var(--text);
     cursor: pointer;
     text-align: left;
     min-width: 0;
     transition: background-color 0.1s, border-color 0.1s;
   }
-  .brow:hover { background: var(--panel-hi); border-color: var(--line-hi); }
-  .brow.sel { background: rgba(91, 127, 199, 0.2); border-color: var(--accent); }
+  .brow:hover { background-color: var(--panel-hi); border-color: var(--line-hi); }
+  .brow.sel { background-color: rgba(91, 127, 199, 0.2); border-color: var(--accent); }
+  .brow.muted { border-style: dashed; border-color: var(--line-hi); }
+  .brow.sel.muted { background-color: rgba(245, 158, 11, 0.14); border-color: var(--warn); }
+  .brow.muted .idx { opacity: 0.72; }
+  .brow.sel.muted .idx { opacity: 0.92; }
+  .brow.muted .hz, .brow.muted .bg .n { color: var(--text); opacity: 0.72; text-decoration: line-through; }
+  .brow.sel.muted .hz, .brow.sel.muted .bg .n { opacity: 0.92; }
   .brow .idx {
     flex: 0 0 19px;
     height: 19px;
     border-radius: 99px;
-    background: var(--panel-hi);
+    background-color: var(--panel-hi);
     border: 1px solid var(--line-hi);
     font: 700 10px/17px var(--font);
     text-align: center;
     color: var(--text);
   }
-  .brow.sel .idx { background: var(--accent); border-color: transparent; color: #ffffff; }
+  .brow.sel .idx { background-color: var(--accent-deep); border-color: transparent; color: #ffffff; }
   .brow .meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .brow .bf { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
   .brow .hz { font: 700 11px/1.1 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .brow .shape { font: 500 9.5px/1.1 var(--font); color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .brow .bs { display: flex; align-items: center; gap: 4px; font: 600 9px/1.1 var(--font); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brow .bs .dyn { color: var(--sage); font-weight: 700; }
-  .brow .bs .ext { color: var(--warn); font-weight: 700; }
-  .brow .bg { flex: 0 0 42px; width: 42px; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .brow .bg .n { font: 700 11px/1.05 var(--font); color: var(--accent-lit); }
-  .brow .bg .u { font: 600 8px/1 var(--font); color: var(--muted); min-height: 8px; }
+  .brow .bs { display: flex; align-items: center; gap: 4px; font: 600 9px/1.1 var(--font); color: var(--label); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brow .bs .dyn { color: var(--sage-deep, var(--sage)); font-weight: 700; }
+  .brow .bs .ext { color: var(--warn-ink, var(--warn)); font-weight: 700; }
+  .brow .bs .muted-tag { color: var(--warn-ink, var(--warn)); font-weight: 700; }
+  .brow .bg { flex: 0 0 38px; width: 38px; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .brow .bg .n { font: 700 11px/1.05 var(--font); color: var(--accent-ink, var(--accent-lit)); }
+  .brow .bg .u { font: 600 8px/1 var(--font); color: var(--label); min-height: 8px; }
+  .brow .bmute {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--label);
+    font: 700 9px/1 var(--font);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+  }
+  .brow .bmute:hover { border-color: var(--line-hi); color: var(--text); background-color: var(--hover-bg); }
+  .brow.sel .bmute { color: var(--text); }
+  .brow .bmute.on { background-color: var(--warn); border-color: transparent; color: #090a0c; }
 
   /* ── Tier 4: State-Independent Single-Tier Bottom Deck ─────────────────── */
   .deck {
@@ -509,14 +541,13 @@
   .rail-head {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
-    height: 24px;
+    gap: 4px 6px;
+    flex-wrap: wrap;
     min-height: 24px;
-    max-height: 24px;
-    overflow: hidden;
   }
-  .rail-range { font: 700 11.5px/1 var(--font); color: var(--text); white-space: nowrap; min-width: 118px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .rail-range { font: 700 11.5px/1 var(--font); color: var(--text); white-space: nowrap; min-width: 64px; max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
+  .rail-head .charset { flex-wrap: nowrap; flex: 0 0 auto; }
+  #returnLocalBtn { flex: 0 0 auto; max-width: 132px; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 18px; }
   .bandacts { gap: 4px; }
 
   #bandPanes {
@@ -865,8 +896,14 @@
     #bandPane { height: 78px; }
     #dynRow { height: 86px; align-content: center; overflow: hidden; }
   }
+  @media (max-width: 1220px) and (min-width: 881px) {
+    #chanLabel { display: none; }
+  }
   @media (max-width: 1120px) and (min-width: 881px) {
     .panel.mod { flex: 0 0 344px; }
+    .rail-head { gap: 4px; }
+    #chanLabel { display: none; }
+    .rail-head .pill.xs { padding: 0 5px; font-size: 9.5px; }
     .knobs { gap: 6px; }
     .charcol { gap: 2px; }
     #shape-group { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
@@ -997,6 +1034,7 @@
           <div class="fieldlabel" id="chanLabel" style="visibility:hidden">Channel</div>
           <div class="charset" id="chan-group" style="visibility:hidden" title="Stereo/L/R/Mid/Side target"></div>
           <div class="charset bandacts" id="bandActs" style="visibility:hidden">
+            <button class="pill xs warn" id="param_mute" title="Temporarily mute this band without losing its settings" aria-pressed="false">Mute</button>
             <button class="pill xs" id="param_dynon" title="Dynamic EQ band: gain rides input or Link sidechain">Dynamic</button>
             <button class="pill xs" id="param_listen" title="Solo this band">Listen</button>
             <button class="pill xs" id="removeBand" title="Remove selected band">Remove</button>
@@ -1097,6 +1135,7 @@
     danger:    cssVar('--danger')     || '#f43f5e',
     sage:      cssVar('--sage')       || '#34d399',
   };
+  let canMarkDirty = false;
   function applyTheme(theme) {
     const t = theme || 'studio';
     if (t === 'studio') document.documentElement.removeAttribute('data-theme');
@@ -1111,6 +1150,7 @@
     const sw = $('themeSwitcher');
     if (sw) sw.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
+    if (canMarkDirty) uiDirty = true;
   }
   {
     let saved = 'studio';
@@ -1197,6 +1237,7 @@
 
   const paramDefaults = {};
   let uiDirty = true, railDirty = true;
+  canMarkDirty = true;
   const sliders = {}, combos = {}, toggles = {};
   let activeTargetId = 0; // 0 = this local instance; >0 = focused peer instanceId
 
@@ -1415,6 +1456,7 @@
           setIfUnset(bandId(i, 'slope'), toNormR(RANGES.slope, b.slope || 12));
           setIfUnset(bandId(i, 'chan'), clamp((b.chan | 0) / 4, 0, 1));
           setIfUnset(bandId(i, 'dynon'), b.dyn ? 1 : 0);
+          setIfUnset(bandId(i, 'mute'), b.muted ? 1 : 0);
         }
       },
     };
@@ -1453,6 +1495,11 @@
   const SHAPE = { bell: 0, lowShelf: 1, highShelf: 2, notch: 3, lowCut: 4, highCut: 5, bandPass: 6, tilt: 7, allPass: 8, lowCutBrickwall: 9, highCutBrickwall: 10 };
   const usesGainY = s => s === SHAPE.bell || s === SHAPE.lowShelf || s === SHAPE.highShelf || s === SHAPE.tilt;
   const usesSlopeY = s => s === SHAPE.lowCut || s === SHAPE.highCut;
+  const muteOf = (b, trackId = activeTargetId) => {
+    if (!b) return false;
+    const t = tgFor(trackId, bandId(b.i, 'mute'));
+    return t ? !!t.getValue() : !!b.muted;
+  };
 
   // ---------------------------------------------------------- model state
   let resp = null;
@@ -1724,7 +1771,21 @@
     needle.setAttribute('transform', 'rotate(' + (-135 + n * 270).toFixed(2) + ' 28 28)');
   }
 
-  function bindSlider(el, id, fmt, onValueChange = null) {
+  const globalBindings = [];
+  const bandBindings = [];
+  function clearBindings(list) {
+    while (list.length) {
+      const { state, id } = list.pop();
+      if (state && state.valueChangedEvent && state.valueChangedEvent.removeListener && id != null) {
+        state.valueChangedEvent.removeListener(id);
+      }
+      if (state && state.customListenerId === id) {
+        state.customListenerId = null;
+      }
+    }
+  }
+
+  function bindSlider(el, id, fmt, onValueChange = null, bindings = null) {
     const slider = sl(id);
     if (!el || !slider) return;
 
@@ -1753,6 +1814,7 @@
     if (slider.customListenerId != null && slider.valueChangedEvent.removeListener)
       slider.valueChangedEvent.removeListener(slider.customListenerId);
     slider.customListenerId = slider.valueChangedEvent.addListener(updateDisplay);
+    if (Array.isArray(bindings)) bindings.push({ state: slider, id: slider.customListenerId });
     updateDisplay();
 
     el.addEventListener('dblclick', ev => {
@@ -1858,7 +1920,7 @@
     }
   }
 
-  function bindToggle(el, id, onValueChange = null) {
+  function bindToggle(el, id, onValueChange = null, bindings = null) {
     const t = tg(id);
     if (!el || !t) return;
     const newEl = el.cloneNode(true);
@@ -1874,6 +1936,7 @@
     if (t.customListenerId != null && t.valueChangedEvent.removeListener)
       t.valueChangedEvent.removeListener(t.customListenerId);
     t.customListenerId = t.valueChangedEvent.addListener(updateDisplay);
+    if (Array.isArray(bindings)) bindings.push({ state: t, id: t.customListenerId });
     updateDisplay();
 
     el.addEventListener('click', () => {
@@ -1895,7 +1958,7 @@
     return groupEl.querySelectorAll('button');
   }
 
-  function bindChoicePills(groupEl, id, choices, onChange = null) {
+  function bindChoicePills(groupEl, id, choices, onChange = null, bindings = null) {
     if (!groupEl) return;
     const buttons = mountPills(groupEl, choices);
 
@@ -1910,6 +1973,7 @@
       if (s.customListenerId != null && s.valueChangedEvent.removeListener)
         s.valueChangedEvent.removeListener(s.customListenerId);
       s.customListenerId = s.valueChangedEvent.addListener(updateDisplay);
+      if (Array.isArray(bindings)) bindings.push({ state: s, id: s.customListenerId });
     }
     updateDisplay();
 
@@ -2895,7 +2959,7 @@
         v = usesGainY(b.shape) ? fmtDb(b.gain)
           : usesSlopeY(b.shape) ? b.slope.toFixed(0) + ' dB/oct'
           : 'Q ' + b.q.toFixed(b.q < 1 ? 3 : 2);
-        k = (tm ? tm.name + ' · ' : '') + 'Band ' + (b.i + 1) + ' · ' + fmtHz(b.freq);
+        k = (tm ? tm.name + ' · ' : '') + 'Band ' + (b.i + 1) + ' · ' + fmtHz(b.freq) + (muteOf(b) ? ' · Muted' : '');
       }
     }
     const sig = k + '|' + v;
@@ -3129,10 +3193,13 @@
     setComboFor(tid, bandId(i, 'dynsc'), 1); // External
     const tgDyn = tgFor(tid, bandId(i, 'dynon'));
     if (tgDyn) tgDyn.setValue(true);
+    const tgMute = tgFor(tid, bandId(i, 'mute'));
+    if (tgMute) tgMute.setValue(false);
     const tgOn = tgFor(tid, bandId(i, 'on'));
     if (tgOn) tgOn.setValue(true);
 
     free.on = true;
+    free.muted = false;
     free.shape = SHAPE.bell;
     free.freq = clash.freqHz;
     free.gain = 0;
@@ -3178,7 +3245,8 @@
 
     if (isFocused) {
       for (const b of bands) {
-        if (!b.on || !b.curve) continue;
+        const isMuted = muteOf(b, t.id);
+        if (!b.on || isMuted || !b.curve) continue;
         const sel = b.i === selected, hot = sel || (hover.node === b.i && hover.trackId === t.id);
 
         if (b.dyn) {
@@ -3245,7 +3313,8 @@
     // Live dynamic ride trace (focused track)
     if (isFocused && t.rides) {
       for (const b of bands) {
-        if (!b.on || !b.dyn) continue;
+        const isMuted = muteOf(b, t.id);
+        if (!b.on || isMuted || !b.dyn) continue;
         const ride = t.rides[b.i] || 0;
         const rideAlpha = clamp((Math.abs(ride) - 0.05) / 0.30, 0, 1);
         if (rideAlpha <= 0.01) continue;
@@ -3280,13 +3349,16 @@
     ctx.textBaseline = 'middle';
     for (const b of bands) {
       if (!b.on) continue;
+      const isMuted = isFocused ? muteOf(b, t.id) : !!b.muted;
       const x = xOf(b.freq), y = nodeYVp(b, vpTop, vpH);
       const hot = hover.node === b.i && hover.trackId === t.id;
       if (isFocused) {
         const sel = b.i === selected;
         const dragging = sel && drag && !drag.pending && drag.trackId === t.id;
 
-        ctx.strokeStyle = sel || dragging ? COL.cream : ink(0.28);
+        ctx.strokeStyle = isMuted
+          ? (sel ? hexToRgba(COL.warn, 0.55) : ink(0.14))
+          : (sel || dragging ? COL.cream : ink(0.28));
         ctx.lineWidth = sel ? 1.3 : 1.0;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
@@ -3295,37 +3367,63 @@
         ctx.setLineDash([]);
 
         if (sel) {
-          const label = fmtHzShort(b.freq);
+          const label = fmtHzShort(b.freq) + (isMuted ? ' · M' : '');
           ctx.font = '700 9.5px ' + cssVar('--font');
           const tw = ctx.measureText(label).width + 12;
           const px = clamp(x - tw / 2, PAD.l + 4, right - tw - 4);
-          ctx.fillStyle = dragging ? tCol : COL.cream;
+          ctx.fillStyle = isMuted ? COL.warn : (dragging ? tCol : COL.cream);
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(px, vpTop + 4, tw, 17, 8);
           else ctx.rect(px, vpTop + 4, tw, 17);
           ctx.fill();
-          ctx.fillStyle = (dragging && !t.isSelf) ? '#090a0c' : dragging ? '#ffffff' : COL.well;
+          ctx.fillStyle = isMuted ? '#090a0c' : ((dragging && !t.isSelf) ? '#090a0c' : dragging ? '#ffffff' : COL.well);
           ctx.fillText(label, px + tw / 2, vpTop + 12.5);
         }
 
         const pw = sel ? 22 : hot ? 20 : 18;
         const ph = 18;
-        ctx.fillStyle = sel || dragging ? (t.isSelf && !isMulti ? COL.accent : tCol) : COL.cream;
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
-        else ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
-        ctx.fill();
+        if (isMuted) {
+          ctx.fillStyle = COL.well;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
+          else ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
+          ctx.fill();
+          ctx.save();
+          ctx.setLineDash([3, 2]);
+          ctx.strokeStyle = sel || dragging ? COL.warn : (hot ? hexToRgba(COL.warn, 0.85) : ink(0.48));
+          ctx.lineWidth = sel ? 1.8 : 1.3;
+          ctx.stroke();
+          ctx.restore();
+          if (b.dyn) {
+            ctx.fillStyle = sel ? hexToRgba(COL.warn, 0.75) : ink(0.45);
+            ctx.fillRect(x - pw / 2 + 4, y - ph / 2 + 2, pw - 8, 2);
+          }
+          ctx.fillStyle = sel || dragging ? COL.warn : (hot ? COL.cream : ink(0.65));
+          ctx.font = '700 10px ' + cssVar('--font');
+          ctx.fillText('' + (b.i + 1), x, y + 0.5);
+        } else {
+          ctx.fillStyle = sel || dragging ? (t.isSelf && !isMulti ? COL.accent : tCol) : COL.cream;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 9);
+          else ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
+          ctx.fill();
 
-        if (b.dyn) {
-          ctx.fillStyle = sel ? '#ffffff' : COL.well;
-          ctx.fillRect(x - pw / 2 + 4, y - ph / 2 + 2, pw - 8, 2);
+          if (b.dyn) {
+            ctx.fillStyle = sel ? '#ffffff' : COL.well;
+            ctx.fillRect(x - pw / 2 + 4, y - ph / 2 + 2, pw - 8, 2);
+          }
+          ctx.fillStyle = sel || dragging ? ((t.isSelf && !isMulti) ? '#ffffff' : '#090a0c') : COL.well;
+          ctx.font = '700 10px ' + cssVar('--font');
+          ctx.fillText('' + (b.i + 1), x, y + 0.5);
         }
-        ctx.fillStyle = sel || dragging ? ((t.isSelf && !isMulti) ? '#ffffff' : '#090a0c') : COL.well;
-        ctx.font = '700 10px ' + cssVar('--font');
-        ctx.fillText('' + (b.i + 1), x, y + 0.5);
       } else {
         const pw = hot ? 18 : 15;
         const ph = hot ? 18 : 15;
+        ctx.save();
+        if (isMuted) {
+          ctx.globalAlpha *= 0.45;
+          ctx.setLineDash([2, 2]);
+        }
         ctx.fillStyle = COL.well;
         ctx.strokeStyle = tCol;
         ctx.lineWidth = hot ? 2.0 : 1.5;
@@ -3337,6 +3435,7 @@
         ctx.fillStyle = tCol;
         ctx.font = '700 9px ' + cssVar('--font');
         ctx.fillText('' + (b.i + 1), x, y + 0.5);
+        ctx.restore();
       }
     }
     ctx.restore();
@@ -3826,6 +3925,7 @@
       bands: Array.from({ length: 24 }, (_, idx) => ({
         i: idx,
         on: !!(tgFor(0, bandId(idx, 'on'))?.getValue()),
+        muted: !!(tgFor(0, bandId(idx, 'mute'))?.getValue()),
         shape: comboIndexFor(0, bandId(idx, 'shape'), 11),
         freq: getRealFor(0, bandId(idx, 'freq'), RANGES.freq),
         gain: getRealFor(0, bandId(idx, 'gain'), RANGES.gain),
@@ -3856,9 +3956,11 @@
     setRealFor(targetTrackId, bandId(i, 'freq'), RANGES.freq, f);
     if (shape === SHAPE.bell) setRealFor(targetTrackId, bandId(i, 'gain'), RANGES.gain, g);
     setComboFor(targetTrackId, bandId(i, 'shape'), shape);
+    const mute = tgFor(targetTrackId, bandId(i, 'mute'));
+    if (mute) mute.setValue(false);
     const on = tgFor(targetTrackId, bandId(i, 'on'));
     if (on) on.setValue(true);
-    free.on = true; free.freq = f; free.shape = shape;
+    free.on = true; free.muted = false; free.freq = f; free.shape = shape;
     if (shape === SHAPE.bell) free.gain = g;
     selectBand(i);
     return i;
@@ -3880,9 +3982,12 @@
     if (!b) return;
     if (Math.round(getRealFor(targetTrackId, 'listen', RANGES.listen)) === i + 1)
       setRealFor(targetTrackId, 'listen', RANGES.listen, 0);
+    const mute = tgFor(targetTrackId, bandId(i, 'mute'));
+    if (mute) mute.setValue(false);
     const on = tgFor(targetTrackId, bandId(i, 'on'));
     if (on) on.setValue(false);
     b.on = false;
+    b.muted = false;
     if (targetTrackId === activeTargetId && selected === i) selected = -1;
     railDirty = uiDirty = true;
   }
@@ -4262,7 +4367,7 @@
 
     const dynOf = b => { const t = tg(bandId(b.i, 'dynon')); return t ? !!t.getValue() : !!b.dyn; };
     const extOf = b => comboIndex(bandId(b.i, 'dynsc'), 2) === 1;
-    const sig = activeTargetId + '#' + view.map(b => `${b.i}:${b.freq.toFixed(1)}:${b.gain.toFixed(2)}:${b.shape}:${b.slope.toFixed(0)}:${(b.q || 0).toFixed(3)}:${b.chan | 0}:${dynOf(b)}:${extOf(b)}:${b.i === selected}`)
+    const sig = activeTargetId + '#' + view.map(b => `${b.i}:${b.freq.toFixed(1)}:${b.gain.toFixed(2)}:${b.shape}:${b.slope.toFixed(0)}:${(b.q || 0).toFixed(3)}:${b.chan | 0}:${dynOf(b)}:${extOf(b)}:${muteOf(b)}:${b.i === selected}`)
                     .join('|') + '#' + blSortByFreq;
     if (sig === blSig) return;
     blSig = sig;
@@ -4299,6 +4404,7 @@
       const cut = usesSlopeY(b.shape);
       const isDyn = dynOf(b);
       const isExt = isDyn && extOf(b);
+      const isMuted = muteOf(b);
       const chan = b.chan | 0;
       const freqTxt = fmtHzList(b.freq);
       const shapeTxt = SHAPES[b.shape] || '?';
@@ -4307,11 +4413,12 @@
       const gainU = hasGain ? 'dB' : cut ? 'dB/oct' : '';
       const titleTxt = 'Band ' + (b.i + 1) + ' · ' + shapeTxt + ' · ' + fmtHz(b.freq)
         + (hasGain ? ' · ' + fmtDb(b.gain) : cut ? ' · ' + Math.round(b.slope) + ' dB/oct' : '')
-        + ' · ' + qTxt + (chan > 0 ? ' · ' + CHANS[chan] : '') + (isDyn ? ' · Dynamic' : '');
+        + ' · ' + qTxt + (chan > 0 ? ' · ' + CHANS[chan] : '') + (isDyn ? ' · Dynamic' : '')
+        + (isMuted ? ' · Muted' : '');
 
       if (canReuse) {
         const row = rowsEl.children[idxPos];
-        row.className = 'brow' + (b.i === selected ? ' sel' : '');
+        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isMuted ? ' muted' : '');
         row.setAttribute('aria-selected', b.i === selected ? 'true' : 'false');
         row.title = titleTxt;
         row._bandIdx = b.i;
@@ -4320,12 +4427,19 @@
         const bsEl = row.querySelector('.bs');
         const bgN = row.querySelector('.bg .n');
         const bgU = row.querySelector('.bg .u');
+        const mBtn = row.querySelector('.bmute');
         if (hzEl && hzEl.textContent !== freqTxt) hzEl.textContent = freqTxt;
         if (shEl && shEl.textContent !== shapeTxt) shEl.textContent = shapeTxt;
         if (bgN && bgN.textContent !== gainN) bgN.textContent = gainN;
         if (bgU && bgU.textContent !== gainU) bgU.textContent = gainU;
+        if (mBtn) {
+          mBtn.className = 'bmute' + (isMuted ? ' on' : '');
+          mBtn.title = (isMuted ? 'Unmute' : 'Mute') + ' Band ' + (b.i + 1);
+          mBtn.setAttribute('aria-label', mBtn.title);
+          mBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        }
         if (bsEl) {
-          const bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt;
+          const bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt + '|' + isMuted;
           if (bsEl.dataset.bsSig !== bsSig) {
             bsEl.dataset.bsSig = bsSig;
             bsEl.textContent = '';
@@ -4333,12 +4447,14 @@
             if (chan > 0 && CHANS[chan]) bsEl.append(mk('sep', '·'), mk('chan', CHANS[chan]));
             if (isDyn) bsEl.append(mk('sep', '·'), mk('dyn', 'DYN'));
             if (isExt) bsEl.append(mk('sep', '·'), mk('ext', 'EXT'));
+            if (isMuted) bsEl.append(mk('sep', '·'), mk('muted-tag', 'MUTED'));
           }
         }
       } else {
-        const row = document.createElement('button');
-        row.className = 'brow' + (b.i === selected ? ' sel' : '');
+        const row = document.createElement('div');
+        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isMuted ? ' muted' : '');
         row.setAttribute('role', 'option');
+        row.setAttribute('tabindex', '0');
         row.setAttribute('aria-selected', b.i === selected ? 'true' : 'false');
         row._bandIdx = b.i;
 
@@ -4349,19 +4465,46 @@
         bf.append(mk('hz', freqTxt), mk('shape', shapeTxt));
         const bs = document.createElement('div');
         bs.className = 'bs';
-        bs.dataset.bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt;
+        bs.dataset.bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt + '|' + isMuted;
         bs.appendChild(mk('q', qTxt));
         if (chan > 0 && CHANS[chan]) bs.append(mk('sep', '·'), mk('chan', CHANS[chan]));
         if (isDyn) bs.append(mk('sep', '·'), mk('dyn', 'DYN'));
         if (isExt) bs.append(mk('sep', '·'), mk('ext', 'EXT'));
+        if (isMuted) bs.append(mk('sep', '·'), mk('muted-tag', 'MUTED'));
         meta.append(bf, bs);
 
         const bg = mk('bg', '');
         bg.append(mk('n', gainN), mk('u', gainU));
 
-        row.append(idx, meta, bg);
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = 'bmute' + (isMuted ? ' on' : '');
+        mBtn.textContent = 'M';
+        mBtn.title = (isMuted ? 'Unmute' : 'Mute') + ' Band ' + (b.i + 1);
+        mBtn.setAttribute('aria-label', mBtn.title);
+        mBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        mBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          const idxBand = row._bandIdx;
+          const band = bandOf(idxBand, activeTargetId);
+          const t = tg(bandId(idxBand, 'mute'));
+          const next = t ? !t.getValue() : !(band && band.muted);
+          if (t) t.setValue(next);
+          if (band) band.muted = next;
+          blSig = '';
+          uiDirty = true;
+          railDirty = true;
+        });
+
+        row.append(idx, meta, bg, mBtn);
         row.title = titleTxt;
         row.addEventListener('click', () => selectBand(row._bandIdx));
+        row.addEventListener('keydown', ev => {
+          if (ev.target === row && (ev.key === 'Enter' || ev.key === ' ')) {
+            ev.preventDefault();
+            selectBand(row._bandIdx);
+          }
+        });
         rowsEl.appendChild(row);
       }
     }
@@ -4398,12 +4541,14 @@
   };
 
   function bindBandPane(i) {
+    clearBindings(bandBindings);
+    const targetSnap = activeTargetId;
     railBand = i;
-    railTarget = activeTargetId;
+    railTarget = targetSnap;
     lastAutoThrShown = -999;
-    const b = bandOf(i, activeTargetId);
+    const b = bandOf(i, targetSnap);
     const have = !!(b && b.on);
-    const tPrefix = activeTargetId ? (trackMeta(activeTargetId).name + ' · ') : '';
+    const tPrefix = targetSnap ? (trackMeta(targetSnap).name + ' · ') : '';
     showPiece('bandPane', have);
     showPiece('noBand', !have);
     showPiece('dynRow', false);
@@ -4412,46 +4557,67 @@
     $('bandActs').style.visibility = have ? 'visible' : 'hidden';
     if (!have) {
       $('bandTitle').textContent = tPrefix + 'No band selected';
+      const muteEl = $('param_mute');
+      if (muteEl) {
+        muteEl.classList.remove('on');
+        muteEl.setAttribute('aria-pressed', 'false');
+      }
       railDynOn = false;
       return;
     }
-    $('bandTitle').textContent = tPrefix + 'Band ' + (i + 1);
+    $('bandTitle').textContent = tPrefix + 'Band ' + (i + 1) + (muteOf(b) ? ' · Muted' : '');
 
-    bindChoicePills($('shape-group'), bandId(i, 'shape'), SHAPES);
-    bindChoicePills($('chan-group'), bandId(i, 'chan'), CHANS);
+    bindChoicePills($('shape-group'), bandId(i, 'shape'), SHAPES, null, bandBindings);
+    bindChoicePills($('chan-group'), bandId(i, 'chan'), CHANS, null, bandBindings);
 
-    bindSlider($('param_freq'), bandId(i, 'freq'), fmtHz);
-    bindSlider($('param_gain'), bandId(i, 'gain'), fmtDb);
-    bindSlider($('param_q'), bandId(i, 'q'), fmtQ);
-    bindSlider($('param_slope'), bandId(i, 'slope'), v => v.toFixed(1) + ' dB/oct');
+    bindSlider($('param_freq'), bandId(i, 'freq'), fmtHz, null, bandBindings);
+    bindSlider($('param_gain'), bandId(i, 'gain'), fmtDb, null, bandBindings);
+    bindSlider($('param_q'), bandId(i, 'q'), fmtQ, null, bandBindings);
+    bindSlider($('param_slope'), bandId(i, 'slope'), v => v.toFixed(1) + ' dB/oct', null, bandBindings);
+
+    bindToggle($('param_mute'), bandId(i, 'mute'), (v, el) => {
+      const band = bandOf(i, targetSnap);
+      if (band) band.muted = !!v;
+      if (targetSnap !== activeTargetId) return;
+      if (el) el.setAttribute('aria-pressed', v ? 'true' : 'false');
+      blSig = '';
+      uiDirty = true;
+      railDirty = true;
+    }, bandBindings);
+    if (!host) {
+      const mutedOn = !!b.muted;
+      $('param_mute').classList.toggle('on', mutedOn);
+      $('param_mute').setAttribute('aria-pressed', mutedOn ? 'true' : 'false');
+    }
 
     bindToggle($('param_dynon'), bandId(i, 'dynon'), v => {
+      if (targetSnap !== activeTargetId || railBand !== i) return;
       railDynOn = v;
       showPiece('dynRow', v);
-    });
+    }, bandBindings);
     if (!host) {
       railDynOn = !!b.dyn;
       showPiece('dynRow', railDynOn);
       $('param_dynon').classList.toggle('on', railDynOn);
     }
 
-    bindSlider($('param_dynrange'), bandId(i, 'dynrange'), fmtDb);
-    bindSlider($('param_dynratio'), bandId(i, 'dynratio'), v => v >= 19.95 ? 'Brick' : v.toFixed(1) + ':1');
-    bindSlider($('param_dynknee'), bandId(i, 'dynknee'), v => v.toFixed(1) + ' dB');
-    bindSlider($('param_dynthresh'), bandId(i, 'dynthresh'), fmtDb);
-    bindToggle($('param_dynauto'), bandId(i, 'dynauto'));
-    bindSlider($('param_dynatk'), bandId(i, 'dynatk'), fmtMs);
-    bindSlider($('param_dynrel'), bandId(i, 'dynrel'), fmtRel);
-    bindSlider($('param_dynscfreq'), bandId(i, 'dynscfreq'), fmtHz);
-    bindToggle($('param_dynscfreqtrack'), bandId(i, 'dynscfreqtrack'));
-    bindChoicePills($('dynsc-group'), bandId(i, 'dynsc'), ['Self', 'External']);
+    bindSlider($('param_dynrange'), bandId(i, 'dynrange'), fmtDb, null, bandBindings);
+    bindSlider($('param_dynratio'), bandId(i, 'dynratio'), v => v >= 19.95 ? 'Brick' : v.toFixed(1) + ':1', null, bandBindings);
+    bindSlider($('param_dynknee'), bandId(i, 'dynknee'), v => v.toFixed(1) + ' dB', null, bandBindings);
+    bindSlider($('param_dynthresh'), bandId(i, 'dynthresh'), fmtDb, null, bandBindings);
+    bindToggle($('param_dynauto'), bandId(i, 'dynauto'), null, bandBindings);
+    bindSlider($('param_dynatk'), bandId(i, 'dynatk'), fmtMs, null, bandBindings);
+    bindSlider($('param_dynrel'), bandId(i, 'dynrel'), fmtRel, null, bandBindings);
+    bindSlider($('param_dynscfreq'), bandId(i, 'dynscfreq'), fmtHz, null, bandBindings);
+    bindToggle($('param_dynscfreqtrack'), bandId(i, 'dynscfreqtrack'), null, bandBindings);
+    bindChoicePills($('dynsc-group'), bandId(i, 'dynsc'), ['Self', 'External'], null, bandBindings);
 
     $('param_dynthresh').addEventListener('pointerdown', () => {
-      const t = tg(bandId(i, 'dynauto'));
+      const t = tgFor(targetSnap, bandId(i, 'dynauto'));
       if (t && t.getValue()) t.setValue(false);
     }, true);
     $('param_dynscfreq').addEventListener('pointerdown', () => {
-      const t = tg(bandId(i, 'dynscfreqtrack'));
+      const t = tgFor(targetSnap, bandId(i, 'dynscfreqtrack'));
       if (t && t.getValue()) t.setValue(false);
     }, true);
   }
@@ -4464,6 +4630,15 @@
     uiDirty = true;
   });
   $('removeBand').addEventListener('click', () => removeBand(selected, activeTargetId));
+  if (!host) {
+    $('param_mute')?.addEventListener('click', () => {
+      const b = bandOf(selected, activeTargetId);
+      if (!b || !b.on) return;
+      b.muted = !b.muted;
+      blSig = '';
+      railDirty = uiDirty = true;
+    });
+  }
 
   function syncRail() {
     const b = bandOf(selected, activeTargetId);
@@ -4480,6 +4655,18 @@
     const b = bandOf(selected, activeTargetId);
     if (!b || !b.on || railBand !== selected || railTarget !== activeTargetId) return;
     const i = b.i;
+    const mutedOn = muteOf(b);
+    const muteBtn = $('param_mute');
+    if (muteBtn) {
+      muteBtn.classList.toggle('on', mutedOn);
+      muteBtn.setAttribute('aria-pressed', mutedOn ? 'true' : 'false');
+    }
+    const titleEl = $('bandTitle');
+    if (titleEl) {
+      const tPrefix = activeTargetId ? (trackMeta(activeTargetId).name + ' · ') : '';
+      const wantedTitle = tPrefix + 'Band ' + (i + 1) + (mutedOn ? ' · Muted' : '');
+      if (titleEl.textContent !== wantedTitle) titleEl.textContent = wantedTitle;
+    }
     const listenOn = Math.round(getReal('listen', RANGES.listen)) === i + 1;
     $('param_listen').classList.toggle('on', listenOn);
     if (!railDynOn) return;
@@ -4554,25 +4741,27 @@
 
   // ------------------------------------------------------------------- init
   function bindGlobalControls() {
-    bindSlider($('param_input'), 'input', fmtDb);
-    bindSlider($('param_output'), 'output', fmtDb);
-    bindSlider($('param_mix'), 'mix', v => Math.round(v) + '%');
-    bindSlider($('param_gainscale'), 'gainscale', v => Math.round(v) + '%');
+    clearBindings(globalBindings);
+    bindSlider($('param_input'), 'input', fmtDb, null, globalBindings);
+    bindSlider($('param_output'), 'output', fmtDb, null, globalBindings);
+    bindSlider($('param_mix'), 'mix', v => Math.round(v) + '%', null, globalBindings);
+    bindSlider($('param_gainscale'), 'gainscale', v => Math.round(v) + '%', null, globalBindings);
 
-    bindChoicePills($('mode-group'), 'channelmode', ['Stereo', 'L / R', 'M / S']);
-    bindChoicePills($('monitor-group'), 'listenchan', ['Off', 'L', 'R', 'Mid', 'Side']);
-    bindChoicePills($('lookahead-group'), 'lookahead', ['Off', '2 ms', '5 ms', '10 ms']);
-    bindChoicePills($('os-group'), 'oversampling', ['Off', '2x', '4x']);
+    bindChoicePills($('mode-group'), 'channelmode', ['Stereo', 'L / R', 'M / S'], null, globalBindings);
+    bindChoicePills($('monitor-group'), 'listenchan', ['Off', 'L', 'R', 'Mid', 'Side'], null, globalBindings);
+    bindChoicePills($('lookahead-group'), 'lookahead', ['Off', '2 ms', '5 ms', '10 ms'], null, globalBindings);
+    bindChoicePills($('os-group'), 'oversampling', ['Off', '2x', '4x'], null, globalBindings);
 
-    bindToggle($('param_autogain'), 'autogain');
-    bindToggle($('param_delta'), 'delta');
+    bindToggle($('param_autogain'), 'autogain', null, globalBindings);
+    bindToggle($('param_delta'), 'delta', null, globalBindings);
     bindToggle($('param_power'), 'power', (v, el) => {
       const txt = el ? el.querySelector('#powerText') : $('powerText');
       if (txt) txt.textContent = v ? 'Engaged' : 'Bypassed';
-    });
+    }, globalBindings);
   }
 
   function rebindAllControlsForTarget() {
+    clearBindings(bandBindings);
     bindGlobalControls();
     railBand = -2;
     railTarget = -1;
@@ -4806,7 +4995,7 @@
     }
     resp = { sampleRate: 48000, freqs, total,
              bands: Array.from({ length: 24 }, (_, i) => ({
-               i, on: i < 6, shape: 0,
+               i, on: i < 6, muted: false, shape: 0,
                freq: [60, 180, 520, 1800, 4200, 11000][i] || 1000,
                gain: [4.5, -3.5, 2.5, -5.0, -7.5, 3.0][i] || 0,
                q: 1.2, slope: 12, chan: 0, dyn: i === 3,

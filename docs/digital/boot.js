@@ -114,22 +114,30 @@
     'Mud Cleanup':         { b1on: true, b1shape: 4, b1freq: 70, b2on: true, b2shape: 0, b2freq: 260, b2gain: -4.0, b2q: 2.2 },
   };
   const buildWebPresetState = () => ({
-    current: activePresetName,
+    presets: [
+      { name: 'Init', factory: true },
+      ...Object.keys(WEB_FACTORY_PRESETS).map(n => ({ name: n, factory: true })),
+    ],
+    currentPreset: activePresetName,
     activeSlot: 0,
     canUndo: false,
     canRedo: false,
     morphX: 0,
     morphY: 0,
-    lockedIds: [],
-    factory: Object.keys(WEB_FACTORY_PRESETS),
-    user: [],
+    locks: [],
   });
   const resetWebDefaults = () => {
     for (const id of values.keys()) {
-      if (toggleStates[id]) values.set(id, toggleDefault(id));
-      else if (comboStates[id]) values.set(id, 0);
-      else values.set(id, sliderDefault(id));
-      fire(id);
+      if (toggleStates[id]) toggleStates[id].setValue(toggleDefault(id));
+      else if (comboStates[id]) comboStates[id].setChoiceIndex(0);
+      else if (sliderStates[id]) sliderStates[id].setNormalisedValue(sliderDefault(id));
+      else {
+        const suf = suffixOf(id);
+        if (CHOICES[suf]) values.set(id, 0);
+        else if (RANGES[suf]) values.set(id, sliderDefault(id));
+        else values.set(id, toggleDefault(id));
+        fire(id);
+      }
     }
   };
 
@@ -216,24 +224,41 @@
       };
       if (name === 'wdGetPresetState') return async () => buildWebPresetState();
       if (name === 'wdLoadPreset') return async (presetName) => {
-        resetWebDefaults();
-        const spec = WEB_FACTORY_PRESETS[presetName];
-        if (spec) {
-          for (const [pid, pval] of Object.entries(spec)) {
-            if (toggleStates[pid]) toggleStates[pid].setValue(!!pval);
-            else if (comboStates[pid]) comboStates[pid].setChoiceIndex(Math.round(pval));
-            else if (sliderStates[pid]) {
-              const r = RANGES[suffixOf(pid)] || { min: 0, max: 1 };
-              sliderStates[pid].setNormalisedValue(toNorm(r, pval));
-            }
-          }
-          activePresetName = presetName;
-        } else {
+        const req = typeof presetName === 'string' ? presetName.trim() : '';
+        if (req === 'Init' || req === 'Default') {
+          resetWebDefaults();
           activePresetName = 'Init';
+          scheduleSync();
+          return { ok: true, state: buildWebPresetState() };
         }
+        const spec = Object.prototype.hasOwnProperty.call(WEB_FACTORY_PRESETS, req)
+          ? WEB_FACTORY_PRESETS[req] : null;
+        if (!spec) {
+          return { ok: false, state: buildWebPresetState() };
+        }
+        resetWebDefaults();
+        for (const [pid, pval] of Object.entries(spec)) {
+          const suf = suffixOf(pid);
+          if (typeof pval === 'boolean' || toggleStates[pid]) {
+            host.toggleState(pid).setValue(!!pval);
+          } else if (CHOICES[suf] || comboStates[pid]) {
+            host.comboState(pid).setChoiceIndex(Math.round(pval));
+          } else {
+            const r = RANGES[suf] || { min: 0, max: 1 };
+            host.sliderState(pid).setNormalisedValue(toNorm(r, pval));
+          }
+        }
+        activePresetName = req;
         scheduleSync();
-        return buildWebPresetState();
+        return { ok: true, state: buildWebPresetState() };
       };
+      if (name === 'wdSavePreset' || name === 'wdDeletePreset'
+          || name === 'wdSelectSlot' || name === 'wdCopySlot'
+          || name === 'wdSetMorphXY' || name === 'wdEndMorphXY'
+          || name === 'wdSetParamLock' || name === 'wdClearLocks'
+          || name === 'wdUndo' || name === 'wdRedo') {
+        return async () => ({ ok: false, state: buildWebPresetState() });
+      }
       return async () => {};
     },
   };
@@ -258,7 +283,7 @@
   const boolVal = id => (values.get(id) ?? toggleDefault(id)) ? 1 : 0;
   const bandId = (i, s) => 'b' + (i + 1) + s;
 
-  const BAND_STRIDE = 23;
+  const BAND_STRIDE = 24;
   function snapshot() {
     const globals = new Float64Array([
       real('input', RANGES.input),
@@ -298,6 +323,7 @@
       bands[o + 20] = comboIdx(bandId(i, 'satmodel'), 3);
       bands[o + 21] = comboIdx(bandId(i, 'tsmode'), 3);
       bands[o + 22] = real(bandId(i, 'tsamount'), RANGES.tsamount);
+      bands[o + 23] = boolVal(bandId(i, 'mute'));
     }
     return { globals, bands };
   }
@@ -353,7 +379,8 @@
                                b[o + 7], b[o + 8], b[o + 9], b[o + 10],
                                b[o + 11], b[o + 12], b[o + 13], b[o + 14],
                                b[o + 15], b[o + 16], b[o + 17], b[o + 18],
-                               b[o + 19], b[o + 20], b[o + 21], b[o + 22]);
+                               b[o + 19], b[o + 20], b[o + 21], b[o + 22],
+                               b[o + 23]);
     }
     resp.wasm.prism_apply();
   }
@@ -376,7 +403,7 @@
     const enabled = [];
     for (let i = 0; i < 24; i++) {
       const o = i * BAND_STRIDE;
-      if (!snap.bands[o]) continue;
+      if (!snap.bands[o] || snap.bands[o + 23]) continue;
       enabled.push(i);
       const centre = snap.bands[o + 3];
       const q = Math.max(0.025, snap.bands[o + 5]);
@@ -402,6 +429,7 @@
       const band = {
         i,
         on: !!snap.bands[o],
+        muted: !!snap.bands[o + 23],
         shape: snap.bands[o + 1],
         freq: snap.bands[o + 3],
         gain: snap.bands[o + 4],
@@ -410,7 +438,7 @@
         chan: snap.bands[o + 2],
         dyn: !!(values.get(bandId(i, 'dynon'))),
       };
-      if (band.on)
+      if (band.on && !band.muted)
         band.curve = freqs.map(f => resp.wasm.prism_band_response_db(i, f));
       bands.push(band);
     }
