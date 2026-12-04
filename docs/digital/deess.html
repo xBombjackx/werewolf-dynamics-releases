@@ -49,25 +49,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Caprasimo", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#8d3d84;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -77,7 +59,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#77326f;
@@ -390,7 +372,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -493,7 +475,7 @@
   }
   .spec-legend .sw { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
   .spec-legend .sw.in { background: rgba(242, 245, 250, 0.50); }
-  :root[data-theme="japandi-light"] .spec-legend .sw.in { background: rgba(24, 25, 28, 0.45); }
+  :root[data-theme="light"] .spec-legend .sw.in { background: rgba(24, 25, 28, 0.45); }
   .spec-legend .lg-item.key {
     color: #38bdf8;
     background: rgba(56, 189, 248, 0.12);
@@ -506,12 +488,12 @@
   .spec-legend .lg-item.key.idle { opacity: 0.65; }
   .spec-legend .lg-item.key span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .spec-legend .sw.key { background: #38bdf8; }
-  :root[data-theme="japandi-light"] .spec-legend .lg-item.key {
+  :root[data-theme="light"] .spec-legend .lg-item.key {
     color: #0284c7;
     background: rgba(2, 132, 199, 0.12);
     border-color: rgba(2, 132, 199, 0.30);
   }
-  :root[data-theme="japandi-light"] .spec-legend .sw.key { background: #0284c7; }
+  :root[data-theme="light"] .spec-legend .sw.key { background: #0284c7; }
 
   .sc-hint {
     font: 600 10.5px/1 var(--font);
@@ -520,7 +502,7 @@
   }
   .sc-hint[hidden] { display: none; }
   .sc-hint.warn { color: #f59e0b; }
-  :root[data-theme="japandi-light"] .sc-hint.warn { color: #b45309; }
+  :root[data-theme="light"] .sc-hint.warn { color: #b45309; }
 
   @media (max-width: 860px) {
     header { padding: 0 10px; gap: 7px; }
@@ -558,9 +540,8 @@
     <div class="spacer"></div>
     <div class="stat narrow-hide"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep narrow-hide"></div>
     <div id="buildTag" class="narrow-hide">—</div>
@@ -621,11 +602,11 @@
         </div>
 
         <div class="knobs-row">
-          <div class="knob" id="param_freq" data-label="Frequency" title="Centre of the sibilance band the detector listens to."></div>
+          <div class="knob" id="param_freq" data-label="Frequency" title="Center of the sibilance band the detector listens to."></div>
           <div class="knob" id="param_width" data-label="Width" title="How wide the detection band is, in octaves. Ignored in Highpass mode."></div>
           <div class="knob-stack">
-            <div class="knob" id="param_threshold" data-label="Threshold" title="Detector level above which reduction starts. With Auto threshold on, the base follows the programme level and this knob becomes an offset from it: 0 dB is the tracked level, negative de-esses harder, positive backs off."></div>
-            <button class="pill sm" id="param_autoThreshold" title="Threshold tracks the programme level, so quiet and loud passages de-ess alike.">Auto threshold</button>
+            <div class="knob" id="param_threshold" data-label="Threshold" title="Detector level above which reduction starts. With Auto threshold on, the base follows the program level and this knob becomes an offset from it: 0 dB is the tracked level, negative de-esses harder, positive backs off."></div>
+            <button class="pill sm" id="param_autoThreshold" title="Threshold tracks the program level, so quiet and loud passages de-ess alike.">Auto threshold</button>
           </div>
         </div>
 
@@ -676,7 +657,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
 
-  // Canvas 2D silently rejects 'var(--x)' colour strings, so the theme is
+  // Canvas 2D silently rejects 'var(--x)' color strings, so the theme is
   // resolved to literals once and the wells draw from these.
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const COL = {
@@ -684,15 +665,15 @@
     accentLit: cssVar('--accent-lit') || '#dd90da',
     well:      cssVar('--well')       || '#06070a',
     cream:     cssVar('--cream')      || '#f2f5fa',
-    theme:     'studio',
+    theme:     'dark',
   };
   let drawSpectrumFn = null;
   let drawReductionFn = null;
   function applyTheme(theme) {
-    const t = theme || 'studio';
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
     COL.theme = t;
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -708,8 +689,8 @@
     if (drawReductionFn) drawReductionFn();
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -1247,7 +1228,7 @@
       ctx.setLineDash([]);
     }
 
-    // Centre handle
+    // Center handle
     const x = freqToX(currentFreq);
     ctx.strokeStyle = ink(dragMode === 'center' ? 0.85 : 0.5);
     ctx.lineWidth = 1.5;

@@ -6,8 +6,12 @@
 
 // on, shape, chan, freq, gain, q, slope,
 // dynOn, dynRange, dynAuto, dynThr, dynAtk, dynRel, detTrack, detFreq,
-// dynRatio, dynKnee, dynLink, satOn, satDrive, satModel, tsMode, tsAmount, muted
-const BAND_STRIDE = 24;
+// dynRatio, dynKnee, dynLink, satOn, satDrive, satModel, tsMode, tsAmount,
+// spectralOn, spectralDensity, spectralRange, spectralThreshold,
+// spectralAttack, spectralRelease, spectralTilt, spectralCoupling,
+// spectralMode, spectralSense,
+// mode, splitAmount, splitBias, splitTilt, liftThresh, muted
+const BAND_STRIDE = 39;
 const MAX_BLOCK = 2048;
 
 function stubImports(module) {
@@ -27,6 +31,7 @@ class PrismWorklet extends AudioWorkletProcessor {
     this.ready = false;
     this.pending = [];
     this.meterCountdown = 0;
+    this.wasSpecActive = false;
     this.port.onmessage = e => this.handle(e.data);
 
     const module = options.processorOptions.module;
@@ -38,6 +43,7 @@ class PrismWorklet extends AudioWorkletProcessor {
       this.inR = this.wasm.prism_in(1) >> 2;
       this.preL = this.wasm.prism_pre(0) >> 2;
       this.preR = this.wasm.prism_pre(1) >> 2;
+      this.specGrOffset = this.wasm.prism_spectral_gr_buf() >> 2;
       for (const msg of this.pending) this.apply(msg);
       this.pending.length = 0;
       this.ready = true;
@@ -69,7 +75,11 @@ class PrismWorklet extends AudioWorkletProcessor {
                                b[o + 11], b[o + 12], b[o + 13], b[o + 14],
                                b[o + 15], b[o + 16], b[o + 17], b[o + 18],
                                b[o + 19], b[o + 20], b[o + 21], b[o + 22],
-                               b[o + 23]);
+                               b[o + 38]);
+      this.wasm.prism_set_band_spectral(i, b[o + 23], b[o + 24], b[o + 25],
+                                        b[o + 26], b[o + 27], b[o + 28], b[o + 29],
+                                        b[o + 30], b[o + 31], b[o + 32]);
+      this.wasm.prism_set_band_mode(i, b[o + 33], b[o + 34], b[o + 35], b[o + 36], b[o + 37]);
     }
     this.wasm.prism_apply();
   }
@@ -118,13 +128,30 @@ class PrismWorklet extends AudioWorkletProcessor {
         dets[b] = this.wasm.prism_band_det_db(b);
         thrs[b] = this.wasm.prism_band_thr_db(b);
       }
-      this.port.postMessage({
+      const specActive = this.wasm.prism_has_active_spectral() !== 0;
+      const payload = {
         type: 'meters',
         in: this.wasm.prism_input_db(),
         out: this.wasm.prism_output_db(),
         ag: this.wasm.prism_autogain_db(),
         rides, dets, thrs,
-      });
+      };
+      if (specActive || this.wasSpecActive) {
+        const spectralBandGr = new Array(24);
+        for (let b = 0; b < 24; b++)
+          spectralBandGr[b] = this.wasm.prism_band_spectral_gr_db(b);
+        payload.spectralActive = specActive;
+        payload.spectralBandGr = spectralBandGr;
+        if (specActive) {
+          this.wasm.prism_compute_spectral_gr_curve();
+          this.refreshViews();
+          payload.spectralGr = Array.from(this.f32.subarray(this.specGrOffset, this.specGrOffset + 240));
+        } else {
+          payload.spectralGr = null;
+        }
+      }
+      this.wasSpecActive = specActive;
+      this.port.postMessage(payload);
     }
     return true;
   }

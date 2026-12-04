@@ -45,25 +45,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#286c84;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -73,7 +55,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#1f5a6e;
@@ -302,6 +284,19 @@
 
   .lfoset { display: none; }
   .lfoset.active { display: contents; }
+  #xlfoSyncDivSelect {
+    height: 28px;
+    padding: 0 7px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: var(--track);
+    color: var(--text);
+    font: 600 11.5px/1 var(--font);
+    cursor: pointer;
+    outline: none;
+  }
+  #xlfoSyncDivSelect option { background: var(--panel); color: var(--text); }
+  #xlfoSyncDivSelect:disabled { opacity: 0.45; cursor: default; }
   .matrix { display: none; flex-direction: column; gap: 6px; max-height: 168px; overflow-y: auto; padding-top: 6px; }
   .slot {
     display: flex; align-items: center; gap: 8px;
@@ -425,7 +420,7 @@
     background: rgba(56, 189, 248, 0.24);
     filter: none;
   }
-  :root[data-theme="japandi-light"] .pill.ext-key.on {
+  :root[data-theme="light"] .pill.ext-key.on {
     border-color: rgba(2, 132, 199, 0.45);
     background: rgba(2, 132, 199, 0.14);
     color: #0284c7;
@@ -504,7 +499,7 @@
   .knob input.v-edit {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -603,9 +598,8 @@
     <button class="pill sm header-audition-pill" id="param_delta" title="Monitor only what the delay is adding — the taps and feedback on their own, without the dry signal.">Delta</button>
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">&mdash;</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div id="buildTag">&mdash;</div>
   </header>
@@ -769,21 +763,31 @@
           <span class="lfoset active" data-lfo="1">
             <div class="knob sm" id="param_xlfo1rate" data-label="Rate" data-size="38" title="How fast LFO 1 cycles. On its own it does nothing until a slot points it at a control."></div>
             <div class="knob sm" id="param_xlfo1phase" data-label="Phase" data-size="38" title="Where in its cycle LFO 1 starts. Offset two LFOs so they don't move in lockstep."></div>
-            <div class="knob sm" id="param_xlfo1snap" data-label="Snap" data-size="38" title="Quantise LFO 1 into steps instead of a smooth sweep."></div>
+            <div class="knob sm" id="param_xlfo1snap" data-label="Snap" data-size="38" title="Quantize LFO 1 into steps instead of a smooth sweep."></div>
             <button class="pill sm" id="param_xlfo1balance" title="Bipolar: LFO 1 swings both above and below center.">Bipolar</button>
           </span>
           <span class="lfoset" data-lfo="2">
             <div class="knob sm" id="param_xlfo2rate" data-label="Rate" data-size="38" title="How fast LFO 2 cycles."></div>
             <div class="knob sm" id="param_xlfo2phase" data-label="Phase" data-size="38" title="Where in its cycle LFO 2 starts."></div>
-            <div class="knob sm" id="param_xlfo2snap" data-label="Snap" data-size="38" title="Quantise LFO 2 into steps."></div>
+            <div class="knob sm" id="param_xlfo2snap" data-label="Snap" data-size="38" title="Quantize LFO 2 into steps."></div>
             <button class="pill sm" id="param_xlfo2balance" title="Bipolar: LFO 2 swings both above and below center.">Bipolar</button>
           </span>
           <span class="lfoset" data-lfo="3">
             <div class="knob sm" id="param_xlfo3rate" data-label="Rate" data-size="38" title="How fast LFO 3 cycles."></div>
             <div class="knob sm" id="param_xlfo3phase" data-label="Phase" data-size="38" title="Where in its cycle LFO 3 starts."></div>
-            <div class="knob sm" id="param_xlfo3snap" data-label="Snap" data-size="38" title="Quantise LFO 3 into steps."></div>
+            <div class="knob sm" id="param_xlfo3snap" data-label="Snap" data-size="38" title="Quantize LFO 3 into steps."></div>
             <button class="pill sm" id="param_xlfo3balance" title="Bipolar: LFO 3 swings both above and below center.">Bipolar</button>
           </span>
+          <button class="pill sm on" id="xlfoSyncBtn" title="Lock this LFO's pattern to the host tempo.">Sync</button>
+          <select id="xlfoSyncDivSelect" title="Tempo-synced pattern cycle length.">
+            <option value="0.25">1/16</option>
+            <option value="0.5">1/8</option>
+            <option value="1" selected>1/4</option>
+            <option value="2">1/2</option>
+            <option value="4">1 bar</option>
+            <option value="8">2 bars</option>
+            <option value="16">4 bars</option>
+          </select>
           <div class="vsep"></div>
           <button class="pill sm ext-key" id="btn_followerExtSc" title="Key the Modulation Envelope Follower from the External sidechain (WD Beacon or Host Sidechain Bus 1) instead of main input.">Env Key: Int</button>
           <div class="routes" id="routeChips"></div>
@@ -854,9 +858,9 @@
   };
   let uiReady = false;
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.accentDeep = cssVar('--accent-deep') || COL.accentDeep;
@@ -872,8 +876,8 @@
     if (uiReady) { drawTime(); drawLoop(); drawXlfoCurve(); }
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -1080,8 +1084,8 @@
   for (let i = 0; i < 3; ++i) {
     const steps = [];
     for (let step = 0; step < 32; ++step)
-      steps.push({ index: step, value: 0.5 - 0.5 * Math.cos(2 * Math.PI * ((step + 1) / 16)), glide: 100.0, slope: 0.0 });
-    xlfosState.push({ index: i, numSteps: 16, isSynced: false, syncRateBeats: 1.0, retriggerMode: 0, steps });
+      steps.push({ index: step, value: step % 2 === 0 ? 0.0 : 1.0, glide: 100.0, slope: 0.0 });
+    xlfosState.push({ index: i, numSteps: 4, isSynced: true, syncRateBeats: 1.0, retriggerMode: 1, steps });
   }
 
   const SRC_META = {
@@ -1487,7 +1491,7 @@
     const { taps, feedback } = readTaps();
     const tapText = (k) => {
       const t = taps[k];
-      const where = t.pan === 0 ? 'centre' : (t.pan < 0 ? 'left ' + Math.abs(Math.round(t.pan)) : 'right ' + Math.round(t.pan));
+      const where = t.pan === 0 ? 'center' : (t.pan < 0 ? 'left ' + Math.abs(Math.round(t.pan)) : 'right ' + Math.round(t.pan));
       return (t.sync ? SYNC_DIVS[t.div] + ' synced' : fmtMsShort(t.time)) + ' · ' + where;
     };
     switch (p) {
@@ -1526,6 +1530,32 @@
 
   // ------------------------------------------------------------- modulation
   let currentXlfoIdx = 0;
+  function nearestSyncDivOption(beats) {
+    const sel = $('xlfoSyncDivSelect');
+    if (!sel || !sel.options.length) return String(beats || 1);
+    const target = Number(beats) || 1;
+    let bestVal = sel.options[0].value;
+    let bestDiff = Math.abs(parseFloat(bestVal) - target);
+    for (let i = 1; i < sel.options.length; ++i) {
+      const diff = Math.abs(parseFloat(sel.options[i].value) - target);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestVal = sel.options[i].value;
+      }
+    }
+    return bestVal;
+  }
+  function syncXlfoMetaUI() {
+    const xlfo = xlfosState[currentXlfoIdx];
+    if (!xlfo) return;
+    const syncBtn = $('xlfoSyncBtn');
+    if (syncBtn) syncBtn.classList.toggle('on', !!xlfo.isSynced);
+    const syncDivSel = $('xlfoSyncDivSelect');
+    if (syncDivSel) {
+      syncDivSel.value = nearestSyncDivOption(xlfo.syncRateBeats);
+      syncDivSel.disabled = !xlfo.isSynced;
+    }
+  }
   const xlfoTabs = document.querySelectorAll('#xlfo-tabs button');
   function selectXlfoTab(idx) {
     currentXlfoIdx = clamp(idx, 0, 2);
@@ -1535,6 +1565,7 @@
     document.querySelectorAll('#sourceBar .wd-src-pill').forEach(p => {
       p.classList.toggle('on', parseInt(p.dataset.sourceId, 10) === currentXlfoIdx);
     });
+    syncXlfoMetaUI();
     drawXlfoCurve();
   }
 
@@ -1620,12 +1651,13 @@
     trace(0, Math.round(xW));
 
     const phase = liveXlfoPhases[currentXlfoIdx];
-    if (typeof phase === 'number' && phase > 0) {
-      const px = clamp(Math.round(phase * xW), 0, xW);
+    if (Number.isFinite(phase)) {
+      const phNorm = ((phase % 1) + 1) % 1;
+      const px = clamp(Math.round(phNorm * xW), 0, xW);
       xCtx.lineWidth = 2.8;
       xCtx.strokeStyle = ink(0.92);
       trace(0, px);
-      const tipY = xYFor(xPatternAt(xlfo, clamp(phase, 0, 0.999999)));
+      const tipY = xYFor(xPatternAt(xlfo, clamp(phNorm, 0, 0.999999)));
       xCtx.fillStyle = COL.cream;
       xCtx.beginPath();
       xCtx.arc(px, tipY, 3.2, 0, Math.PI * 2);
@@ -1730,9 +1762,13 @@
   function applyXlfoPreset(presetName) {
     const xlfo = xlfosState[currentXlfoIdx];
     if (!xlfo || !window.WDKit || !WDKit.buildXlfoPresetSteps) return;
-    const numSteps = xlfo.numSteps || 16;
-    const built = WDKit.buildXlfoPresetSteps(presetName, numSteps);
+    const prevSteps = xlfo.numSteps || 4;
+    const built = WDKit.buildXlfoPresetSteps(presetName, prevSteps);
     const steps = Array.isArray(built) ? built : (built && built.steps ? built.steps : []);
+    const numSteps = (built && typeof built.numSteps === 'number' && built.numSteps > 0)
+      ? clamp(Math.round(built.numSteps), 1, 32)
+      : prevSteps;
+    xlfo.numSteps = numSteps;
     for (let i = 0; i < 32 && i < steps.length; ++i) {
       xlfo.steps[i] = {
         index: i,
@@ -1777,6 +1813,38 @@
         btn.addEventListener('click', () => applyXlfoTransform(btn.dataset.xlfoOp));
       });
     }
+    if ($('xlfoSyncBtn')) {
+      $('xlfoSyncBtn').addEventListener('click', () => {
+        const xlfo = xlfosState[currentXlfoIdx];
+        if (!xlfo) return;
+        xlfo.isSynced = !xlfo.isSynced;
+        syncXlfoMetaUI();
+        saveXlfoConfig(currentXlfoIdx);
+      });
+    }
+    if ($('xlfoSyncDivSelect')) {
+      $('xlfoSyncDivSelect').addEventListener('change', e => {
+        const xlfo = xlfosState[currentXlfoIdx];
+        if (!xlfo) return;
+        xlfo.syncRateBeats = parseFloat(e.target.value) || 1.0;
+        xlfo.isSynced = true;
+        syncXlfoMetaUI();
+        saveXlfoConfig(currentXlfoIdx);
+      });
+    }
+    const autoUnsyncOnRateAdjust = () => {
+      const xlfo = xlfosState[currentXlfoIdx];
+      if (!xlfo || !xlfo.isSynced) return;
+      xlfo.isSynced = false;
+      syncXlfoMetaUI();
+      saveXlfoConfig(currentXlfoIdx);
+    };
+    ['param_xlfo1rate', 'param_xlfo2rate', 'param_xlfo3rate'].forEach(rid => {
+      const rk = $(rid);
+      if (!rk) return;
+      rk.addEventListener('pointerdown', autoUnsyncOnRateAdjust, { capture: true });
+      rk.addEventListener('wheel', autoUnsyncOnRateAdjust, { capture: true, passive: true });
+    });
   }
 
   const matrixToggle = $('matrixToggle');
@@ -2520,6 +2588,7 @@
       } catch (e) {}
 
       applySlotsToRows();
+      syncXlfoMetaUI();
       drawXlfoCurve();
 
       try {
@@ -2550,6 +2619,7 @@
       await refreshBeaconSources();
     } else {
       applySlotsToRows();
+      syncXlfoMetaUI();
       drawXlfoCurve();
       renderSelfTrackChip();
       updateBeaconLed();

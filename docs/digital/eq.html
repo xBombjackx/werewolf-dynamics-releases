@@ -36,27 +36,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Caprasimo", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.16);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #a69f94;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-ink: #8fb0ec;
-    --accent-deep:#3b5d99;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-    --warn-ink:  #f59e0b;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -206,10 +186,61 @@
   .pill.on { background: var(--accent); border-color: transparent; color: #ffffff; }
   .pill.sm { height: 22px; padding: 0 8px; font-size: 10.5px; }
   .pill.xs { height: 20px; padding: 0 7px; font-size: 10px; }
-  .pill.warn.on { background: var(--warn); color: #090a0c; border-color: transparent; }
+  .pill:disabled { opacity: 0.42; cursor: default; pointer-events: none; }
+  .pill.danger { color: var(--danger); border-color: rgba(244, 63, 94, 0.35); }
+  .pill.danger:hover { background: var(--danger); border-color: transparent; color: #ffffff; }
+  .pill.warn.on, #param_listen.on { background: var(--warn); color: #090a0c; border-color: transparent; }
   .pill.clash-act { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; background: rgba(244, 63, 94, 0.12); }
   .pill.clash-act:hover { background: rgba(244, 63, 94, 0.24); color: #ffffff; border-color: #fb7185; }
   .pill.clash-act.dim { opacity: 0.48; }
+
+  /* ── Slots & Presets in Header ─────────────────────────────────────────── */
+  .slot-group, .preset-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .slot-btn {
+    position: relative;
+    min-width: 24px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .slot-btn .slot-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.28;
+    flex: 0 0 auto;
+    transition: background-color 0.12s, opacity 0.12s;
+  }
+  .slot-btn.populated .slot-dot { background: var(--accent-lit); opacity: 1; }
+  .slot-btn.on .slot-dot { background: #ffffff; opacity: 1; }
+  .preset-select {
+    width: 126px;
+    min-width: 96px;
+    max-width: 148px;
+    padding: 0 20px 0 8px;
+    justify-content: flex-start;
+    background-color: var(--track);
+    color: var(--text);
+    border: 1px solid var(--line-hi);
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%238b96a8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    text-overflow: ellipsis;
+  }
+  .preset-select option, .preset-select optgroup {
+    background: var(--panel);
+    color: var(--text);
+  }
   .pill.power { background: var(--well); border-color: rgba(255, 255, 255, 0.14); color: var(--cream); font-weight: 700; }
   #param_power { min-width: 96px; justify-content: flex-start; }
   #powerText { display: inline-block; width: 56px; text-align: left; }
@@ -345,6 +376,40 @@
     overflow: hidden;
   }
   #graph { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  .node-float-pill {
+    position: absolute;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px;
+    border-radius: 99px;
+    border: 1px solid var(--line-hi);
+    background: rgba(13, 15, 21, 0.94);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  }
+  .node-float-pill[hidden] { display: none; }
+  .node-listen-pill {
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #f2ede4;
+    font: 700 10px/1 var(--font);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.1s, border-color 0.1s, color 0.1s;
+  }
+  .node-listen-pill:hover { border-color: var(--warn); color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+  .node-listen-pill.on { background: var(--warn); border-color: transparent; color: #090a0c; }
+  .node-listen-pill.on:hover { color: #090a0c; }
+  .node-mute-pill:hover { border-color: #f87171; color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+  .node-mute-pill.on { background: #ef4444; border-color: transparent; color: #ffffff; }
+  .node-mute-pill.on:hover { background: #dc2626; color: #ffffff; }
   #specScrubMount { flex: 0 0 auto; }
   #toast {
     position: absolute;
@@ -456,7 +521,7 @@
     gap: 5px;
     height: 34px;
     overflow: hidden;
-    padding: 4px 7px;
+    padding: 4px 6px;
     border-radius: 5px;
     border: 1px solid var(--line);
     background-color: var(--track);
@@ -468,6 +533,7 @@
   }
   .brow:hover { background-color: var(--panel-hi); border-color: var(--line-hi); }
   .brow.sel { background-color: rgba(91, 127, 199, 0.2); border-color: var(--accent); }
+  .brow.listening { border-color: var(--warn); }
   .brow.muted { border-style: dashed; border-color: var(--line-hi); }
   .brow.sel.muted { background-color: rgba(245, 158, 11, 0.14); border-color: var(--warn); }
   .brow.muted .idx { opacity: 0.72; }
@@ -491,11 +557,36 @@
   .brow .shape { font: 500 9.5px/1.1 var(--font); color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brow .bs { display: flex; align-items: center; gap: 4px; font: 600 9px/1.1 var(--font); color: var(--label); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brow .bs .dyn { color: var(--sage-deep, var(--sage)); font-weight: 700; }
+  .brow .bs .spc { color: #fb7185; font-weight: 700; }
   .brow .bs .ext { color: var(--warn-ink, var(--warn)); font-weight: 700; }
   .brow .bs .muted-tag { color: var(--warn-ink, var(--warn)); font-weight: 700; }
+  .brow .bs .mtag { font-weight: 800; letter-spacing: 0.04em; }
+  .brow .bs .mtag.m1 { color: #f59e0b; }
+  .brow .bs .mtag.m2 { color: #fb923c; }
+  .brow .bs .mtag.m3 { color: #38bdf8; }
+  .brow .bs .mtag.m4 { color: #34d399; }
+  .brow .bs .mtag.m5 { color: #c084fc; }
   .brow .bg { flex: 0 0 38px; width: 38px; display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .brow .bg .n { font: 700 11px/1.05 var(--font); color: var(--accent-ink, var(--accent-lit)); }
   .brow .bg .u { font: 600 8px/1 var(--font); color: var(--label); min-height: 8px; }
+  .brow-solo {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--label);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.1s, border-color 0.1s, color 0.1s;
+  }
+  .brow-solo:hover { background: var(--hover-bg); color: var(--text); border-color: var(--line-hi); }
+  .brow-solo.on { background: var(--warn); border-color: transparent; color: #090a0c; }
+  .brow-solo.on:hover { color: #090a0c; }
   .brow .bmute {
     flex: 0 0 18px;
     width: 18px;
@@ -544,11 +635,15 @@
     gap: 4px 6px;
     flex-wrap: wrap;
     min-height: 24px;
+    height: auto;
+    overflow: visible;
   }
   .rail-range { font: 700 11.5px/1 var(--font); color: var(--text); white-space: nowrap; min-width: 64px; max-width: 165px; overflow: hidden; text-overflow: ellipsis; }
   .rail-head .charset { flex-wrap: nowrap; flex: 0 0 auto; }
   #returnLocalBtn { flex: 0 0 auto; max-width: 132px; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 18px; }
-  .bandacts { gap: 4px; }
+  .bandacts { gap: 4px; flex-wrap: wrap; }
+  #subPaneSwitch { min-width: 68px; text-align: center; }
+  #subPaneSwitch.is-hidden { visibility: hidden; pointer-events: none; }
 
   #bandPanes {
     flex: 1 1 auto;
@@ -560,11 +655,24 @@
   }
   .pane {
     grid-row: 1; grid-column: 1;
-    display: flex; align-items: center; gap: 10px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
     min-width: 0;
     visibility: hidden;
   }
   .pane.active { visibility: visible; }
+  .bandmode-bar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bandcontrols-row {
+    display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap;
+  }
+  .mode-sub { display: none; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .mode-sub.active { display: flex; }
+  .mode-sub.mode-eq-shape.active { flex: 1 1 auto; min-width: 0; }
+  .mode-param-wrap { display: none; align-items: center; }
+  .mode-param-wrap.active { display: flex; }
   .vsep { width: 1px; align-self: stretch; min-height: 36px; background: var(--line); flex: 0 0 auto; }
   .knobs { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
   .charcol { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -572,6 +680,7 @@
 
   .nohint {
     grid-row: 1 / 3; grid-column: 1;
+    z-index: 1;
     display: flex; align-items: center; justify-content: center; text-align: center;
     padding: 12px 16px;
     visibility: hidden;
@@ -591,20 +700,26 @@
     border-radius: 6px;
     border: 1px solid var(--line);
     visibility: hidden;
+    pointer-events: none;
   }
-  .dynrow.active { visibility: visible; }
+  .dynrow.active { visibility: visible; pointer-events: auto; }
   .dynrow .knob.sm { width: 96px; min-width: 96px; max-width: 96px; flex: 0 0 96px; height: 38px; }
+  .specrow .gstack { gap: 2px; }
 
   .dynmeter { position: relative; width: 102px; height: 26px; background: var(--well); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; flex: none; }
   .dynmeter div { position: absolute; top: 0; bottom: 0; }
   .dynmeter .det { bottom: 50%; left: 0; background: rgba(242, 245, 250, 0.22); }
   .dynmeter .thr { bottom: 50%; width: 2px; background: var(--cream); }
   .dynmeter .ride { top: 50%; background: var(--accent); }
+  .specmeter .specgr { top: 0; bottom: 0; left: 0; width: 0%; background: linear-gradient(90deg, var(--danger), #a78bfa); }
   .dynmeter span {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     font: 700 10px/1 var(--font); color: var(--cream); pointer-events: none;
     font-variant-numeric: tabular-nums;
   }
+  .knob.disabled { opacity: 0.36; cursor: default; filter: saturate(0.4); }
+  .knob.disabled .v { cursor: default; }
+  .knob.prominent { box-shadow: inset 0 0 0 1px var(--accent); background: rgba(91, 127, 199, 0.14); border-radius: 5px; }
 
   /* Global / Output Bay */
   .panel.mod {
@@ -883,18 +998,121 @@
     box-shadow: inset 0 2px 0 var(--remote-col, var(--accent));
   }
 
-  @media (max-width: 1180px) {
+  /* ── Slot Copy Popover & In-DOM Preset Modals ──────────────────────────── */
+  .slot-copy-menu {
+    position: fixed;
+    z-index: 75;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px;
+    min-width: 146px;
+    background: var(--panel);
+    border: 1px solid var(--line-hi);
+    border-radius: 7px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+  .slot-copy-menu[hidden] { display: none; }
+  .slot-copy-title {
+    font: 700 9.5px/1.2 var(--font);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--label);
+    padding: 0 3px 3px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1px;
+  }
+  .slot-copy-target { justify-content: flex-start; width: 100%; }
+  .slot-copy-target[hidden] { display: none; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(6, 7, 10, 0.65);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    background: var(--panel);
+    border: 1px solid var(--line-hi);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-title {
+    font: 700 13px/1.2 var(--font);
+    color: var(--text);
+  }
+  .modal-desc {
+    font: 500 11.5px/1.4 var(--font);
+    color: var(--label);
+    overflow-wrap: anywhere;
+  }
+  .modal-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-hi);
+    background: var(--track);
+    color: var(--text);
+    font: 600 12px/1 var(--font);
+    outline: none;
+  }
+  .modal-input:focus { border-color: var(--accent); }
+  .modal-err {
+    font: 600 11px/1.3 var(--font);
+    color: var(--danger);
+  }
+  .modal-err[hidden] { display: none; }
+  .modal-acts {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 1360px) {
     #buildTag { display: none; }
+  }
+  @media (max-width: 1240px) {
+    .track-chip { width: 112px; min-width: 96px; }
+    .link-select { width: 116px; min-width: 96px; max-width: 116px; }
+  }
+  @media (max-width: 1140px) {
+    header {
+      flex: 0 0 auto;
+      height: auto;
+      min-height: 44px;
+      flex-wrap: wrap;
+      overflow: visible;
+      padding: 5px 10px;
+      gap: 5px 7px;
+    }
+    header .headsep { display: none; }
+  }
+  @media (max-width: 920px) {
+    .stat, .link-lbl { display: none; }
+    .preset-select { width: 108px; }
   }
   @media (min-width: 881px) {
     #bandPanes {
-      height: 170px;
       min-height: 170px;
-      max-height: 170px;
-      grid-template-rows: 78px 86px;
+      height: auto;
+      grid-template-rows: minmax(78px, auto) minmax(86px, auto);
     }
-    #bandPane { height: 78px; }
-    #dynRow { height: 86px; align-content: center; overflow: hidden; }
+    #bandPane { min-height: 78px; }
+    #dynRow, #specRow { min-height: 86px; height: auto; align-content: center; overflow: visible; }
   }
   @media (max-width: 1220px) and (min-width: 881px) {
     #chanLabel { display: none; }
@@ -952,15 +1170,32 @@
       <span class="sess-dots" id="sessionPinDots"></span>
       <span class="sess-count" id="sessionCount">1</span>
     </button>
+    <div class="headsep"></div>
+    <div class="slot-group" id="slotControlGroup">
+      <div class="pillbed accent" id="slotBed" role="group" aria-label="Snapshot slots">
+        <button type="button" class="slot-btn on" id="btn_slot0" data-slot="0" title="Switch to snapshot slot A">A<i class="slot-dot" aria-hidden="true"></i></button>
+        <button type="button" class="slot-btn" id="btn_slot1" data-slot="1" title="Switch to snapshot slot B">B<i class="slot-dot" aria-hidden="true"></i></button>
+        <button type="button" class="slot-btn" id="btn_slot2" data-slot="2" title="Switch to snapshot slot C">C<i class="slot-dot" aria-hidden="true"></i></button>
+        <button type="button" class="slot-btn" id="btn_slot3" data-slot="3" title="Switch to snapshot slot D">D<i class="slot-dot" aria-hidden="true"></i></button>
+      </div>
+      <button type="button" class="pill sm slot-copy-btn" id="btn_copySlot" title="Copy current slot settings to another slot">Copy ▾</button>
+    </div>
+    <div class="headsep"></div>
+    <div class="preset-group" id="presetControlGroup">
+      <select class="pill sm preset-select" id="presetSelect" aria-label="EQ Presets" title="Load a factory or user EQ preset">
+        <option value="" disabled selected hidden>Presets…</option>
+      </select>
+      <button type="button" class="pill sm" id="btn_savePreset" title="Save current EQ settings as a user preset">Save</button>
+      <button type="button" class="pill sm" id="btn_deletePreset" title="Delete selected user preset" disabled>Delete</button>
+    </div>
     <div class="spacer"></div>
     <button class="pill sm" id="param_autogain" title="Loudness-compensated output (Match Bypass).">Auto Gain</button>
     <button class="pill sm" id="param_delta" title="Hear only what the EQ changes.">Delta</button>
     <div class="headsep"></div>
     <div class="stat"><div class="k">Rate</div><div class="stat-val" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div id="buildTag">—</div>
   </header>
@@ -996,6 +1231,17 @@
         </div>
         <div class="well">
           <canvas id="graph" tabindex="0"></canvas>
+          <div class="node-float-pill" id="nodeFloatPill" hidden>
+            <button type="button" class="node-listen-pill" id="nodeListenPill" title="Listen / solo this band">
+              <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 9v3a1.5 1.5 0 0 0 3 0V9.5A1.5 1.5 0 0 0 4.5 8H3a5 5 0 0 1 10 0h-1.5A1.5 1.5 0 0 0 10 9.5V12a1.5 1.5 0 0 0 3 0V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="nlp-lbl">Listen</span>
+            </button>
+            <button type="button" class="node-listen-pill node-mute-pill" id="nodeMutePill" title="Mute / bypass audio for this band">
+              <span class="nmp-lbl">Mute</span>
+            </button>
+          </div>
           <div id="toast"></div>
         </div>
         <div id="specScrubMount"></div>
@@ -1036,6 +1282,8 @@
           <div class="charset bandacts" id="bandActs" style="visibility:hidden">
             <button class="pill xs warn" id="param_mute" title="Temporarily mute this band without losing its settings" aria-pressed="false">Mute</button>
             <button class="pill xs" id="param_dynon" title="Dynamic EQ band: gain rides input or Link sidechain">Dynamic</button>
+            <button class="pill xs" id="param_spectralon" title="Spectral dynamics: per-bin STFT compression across this band">Spectral</button>
+            <button type="button" class="pill xs is-hidden" id="subPaneSwitch" aria-hidden="true" tabindex="-1" title="Switch between Dynamic and Spectral parameter rows">Spec View</button>
             <button class="pill xs" id="param_listen" title="Solo this band">Listen</button>
             <button class="pill xs" id="removeBand" title="Remove selected band">Remove</button>
           </div>
@@ -1043,16 +1291,42 @@
 
         <div id="bandPanes">
           <div class="pane" id="bandPane" aria-hidden="true">
-            <div class="knobs">
-              <div class="knob" id="param_freq" data-size="46" data-label="Freq" title="Center or corner frequency"></div>
-              <div class="knob" id="param_gain" data-size="46" data-label="Gain" data-bipolar="1" title="Boost or cut"></div>
-              <div class="knob" id="param_q" data-size="46" data-label="Q" title="Resonance / bandwidth"></div>
-              <div class="knob" id="param_slope" data-size="46" data-label="Slope" title="Cut slope 6–96 dB/oct"></div>
+            <div class="bandmode-bar">
+              <div class="fieldlabel">Mode</div>
+              <div class="charset" id="bandmode-group" title="Per-band processing mode: EQ = linear filter · Drive = contribution saturation · Tube = warm asymmetric band-split · Tape = odd-harmonic band-split with tilt · Dynamic = dynamic EQ · Lift = upward harmonic coloration"></div>
             </div>
-            <div class="vsep"></div>
-            <div class="charcol">
-              <div class="fieldlabel">Filter Shape</div>
-              <div class="charset" id="shape-group" title="Filter shape"></div>
+            <div class="bandcontrols-row">
+              <div class="knobs">
+                <div class="knob" id="param_freq" data-size="46" data-label="Freq" title="Center or corner frequency"></div>
+                <div class="knob" id="param_q" data-size="46" data-label="Q" title="Resonance / bandwidth"></div>
+                <div class="mode-sub active" id="modeEqKnobs">
+                  <div class="knob" id="param_gain" data-size="46" data-label="Gain" data-bipolar="1" title="Boost or cut"></div>
+                  <div class="knob" id="param_slope" data-size="46" data-label="Slope" title="Cut slope 6–96 dB/oct"></div>
+                </div>
+                <div class="mode-sub" id="modeDriveGroup">
+                  <div class="knob" id="param_satdrive" data-size="46" data-label="Drive" title="Contribution saturation drive"></div>
+                  <div class="gstack"><div class="fieldlabel">Curve</div><div class="charset" id="satmodel-group" title="Drive saturation curve: Tape, Tube, or Console"></div></div>
+                </div>
+                <div class="mode-sub" id="modeSplitGroup">
+                  <div class="knob" id="param_splitamount" data-size="46" data-label="Amount" title="Band-split harmonic coloration amount (0% = bit-exact bypass)"></div>
+                  <div class="mode-param-wrap" id="modeTubeBiasWrap">
+                    <div class="knob" id="param_splitbias" data-size="46" data-label="Bias" data-bipolar="1" title="Tube asymmetry bias (-100% to +100%)"></div>
+                  </div>
+                  <div class="mode-param-wrap" id="modeTapeTiltWrap">
+                    <div class="knob" id="param_splittilt" data-size="46" data-label="Tilt" data-bipolar="1" title="Tape saturation pre/de-emphasis tilt (-100% LF to +100% HF)"></div>
+                  </div>
+                  <div class="mode-param-wrap" id="modeLiftThreshWrap">
+                    <div class="knob" id="param_liftthresh" data-size="46" data-label="Threshold" title="Lift upward-coloration threshold (-60 to 0 dB)"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-sub mode-eq-shape active" id="modeEqShape">
+                <div class="vsep"></div>
+                <div class="charcol">
+                  <div class="fieldlabel">Filter Shape</div>
+                  <div class="charset" id="shape-group" title="Filter shape"></div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="dynrow" id="dynRow" aria-hidden="true">
@@ -1068,6 +1342,20 @@
             <div class="charset" id="dynsc-group" title="External key uses selected WdLink track (when active) or DAW Bus 1"></div>
             <div class="dynmeter" id="dynMeter" title="Detector level, threshold, and dynamic ride">
               <div class="det" id="dynDet"></div><div class="thr" id="dynThr"></div><div class="ride" id="dynRide"></div><span id="dynRideVal">0.0</span>
+            </div>
+          </div>
+          <div class="dynrow specrow" id="specRow" aria-hidden="true">
+            <div class="gstack"><div class="fieldlabel">Detector</div><div class="charset" id="spectralmode-group" title="Spectral threshold source: Manual, Relative (resonance suppression), or Sidechain (demasking)"></div></div>
+            <div class="gstack"><div class="fieldlabel">Density</div><div class="charset" id="spectraldensity-group" title="STFT window resolution: Low (512), Med (1024), or High (2048)"></div></div>
+            <div class="knob sm" id="param_spectralrange" data-label="Range" data-size="38" title="Maximum spectral reduction per bin (-30 to 0 dB)"></div>
+            <div class="knob sm" id="param_spectralthreshold" data-label="Threshold" data-size="38" title="Manual detector threshold (-60 to +12 dB)"></div>
+            <div class="knob sm" id="param_spectralsense" data-label="Sensitivity" data-size="38" data-bipolar="1" title="Relative / Sidechain threshold sensitivity (-24 to +24 dB)"></div>
+            <div class="knob sm" id="param_spectraltilt" data-label="Tilt" data-size="38" data-bipolar="1" title="Manual threshold frequency tilt (-6 to +6 dB/oct)"></div>
+            <div class="knob sm" id="param_spectralattack" data-label="Attack" data-size="38" title="Spectral bin attack time (0.1 to 100 ms)"></div>
+            <div class="knob sm" id="param_spectralrelease" data-label="Release" data-size="38" title="Base spectral bin release time, frequency-scaled (5 to 1000 ms)"></div>
+            <div class="knob sm" id="param_spectralcoupling" data-label="Coupling" data-size="38" title="Adjacent bin gain coupling via 1/3-octave smoothing (0 to 100%)"></div>
+            <div class="dynmeter specmeter" id="specMeter" title="Band spectral peak gain reduction">
+              <div class="specgr" id="specGrBar"></div><span id="specGrVal">0.0 dB</span>
             </div>
           </div>
           <div class="nohint active" id="noBand">Double-click or drag on the monitor curve (or click + Add Band) · Mouse wheel adjusts Q · Right-click removes</div>
@@ -1101,6 +1389,38 @@
       <button class="pill xs" id="closeSessionBtn" title="Close session drawer">Close</button>
     </div>
     <div class="sess-list" id="sessionList"></div>
+  </div>
+
+  <div class="slot-copy-menu" id="slotCopyMenu" hidden>
+    <div class="slot-copy-title" id="slotCopyTitle">Copy Slot A to</div>
+    <button type="button" class="pill xs slot-copy-target" data-dst="0">Slot A</button>
+    <button type="button" class="pill xs slot-copy-target" data-dst="1">Slot B</button>
+    <button type="button" class="pill xs slot-copy-target" data-dst="2">Slot C</button>
+    <button type="button" class="pill xs slot-copy-target" data-dst="3">Slot D</button>
+  </div>
+
+  <div class="modal" id="presetModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle">
+      <div class="modal-title" id="presetModalTitle">Save EQ Preset</div>
+      <div class="modal-desc">Enter a name for this user preset.</div>
+      <input type="text" class="modal-input" id="presetNameInput" maxlength="48" placeholder="My Vocal Chain" aria-label="Preset name">
+      <div class="modal-err" id="presetSaveError" hidden></div>
+      <div class="modal-acts">
+        <button type="button" class="pill sm on" id="btn_confirmSave">Save</button>
+        <button type="button" class="pill sm" id="btn_cancelSave">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="presetDeleteModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="presetDeleteTitle">
+      <div class="modal-title" id="presetDeleteTitle">Delete EQ Preset</div>
+      <div class="modal-desc" id="presetDeleteMsg">Delete this user preset?</div>
+      <div class="modal-acts">
+        <button type="button" class="pill sm danger" id="btn_confirmDelete">Delete</button>
+        <button type="button" class="pill sm" id="btn_cancelDelete">Cancel</button>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -1137,9 +1457,9 @@
   };
   let canMarkDirty = false;
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || '#5b7fc7';
     COL.accentLit = cssVar('--accent-lit') || '#8fb0ec';
     COL.well = cssVar('--well') || '#06070a';
@@ -1153,8 +1473,8 @@
     if (canMarkDirty) uiDirty = true;
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = $('themeSwitcher');
     if (sw) {
@@ -1203,10 +1523,24 @@
     dynrel:    { min: 1, max: 2500, center: 150 },
     dynlink:   { min: 0, max: 100 },
     dynscfreq: { min: 10, max: 30000, center: 1000 },
+    spectralrange:     { min: -30, max: 0 },
+    spectralthreshold: { min: -60, max: 12 },
+    spectralattack:    { min: 0.1, max: 100, center: 2 },
+    spectralrelease:   { min: 5, max: 1000, center: 50 },
+    spectraltilt:      { min: -6, max: 6 },
+    spectralcoupling:  { min: 0, max: 100 },
+    spectralsense:     { min: -24, max: 24 },
+    satdrive:          { min: 0, max: 100 },
+    splitamount:       { min: 0, max: 100 },
+    splitbias:         { min: -100, max: 100 },
+    splittilt:         { min: -100, max: 100 },
+    liftthresh:        { min: -60, max: 0 },
     gpan:      { min: -100, max: 100 },
   };
   const PARAM_CHOICES = {
     shape: 11, chan: 5, dynsc: 2,
+    mode: 6, satmodel: 3,
+    spectraldensity: 3, spectralmode: 3,
     channelmode: 3, listenchan: 5, lookahead: 4, oversampling: 3,
   };
   const SESSION_PALETTE = ['#8fb0ec', '#34d399', '#f59e0b', '#fb7185', '#a78bfa', '#22d3ee', '#facc15', '#f472b6'];
@@ -1323,7 +1657,8 @@
     const defaultNormFor = id => {
       const suf = suffixOf(id);
       if (id === 'power' || suf === 'dynauto' || suf === 'dynscfreqtrack') return 1;
-      if (id === 'quality') return 1 / 3;
+      if (id === 'quality') return 0.5;
+      if (suf === 'spectraldensity') return 0.5;
       if (PARAM_CHOICES[suf]) return 0;
       const def = paramDefaults[id];
       const r = rangeForParam(id);
@@ -1456,6 +1791,9 @@
           setIfUnset(bandId(i, 'slope'), toNormR(RANGES.slope, b.slope || 12));
           setIfUnset(bandId(i, 'chan'), clamp((b.chan | 0) / 4, 0, 1));
           setIfUnset(bandId(i, 'dynon'), b.dyn ? 1 : 0);
+          setIfUnset(bandId(i, 'spectralon'), b.spectral ? 1 : 0);
+          setIfUnset(bandId(i, 'mode'), clamp((b.mode | 0) / 5, 0, 1));
+          setIfUnset(bandId(i, 'splitamount'), toNormR(RANGES.splitamount, b.splitAmount ?? 50));
           setIfUnset(bandId(i, 'mute'), b.muted ? 1 : 0);
         }
       },
@@ -1492,9 +1830,28 @@
 
   const SHAPES = ['Bell', 'Low Shelf', 'High Shelf', 'Notch', 'Low Cut', 'High Cut', 'Band Pass', 'Tilt', 'All Pass', 'LC Brick', 'HC Brick'];
   const CHANS = ['Stereo', 'Left', 'Right', 'Mid', 'Side'];
+  const BAND_MODES = ['EQ', 'Drive', 'Tube', 'Tape', 'Dynamic', 'Lift'];
+  const SAT_MODELS = ['Tape', 'Tube', 'Console'];
+  const MODE_BADGES = ['', 'DRV', 'TUBE', 'TAPE', 'DYN', 'LIFT'];
+  const MODE_COLORS = [null, '#f59e0b', '#fb923c', '#38bdf8', '#34d399', '#c084fc'];
+  const isColorMode = m => m === 2 || m === 3 || m === 5;
   const SHAPE = { bell: 0, lowShelf: 1, highShelf: 2, notch: 3, lowCut: 4, highCut: 5, bandPass: 6, tilt: 7, allPass: 8, lowCutBrickwall: 9, highCutBrickwall: 10 };
   const usesGainY = s => s === SHAPE.bell || s === SHAPE.lowShelf || s === SHAPE.highShelf || s === SHAPE.tilt;
   const usesSlopeY = s => s === SHAPE.lowCut || s === SHAPE.highCut;
+  const CUT_FLAT_Q = Math.SQRT1_2;
+  const isCutShape = s => s === SHAPE.lowCut || s === SHAPE.highCut;
+  const defaultQForShape = s => isCutShape(s) ? CUT_FLAT_Q : 1.0;
+  const resolveParamDefault = (id, slider) => {
+    const m = id && id.match(/^b(\d+)q$/);
+    if (m) {
+      const bIdx = parseInt(m[1], 10) - 1;
+      const sh = comboIndexFor(activeTargetId, bandId(bIdx, 'shape'), SHAPES.length);
+      return defaultQForShape(sh);
+    }
+    const def = paramDefaults[id];
+    if (typeof def === 'number') return def;
+    return (slider && slider.properties) ? slider.properties.defaultValue : undefined;
+  };
   const muteOf = (b, trackId = activeTargetId) => {
     if (!b) return false;
     const t = tgFor(trackId, bandId(b.i, 'mute'));
@@ -1546,6 +1903,14 @@
   let showLinkRef = (lsGet('wdeqShowLinkRef') ?? '1') !== '0';
   let showMask = (lsGet('wdeqShowMask') ?? '0') === '1';
   let specFrozen = false;
+  // M9 Spectral GR overlay & landmark state
+  let specGrActive = false;
+  const specGrTarget = new Array(SPEC_BINS).fill(0);
+  const specGrDisp   = new Array(SPEC_BINS).fill(0);
+  const specBandGr   = new Array(24).fill(0);
+  const landmarkEnv  = new Array(SPEC_BINS).fill(-120);
+  let landmarks      = [];
+
   const SPEC_HISTORY_CAPACITY = 600;
   const SPEC_HISTORY_HZ = 60;
   const specHistory = (window.WDKit && WDKit.createHistoryBuffer)
@@ -1623,7 +1988,7 @@
       uiDirty = true;
     }
   }
-  let hover = { node: -1, trackId: 0, clashIdx: -1, x: -1, y: -1, inPlot: false };
+  let hover = { node: -1, trackId: 0, landmark: -1, clashIdx: -1, x: -1, y: -1, inPlot: false };
   let drag = null;
   let activeClashChips = [];
   let lastBestClash = null;
@@ -1796,6 +2161,7 @@
     }
     el.dataset.paramId = id;
     const span = el.querySelector('.v');
+    const isDisabled = () => el.classList.contains('disabled') || el.getAttribute('aria-disabled') === 'true';
 
     const toNorm = (scaled) => {
       const p = slider.properties || { start: 0, end: 1, skew: 1 };
@@ -1819,8 +2185,8 @@
 
     el.addEventListener('dblclick', ev => {
       ev.preventDefault();
-      let def = paramDefaults[id];
-      if (typeof def !== 'number') def = (slider.properties || {}).defaultValue;
+      if (isDisabled()) return;
+      const def = resolveParamDefault(id, slider);
       if (typeof def !== 'number') return;
       slider.sliderDragStarted();
       slider.setNormalisedValue(toNorm(def));
@@ -1830,7 +2196,7 @@
 
     let st = null;
     el.addEventListener('pointerdown', ev => {
-      if ((ev.button ?? 0) !== 0) return;
+      if (isDisabled() || (ev.button ?? 0) !== 0) return;
       st = { y: ev.clientY, n: slider.getNormalisedValue(), pointerId: ev.pointerId };
       slider.sliderDragStarted();
       el.classList.add('dragging');
@@ -1859,14 +2225,27 @@
 
     if (window.WDKit) {
       window.WDKit.attachWheelGesture(el, () => slider, (s, stepNorm) => {
+        if (isDisabled()) return;
         s.setNormalisedValue(Math.min(1, Math.max(0, s.getNormalisedValue() + stepNorm)));
         updateDisplay();
       });
       window.WDKit.upgradeKnobVisuals(el);
-      window.WDKit.attachKnobContextMenu(el, () => slider);
+      window.WDKit.attachKnobContextMenu(el, () => ({
+        getScaledValue: () => slider.getScaledValue(),
+        getNormalisedValue: () => slider.getNormalisedValue(),
+        setNormalisedValue: v => { slider.setNormalisedValue(v); updateDisplay(); },
+        sliderDragStarted: () => slider.sliderDragStarted(),
+        sliderDragEnded: () => slider.sliderDragEnded(),
+        get properties() {
+          const base = slider.properties || { start: 0, end: 1, skew: 1, defaultValue: 0 };
+          const def = resolveParamDefault(id, slider);
+          return typeof def === 'number' ? Object.assign({}, base, { defaultValue: def }) : base;
+        },
+      }));
     } else {
       el.addEventListener('wheel', ev => {
         ev.preventDefault();
+        if (isDisabled()) return;
         const fine = ev.shiftKey ? 0.1 : 1.0;
         const direction = ev.deltaY < 0 ? 1 : -1;
         const n = slider.getNormalisedValue() + direction * fine / 100.0;
@@ -1882,7 +2261,7 @@
       span.addEventListener('dblclick', ev => ev.stopPropagation());
       span.addEventListener('click', ev => {
         ev.stopPropagation();
-        if (!span.isConnected) return;
+        if (isDisabled() || !span.isConnected) return;
         const input = document.createElement('input');
         input.className = 'v';
         input.value = String(Number(slider.getScaledValue().toFixed(4)));
@@ -1962,24 +2341,32 @@
     if (!groupEl) return;
     const buttons = mountPills(groupEl, choices);
 
-    const updateDisplay = () => {
+    const updateDisplay = (fromUser = false) => {
       const idx = comboIndex(id, choices.length);
       buttons.forEach(btn => btn.classList.toggle('on', parseInt(btn.dataset.index, 10) === idx));
-      if (onChange) onChange(idx);
+      if (onChange) onChange(idx, fromUser);
     };
 
     const s = cb(id);
+    let suppressListener = false;
     if (s) {
       if (s.customListenerId != null && s.valueChangedEvent.removeListener)
         s.valueChangedEvent.removeListener(s.customListenerId);
-      s.customListenerId = s.valueChangedEvent.addListener(updateDisplay);
+      s.customListenerId = s.valueChangedEvent.addListener(() => {
+        if (!suppressListener) updateDisplay(false);
+      });
       if (Array.isArray(bindings)) bindings.push({ state: s, id: s.customListenerId });
     }
-    updateDisplay();
+    updateDisplay(false);
 
     buttons.forEach(btn => btn.addEventListener('click', () => {
-      setComboIndex(id, parseInt(btn.dataset.index, 10));
-      updateDisplay();
+      suppressListener = true;
+      try {
+        setComboIndex(id, parseInt(btn.dataset.index, 10));
+      } finally {
+        suppressListener = false;
+      }
+      updateDisplay(true);
     }));
   }
 
@@ -2879,7 +3266,9 @@
     : Math.round(f) + ' Hz';
   const fmtDb = v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB';
 
-  const nodeYVp = (b, vpTop, vpH) => usesGainY(b.shape) ? yOfVp(clamp(b.gain, -dbRange, dbRange), vpTop, vpH) : yOfVp(0, vpTop, vpH);
+  const nodeYVp = (b, vpTop, vpH) => isColorMode(b.mode | 0)
+    ? yOfVp(clamp(12 * ((b.splitAmount ?? 50) / 100), -dbRange, dbRange), vpTop, vpH)
+    : (usesGainY(b.shape) ? yOfVp(clamp(b.gain, -dbRange, dbRange), vpTop, vpH) : yOfVp(0, vpTop, vpH));
 
   function totalAtResp(f, rObj) {
     if (!rObj || !rObj.freqs || !rObj.freqs.length) return 0;
@@ -2944,22 +3333,31 @@
   function updateReadout(vps) {
     let k = 'Curve', v = '—';
     if (hover.inPlot && !drag && Array.isArray(vps) && vps.length) {
-      const vp = viewportAtY(hover.y, vps);
-      const f = clamp(fOf(hover.x), FMIN, FMAX);
-      const eqDb = totalAtResp(f, vp.track.resp);
-      const cursDb = dbOfYVp(hover.y, vp.vpTop, vp.vpH);
-      const specDb = specDbOfYVp(hover.y, vp.vpTop, vp.vpH);
-      const prefix = vp.isSplit ? (vp.track.name + ' · ') : '';
-      k = prefix + fmtHz(f) + (noteName(f) ? ' · ' + noteName(f) : '');
-      v = `EQ ${fmtDb(eqDb)} · ${cursDb >= 0 ? '+' : ''}${cursDb.toFixed(1)} dB · ${specDb.toFixed(0)} dBFS`;
+      if (hover.node < 0 && hover.landmark >= 0 && landmarks[hover.landmark]) {
+        const lm = landmarks[hover.landmark];
+        k = 'Landmark · ' + fmtHz(lm.freq) + (noteName(lm.freq) ? ' · ' + noteName(lm.freq) : '');
+        v = 'Click to place Band (0.0 dB)';
+      } else {
+        const vp = viewportAtY(hover.y, vps);
+        const f = clamp(fOf(hover.x), FMIN, FMAX);
+        const eqDb = totalAtResp(f, vp.track.resp);
+        const cursDb = dbOfYVp(hover.y, vp.vpTop, vp.vpH);
+        const specDb = specDbOfYVp(hover.y, vp.vpTop, vp.vpH);
+        const prefix = vp.isSplit ? (vp.track.name + ' · ') : '';
+        k = prefix + fmtHz(f) + (noteName(f) ? ' · ' + noteName(f) : '');
+        v = `EQ ${fmtDb(eqDb)} · ${cursDb >= 0 ? '+' : ''}${cursDb.toFixed(1)} dB · ${specDb.toFixed(0)} dBFS`;
+      }
     } else {
       const b = bandOf(selected, activeTargetId);
       if (b && b.on) {
         const tm = activeTargetId ? trackMeta(activeTargetId) : null;
-        v = usesGainY(b.shape) ? fmtDb(b.gain)
-          : usesSlopeY(b.shape) ? b.slope.toFixed(0) + ' dB/oct'
-          : 'Q ' + b.q.toFixed(b.q < 1 ? 3 : 2);
-        k = (tm ? tm.name + ' · ' : '') + 'Band ' + (b.i + 1) + ' · ' + fmtHz(b.freq) + (muteOf(b) ? ' · Muted' : '');
+        const mIdx = b.mode | 0;
+        v = isColorMode(mIdx)
+          ? (BAND_MODES[mIdx] + ' ' + Math.round(b.splitAmount ?? 50) + '%')
+          : (usesGainY(b.shape) ? fmtDb(b.gain)
+            : usesSlopeY(b.shape) ? b.slope.toFixed(0) + ' dB/oct'
+            : 'Q ' + b.q.toFixed(b.q < 1 ? 3 : 2));
+        k = (tm ? tm.name + ' · ' : '') + 'Band ' + (b.i + 1) + ' · ' + fmtHz(b.freq) + (isBandMuted(b.i, activeTargetId) ? ' · Muted' : '');
       }
     }
     const sig = k + '|' + v;
@@ -3244,12 +3642,15 @@
     if (bypassed) ctx.globalAlpha = isFocused ? 0.55 : 0.42;
 
     if (isFocused) {
+      const listenBandCur = getListenBand(t.id);
       for (const b of bands) {
-        const isMuted = muteOf(b, t.id);
-        if (!b.on || isMuted || !b.curve) continue;
+        const isMuted = isBandMuted(b.i, t.id);
+        if (!b.on || !b.curve || (isMuted && listenBandCur !== b.i + 1)) continue;
         const sel = b.i === selected, hot = sel || (hover.node === b.i && hover.trackId === t.id);
 
-        if (b.dyn) {
+        const mIdx = b.mode | 0;
+        const bandDyn = (mIdx === 4) || (mIdx === 0 && !!b.dyn);
+        if (bandDyn) {
           const fc = getRealFor(t.id, bandId(b.i, 'freq'), RANGES.freq);
           const q = getRealFor(t.id, bandId(b.i, 'q'), RANGES.q);
           const range = getRealFor(t.id, bandId(b.i, 'dynrange'), RANGES.dynrange);
@@ -3269,6 +3670,8 @@
           }
         }
 
+        const mCol = MODE_COLORS[mIdx] || tCol;
+        const useModeColor = isColorMode(mIdx) || mIdx === 1;
         ctx.beginPath();
         for (let k = 0; k < rObj.freqs.length; ++k) {
           const x = xOf(rObj.freqs[k]);
@@ -3278,12 +3681,12 @@
         ctx.lineTo(right, yZero);
         ctx.lineTo(PAD.l, yZero);
         ctx.closePath();
-        ctx.fillStyle = hexToRgba(tCol, sel ? 0.22 : 0.08);
+        ctx.fillStyle = hexToRgba(useModeColor ? mCol : tCol, sel ? 0.24 : 0.10);
         ctx.fill();
 
         tracePathVp(rObj.freqs, b.curve, vpTop, vpH);
-        ctx.strokeStyle = ink(hot ? 0.82 : 0.26);
-        ctx.lineWidth = hot ? 2.1 : 1.2;
+        ctx.strokeStyle = useModeColor ? hexToRgba(mCol, hot ? 0.96 : 0.65) : ink(hot ? 0.82 : 0.26);
+        ctx.lineWidth = hot ? 2.1 : (useModeColor ? 1.5 : 1.2);
         ctx.stroke();
       }
     } else {
@@ -3310,11 +3713,69 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
+    // M9 Spectral GR heatmap & ribbon overlay (local focused track)
+    if (isFocused && t.isSelf) {
+      let hasSpecGr = false;
+      for (let b = 0; b < SPEC_BINS; ++b) {
+        if (specGrDisp[b] < -0.03) { hasSpecGr = true; break; }
+      }
+      if (hasSpecGr) {
+        for (let b = 0; b < SPEC_BINS; ++b) {
+          const g = specGrDisp[b];
+          if (g < -0.15) {
+            const fLo = SPEC_FMIN * Math.pow(SPEC_FMAX / SPEC_FMIN, b / SPEC_BINS);
+            const fHi = SPEC_FMIN * Math.pow(SPEC_FMAX / SPEC_FMIN, (b + 1) / SPEC_BINS);
+            const x0 = xOf(fLo);
+            const x1 = xOf(fHi);
+            const alpha = clamp(-g / 12, 0.04, 0.22);
+            ctx.fillStyle = `rgba(244, 63, 94, ${alpha.toFixed(3)})`;
+            ctx.fillRect(x0, vpTop, Math.max(1.5, x1 - x0), vpH);
+          }
+        }
+        ctx.beginPath();
+        for (let b = 0; b < SPEC_BINS; ++b) {
+          const yBase = clamp(yOfVp(clamp(totalAtResp(specFreq[b], rObj), -lim, lim), vpTop, vpH), vpTop, foot);
+          const x = xOf(specFreq[b]);
+          b === 0 ? ctx.moveTo(x, yBase) : ctx.lineTo(x, yBase);
+        }
+        for (let b = SPEC_BINS - 1; b >= 0; --b) {
+          const yRed = clamp(yOfVp(clamp(totalAtResp(specFreq[b], rObj) + specGrDisp[b], -lim, lim), vpTop, vpH), vpTop, foot);
+          ctx.lineTo(xOf(specFreq[b]), yRed);
+        }
+        ctx.closePath();
+        const sg = ctx.createLinearGradient(0, vpTop, 0, foot);
+        sg.addColorStop(0, 'rgba(244, 63, 94, 0.34)');
+        sg.addColorStop(1, 'rgba(167, 139, 250, 0.12)');
+        ctx.fillStyle = sg;
+        ctx.fill();
+
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        let segOn = false;
+        for (let b = 0; b < SPEC_BINS; ++b) {
+          if (specGrDisp[b] < -0.05) {
+            const yRed = clamp(yOfVp(clamp(totalAtResp(specFreq[b], rObj) + specGrDisp[b], -lim, lim), vpTop, vpH), vpTop, foot);
+            const x = xOf(specFreq[b]);
+            segOn ? ctx.lineTo(x, yRed) : ctx.moveTo(x, yRed);
+            segOn = true;
+          } else if (segOn) {
+            ctx.stroke();
+            ctx.beginPath();
+            segOn = false;
+          }
+        }
+        if (segOn) ctx.stroke();
+      }
+    }
+
     // Live dynamic ride trace (focused track)
     if (isFocused && t.rides) {
       for (const b of bands) {
-        const isMuted = muteOf(b, t.id);
-        if (!b.on || isMuted || !b.dyn) continue;
+        const isMuted = isBandMuted(b.i, t.id);
+        const mIdx = b.mode | 0;
+        const bandDyn = (mIdx === 4) || (mIdx === 0 && !!b.dyn);
+        if (!b.on || isMuted || !bandDyn) continue;
         const ride = t.rides[b.i] || 0;
         const rideAlpha = clamp((Math.abs(ride) - 0.05) / 0.30, 0, 1);
         if (rideAlpha <= 0.01) continue;
@@ -3345,13 +3806,17 @@
     }
 
     // Band handles
+    const listenBand = getListenBand(t.id);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const b of bands) {
       if (!b.on) continue;
-      const isMuted = isFocused ? muteOf(b, t.id) : !!b.muted;
       const x = xOf(b.freq), y = nodeYVp(b, vpTop, vpH);
       const hot = hover.node === b.i && hover.trackId === t.id;
+      const isSolo = listenBand === b.i + 1;
+      const isMuted = isBandMuted(b.i, t.id);
+      ctx.save();
+      if (isMuted && !isSolo) ctx.globalAlpha *= 0.45;
       if (isFocused) {
         const sel = b.i === selected;
         const dragging = sel && drag && !drag.pending && drag.trackId === t.id;
@@ -3382,6 +3847,18 @@
 
         const pw = sel ? 22 : hot ? 20 : 18;
         const ph = 18;
+        const mIdx = b.mode | 0;
+        const bandDyn = (mIdx === 4) || (mIdx === 0 && !!b.dyn);
+        if (isSolo) {
+          ctx.save();
+          ctx.strokeStyle = COL.warn;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x - pw / 2 - 3, y - ph / 2 - 3, pw + 6, ph + 6, 12);
+          else ctx.rect(x - pw / 2 - 3, y - ph / 2 - 3, pw + 6, ph + 6);
+          ctx.stroke();
+          ctx.restore();
+        }
         if (isMuted) {
           ctx.fillStyle = COL.well;
           ctx.beginPath();
@@ -3394,9 +3871,13 @@
           ctx.lineWidth = sel ? 1.8 : 1.3;
           ctx.stroke();
           ctx.restore();
-          if (b.dyn) {
+          if (bandDyn) {
             ctx.fillStyle = sel ? hexToRgba(COL.warn, 0.75) : ink(0.45);
             ctx.fillRect(x - pw / 2 + 4, y - ph / 2 + 2, pw - 8, 2);
+          }
+          if (b.spectral) {
+            ctx.fillStyle = sel ? hexToRgba(COL.warn, 0.75) : '#f43f5e';
+            ctx.fillRect(x - pw / 2 + 4, y + ph / 2 - 4, pw - 8, 2);
           }
           ctx.fillStyle = sel || dragging ? COL.warn : (hot ? COL.cream : ink(0.65));
           ctx.font = '700 10px ' + cssVar('--font');
@@ -3408,9 +3889,13 @@
           else ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
           ctx.fill();
 
-          if (b.dyn) {
+          if (bandDyn) {
             ctx.fillStyle = sel ? '#ffffff' : COL.well;
             ctx.fillRect(x - pw / 2 + 4, y - ph / 2 + 2, pw - 8, 2);
+          }
+          if (b.spectral) {
+            ctx.fillStyle = sel ? '#ffffff' : '#f43f5e';
+            ctx.fillRect(x - pw / 2 + 4, y + ph / 2 - 4, pw - 8, 2);
           }
           ctx.fillStyle = sel || dragging ? ((t.isSelf && !isMulti) ? '#ffffff' : '#090a0c') : COL.well;
           ctx.font = '700 10px ' + cssVar('--font');
@@ -3420,6 +3905,16 @@
         const pw = hot ? 18 : 15;
         const ph = hot ? 18 : 15;
         ctx.save();
+        if (isSolo) {
+          ctx.save();
+          ctx.strokeStyle = COL.warn;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x - pw / 2 - 3, y - ph / 2 - 3, pw + 6, ph + 6, 10);
+          else ctx.rect(x - pw / 2 - 3, y - ph / 2 - 3, pw + 6, ph + 6);
+          ctx.stroke();
+          ctx.restore();
+        }
         if (isMuted) {
           ctx.globalAlpha *= 0.45;
           ctx.setLineDash([2, 2]);
@@ -3437,6 +3932,7 @@
         ctx.fillText('' + (b.i + 1), x, y + 0.5);
         ctx.restore();
       }
+      ctx.restore();
     }
     ctx.restore();
   }
@@ -3605,6 +4101,65 @@
       }
       for (const t of vp.tracks) {
         if (t.id === activeTargetId) drawTrackLayer(t, vpTop, vpH, true, isMulti);
+      }
+
+      // Spectrum landmarks (steady-state resonance peaks, click-to-place at 0.0 dB)
+      if (specMode !== 'off' && landmarks.length && (!isSplit || vp.track.id === activeTargetId)) {
+        for (let li = 0; li < landmarks.length; ++li) {
+          const lm = landmarks[li];
+          const lx = xOf(lm.freq);
+          const ly = clamp(ySpecOfVp(lm.dispDb, vpTop, vpH), vpTop + 6, vpFoot - 6);
+          const isHot = hover.landmark === li && hover.node < 0;
+
+          ctx.save();
+          ctx.strokeStyle = isHot ? COL.warn : 'rgba(245, 158, 11, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 2]);
+          ctx.beginPath();
+          ctx.moveTo(lx, ly + 5);
+          ctx.lineTo(lx, Math.min(vpFoot - 3, ly + 22));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const r = isHot ? 5.2 : 4.2;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly - r);
+          ctx.lineTo(lx + r, ly);
+          ctx.lineTo(lx, ly + r);
+          ctx.lineTo(lx - r, ly);
+          ctx.closePath();
+          ctx.fillStyle = isHot ? COL.warn : 'rgba(245, 158, 11, 0.85)';
+          ctx.fill();
+          ctx.strokeStyle = COL.well;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          if (isHot) {
+            ctx.beginPath();
+            ctx.arc(lx, ly, 8.0, 0, Math.PI * 2);
+            ctx.strokeStyle = COL.accentLit;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            const lbl = fmtHzShort(lm.freq);
+            ctx.font = '700 9px ' + cssVar('--font');
+            const tw = ctx.measureText(lbl).width + 10;
+            const py = Math.max(vpTop + 4, ly - 24);
+            const px = clamp(lx - tw / 2, PAD.l + 4, right - tw - 4);
+            ctx.fillStyle = 'rgba(11, 13, 18, 0.90)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(px, py, tw, 15, 4);
+            else ctx.rect(px, py, tw, 15);
+            ctx.fill();
+            ctx.strokeStyle = COL.warn;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COL.cream;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(lbl, px + tw / 2, py + 7.5);
+          }
+          ctx.restore();
+        }
       }
 
       // Crosshair inside this viewport
@@ -3788,7 +4343,111 @@
     updateReadout(vps);
   }
 
+  function updateLandmarks() {
+    if (specMode === 'off' || !specTarget) {
+      if (landmarks.length) { landmarks = []; uiDirty = true; }
+      return;
+    }
+    const r = activeResp();
+    const activeBands = (r && Array.isArray(r.bands)) ? r.bands.filter(b => b.on) : [];
+    const nearBand = f => activeBands.some(b => Math.abs(Math.log2(f / Math.max(10, b.freq))) < 0.12);
+
+    if (specFrozen) {
+      if (landmarks.length) {
+        const filtered = landmarks.filter(lm => !nearBand(lm.freq));
+        if (filtered.length !== landmarks.length) { landmarks = filtered; uiDirty = true; }
+      }
+      return;
+    }
+
+    const src = specMode === 'pre' ? specDisp.pre : specDisp.post;
+    let maxSig = -120;
+    for (let b = 0; b < SPEC_BINS; ++b) {
+      const v = src[b];
+      if (v > landmarkEnv[b]) landmarkEnv[b] += (v - landmarkEnv[b]) * 0.18;
+      else landmarkEnv[b] += (v - landmarkEnv[b]) * 0.04;
+      if (landmarkEnv[b] > maxSig) maxSig = landmarkEnv[b];
+    }
+    if (maxSig <= -80) {
+      if (landmarks.length) { landmarks = []; uiDirty = true; }
+      return;
+    }
+
+    const tilted = new Array(SPEC_BINS);
+    for (let b = 0; b < SPEC_BINS; ++b) tilted[b] = landmarkEnv[b] + specTilt[b];
+
+    const cands = [];
+    const octRatio = Math.pow(2, 1 / 6); // +/- 1/6 oct = 1/3 oct total span
+    for (let b = 3; b < SPEC_BINS - 3; ++b) {
+      const f = specFreq[b];
+      if (f < 25 || f > 18000) continue;
+      const v = tilted[b];
+      if (v < -75) continue;
+      let isPeak = true;
+      for (let d = -3; d <= 3; ++d) {
+        if (d !== 0 && tilted[b + d] >= v) { isPeak = false; break; }
+      }
+      if (!isPeak) continue;
+
+      const fLo = f / octRatio, fHi = f * octRatio;
+      let sum = 0, cnt = 0;
+      for (let k = Math.max(0, b - 10); k <= Math.min(SPEC_BINS - 1, b + 10); ++k) {
+        if (specFreq[k] >= fLo && specFreq[k] <= fHi) {
+          sum += tilted[k];
+          ++cnt;
+        }
+      }
+      const avg = cnt > 0 ? sum / cnt : v;
+      const prom = v - avg;
+      if (prom >= 2.5 && !nearBand(f)) {
+        cands.push({ bin: b, freq: f, dispDb: v, prom });
+      }
+    }
+
+    cands.sort((a, b) => b.prom - a.prom);
+    const picked = [];
+    for (const c of cands) {
+      if (picked.some(p => Math.abs(Math.log2(c.freq / p.freq)) < 0.25)) continue;
+      picked.push(c);
+      if (picked.length >= 6) break;
+    }
+    landmarks = picked;
+  }
+
+  function hitLandmark(x, y, vps) {
+    if (specMode === 'off' || !landmarks.length || !Array.isArray(vps) || !vps.length)
+      return { idx: -1, lm: null, vp: null };
+    const vp = viewportAtY(y, vps);
+    if (vp.isSplit && vp.track.id !== activeTargetId)
+      return { idx: -1, lm: null, vp };
+    let bestIdx = -1;
+    let bestD = 12;
+    for (let i = 0; i < landmarks.length; ++i) {
+      const lm = landmarks[i];
+      const lx = xOf(lm.freq);
+      const ly = clamp(ySpecOfVp(lm.dispDb, vp.vpTop, vp.vpH), vp.vpTop + 6, vp.vpTop + vp.vpH - 6);
+      const d = Math.hypot(x - lx, y - ly);
+      if (d < bestD) { bestD = d; bestIdx = i; }
+    }
+    return { idx: bestIdx, lm: bestIdx >= 0 ? landmarks[bestIdx] : null, vp };
+  }
+
   function frame() {
+    {
+      let specGrMoving = false;
+      for (let b = 0; b < SPEC_BINS; ++b) {
+        const goal = specGrActive ? specGrTarget[b] : 0;
+        const cur = specGrDisp[b];
+        if (cur !== goal) {
+          const a = goal < cur ? 0.55 : 0.14;
+          let next = cur + (goal - cur) * a;
+          if (Math.abs(goal - next) < 0.03) next = goal;
+          specGrDisp[b] = next;
+          specGrMoving = true;
+        }
+      }
+      if (specGrMoving) uiDirty = true;
+    }
     if ((specMode !== 'off' || showLinkRef || showPeerSpec) && !specFrozen) {
       let moving = false;
       if (specTarget) {
@@ -3864,12 +4523,190 @@
       }
       if (moving) uiDirty = true;
     }
+    updateLandmarks();
     if (uiDirty) { uiDirty = false; render(); }
     if (railDirty) { railDirty = false; syncRail(); }
+    syncFloatListenState();
     renderBandList();
     refreshRailLive();
     meterFrame();
     requestAnimationFrame(frame);
+  }
+
+  // --------------------------------------------------------- solo / listen
+  let previewListenBand = 0;
+  function getListenBand(trackId = activeTargetId) {
+    if (!host && trackId === 0) return previewListenBand;
+    return Math.round(getRealFor(trackId, 'listen', RANGES.listen));
+  }
+  function setListenBand(nextBand, trackId = activeTargetId) {
+    const clean = clamp(Math.round(nextBand || 0), 0, 24);
+    if (!host && trackId === 0) {
+      previewListenBand = clean;
+    } else {
+      gestureFor(trackId, 'listen', true);
+      setRealFor(trackId, 'listen', RANGES.listen, clean);
+      gestureFor(trackId, 'listen', false);
+    }
+    uiDirty = true;
+    blSig = '';
+    liveSig = '';
+  }
+  function toggleBandListen(bandIdx, trackId = activeTargetId) {
+    const b = bandOf(bandIdx, trackId);
+    if (!b || !b.on) return;
+    const next = (getListenBand(trackId) === b.i + 1) ? 0 : (b.i + 1);
+    setListenBand(next, trackId);
+  }
+  function isBandMuted(bandIdx, trackId = activeTargetId) {
+    if (host) {
+      const t = tgFor(trackId, bandId(bandIdx, 'mute'));
+      if (t) return !!t.getValue();
+    }
+    const b = bandOf(bandIdx, trackId);
+    return !!(b && b.muted);
+  }
+  function setBandMuted(bandIdx, muted, trackId = activeTargetId) {
+    const b = bandOf(bandIdx, trackId);
+    if (!b || !b.on) return;
+    const next = !!muted;
+    const t = tgFor(trackId, bandId(bandIdx, 'mute'));
+    if (t) t.setValue(next);
+    b.muted = next;
+    uiDirty = true;
+    blSig = '';
+    liveSig = '';
+  }
+  function toggleBandMute(bandIdx, trackId = activeTargetId) {
+    const b = bandOf(bandIdx, trackId);
+    if (!b || !b.on) return;
+    setBandMuted(bandIdx, !isBandMuted(bandIdx, trackId), trackId);
+  }
+
+  const nodeFloatPillEl = $('nodeFloatPill');
+  const nodeListenPillEl = $('nodeListenPill');
+  const nodeMutePillEl = $('nodeMutePill');
+  const floatListen = { band: -1, trackId: 0, nx: 0, ny: 0, pillLeft: 0, pillTop: 0, pillW: 118, pillH: 24, overPill: false, hideTimer: 0 };
+
+  function clearFloatListenTimer() {
+    if (floatListen.hideTimer) {
+      clearTimeout(floatListen.hideTimer);
+      floatListen.hideTimer = 0;
+    }
+  }
+  function hideFloatListenNow() {
+    clearFloatListenTimer();
+    floatListen.band = -1;
+    floatListen.overPill = false;
+    if (nodeFloatPillEl) nodeFloatPillEl.hidden = true;
+  }
+  function hideFloatListenSoon(delayMs = 240) {
+    clearFloatListenTimer();
+    floatListen.hideTimer = setTimeout(() => {
+      floatListen.hideTimer = 0;
+      if (!floatListen.overPill) hideFloatListenNow();
+    }, delayMs);
+  }
+  function syncFloatListenState() {
+    if (!nodeFloatPillEl || floatListen.band < 0 || nodeFloatPillEl.hidden) return;
+    const b = bandOf(floatListen.band, floatListen.trackId);
+    if (!b || !b.on) { hideFloatListenNow(); return; }
+    const isListening = getListenBand(floatListen.trackId) === b.i + 1;
+    if (nodeListenPillEl) {
+      nodeListenPillEl.classList.toggle('on', isListening);
+      nodeListenPillEl.setAttribute('aria-pressed', isListening ? 'true' : 'false');
+      nodeListenPillEl.title = isListening
+        ? ('Stop listening to Band ' + (b.i + 1))
+        : ('Listen / solo Band ' + (b.i + 1));
+      const lbl = nodeListenPillEl.querySelector('.nlp-lbl');
+      if (lbl) {
+        const nextText = isListening ? 'Listening' : 'Listen';
+        if (lbl.textContent !== nextText) lbl.textContent = nextText;
+      }
+    }
+    const isMuted = isBandMuted(b.i, floatListen.trackId);
+    if (nodeMutePillEl) {
+      nodeMutePillEl.classList.toggle('on', isMuted);
+      nodeMutePillEl.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+      nodeMutePillEl.title = isMuted
+        ? ('Unmute Band ' + (b.i + 1))
+        : ('Mute / bypass audio for Band ' + (b.i + 1));
+      const lbl = nodeMutePillEl.querySelector('.nmp-lbl');
+      if (lbl) {
+        const nextText = isMuted ? 'Muted' : 'Mute';
+        if (lbl.textContent !== nextText) lbl.textContent = nextText;
+      }
+    }
+  }
+  function showFloatListenFor(bandIdx, trackId, vp) {
+    if (!nodeFloatPillEl) return;
+    const b = bandOf(bandIdx, trackId);
+    if (!b || !b.on) { hideFloatListenNow(); return; }
+    clearFloatListenTimer();
+    floatListen.band = b.i;
+    floatListen.trackId = trackId;
+    nodeFloatPillEl.hidden = false;
+    syncFloatListenState();
+
+    const vpTop = vp ? vp.vpTop : PAD.t;
+    const vpFoot = vp ? (vp.vpTop + vp.vpH) : (H - PAD.b);
+    const nx = xOf(b.freq);
+    const ny = nodeYVp(b, vpTop, vp ? vp.vpH : plotHeight());
+    const pillW = nodeFloatPillEl.offsetWidth || 118;
+    const pillH = nodeFloatPillEl.offsetHeight || 24;
+    const left = clamp(nx - pillW / 2, PAD.l + 4, Math.max(PAD.l + 4, W - PAD.r - pillW - 4));
+    const preferBelow = (ny + 16 + pillH) <= (vpFoot - 4);
+    const rawTop = preferBelow ? (ny + 16) : (ny - 16 - pillH);
+    const top = clamp(rawTop, vpTop + 4, Math.max(vpTop + 4, vpFoot - pillH - 4));
+
+    floatListen.nx = nx;
+    floatListen.ny = ny;
+    floatListen.pillLeft = left;
+    floatListen.pillTop = top;
+    floatListen.pillW = pillW;
+    floatListen.pillH = pillH;
+    nodeFloatPillEl.style.left = Math.round(left) + 'px';
+    nodeFloatPillEl.style.top = Math.round(top) + 'px';
+  }
+  function isInFloatCorridor(x, y) {
+    if (floatListen.band < 0 || !nodeFloatPillEl || nodeFloatPillEl.hidden) return false;
+    const minX = Math.min(floatListen.nx - 24, floatListen.pillLeft - 10);
+    const maxX = Math.max(floatListen.nx + 24, floatListen.pillLeft + floatListen.pillW + 10);
+    const minY = Math.min(floatListen.ny - 14, floatListen.pillTop - 10);
+    const maxY = Math.max(floatListen.ny + 14, floatListen.pillTop + floatListen.pillH + 10);
+    return x >= minX && x <= maxX && y >= minY && y <= maxY;
+  }
+  if (nodeFloatPillEl) {
+    nodeFloatPillEl.addEventListener('pointerenter', () => {
+      floatListen.overPill = true;
+      clearFloatListenTimer();
+    });
+    nodeFloatPillEl.addEventListener('pointerleave', () => {
+      floatListen.overPill = false;
+      hideFloatListenSoon(180);
+    });
+    for (const evtName of ['pointerdown', 'dblclick', 'contextmenu', 'wheel']) {
+      nodeFloatPillEl.addEventListener(evtName, ev => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      }, evtName === 'wheel' ? { passive: false } : false);
+    }
+  }
+  if (nodeListenPillEl) {
+    nodeListenPillEl.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (floatListen.band < 0) return;
+      toggleBandListen(floatListen.band, floatListen.trackId);
+      syncFloatListenState();
+    });
+  }
+  if (nodeMutePillEl) {
+    nodeMutePillEl.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if (floatListen.band < 0) return;
+      toggleBandMute(floatListen.band, floatListen.trackId);
+      syncFloatListenState();
+    });
   }
 
   // --------------------------------------------------------- interaction
@@ -3933,12 +4770,15 @@
         slope: getRealFor(0, bandId(idx, 'slope'), RANGES.slope),
         chan: comboIndexFor(0, bandId(idx, 'chan'), 5),
         dyn: !!(tgFor(0, bandId(idx, 'dynon'))?.getValue()),
+        spectral: !!(tgFor(0, bandId(idx, 'spectralon'))?.getValue()),
+        mode: comboIndexFor(0, bandId(idx, 'mode'), 6),
+        splitAmount: getRealFor(0, bandId(idx, 'splitamount'), RANGES.splitamount),
       })),
     };
     return resp;
   }
 
-  function createBandAt(x, y, targetTrackId = activeTargetId, vp = null) {
+  function createBandAt(x, y, targetTrackId = activeTargetId, vp = null, opts = null) {
     let r = respFor(targetTrackId);
     if (targetTrackId === 0 && (!r || !Array.isArray(r.bands))) {
       r = ensureLocalResp();
@@ -3951,13 +4791,18 @@
     const vpTop = vp ? vp.vpTop : PAD.t;
     const vpH = vp ? vp.vpH : plotHeight();
     const f = clamp(fOf(x), FMIN, FMAX);
-    const g = clamp(dbOfYVp(y, vpTop, vpH), -30, 30);
-    const shape = f < 50 ? SHAPE.lowCut : f > 18000 ? SHAPE.highCut : SHAPE.bell;
+    const g = (opts && typeof opts.gain === 'number') ? clamp(opts.gain, -30, 30) : clamp(dbOfYVp(y, vpTop, vpH), -30, 30);
+    const shape = (opts && opts.forceBell) ? SHAPE.bell : (f < 50 ? SHAPE.lowCut : f > 18000 ? SHAPE.highCut : SHAPE.bell);
     setRealFor(targetTrackId, bandId(i, 'freq'), RANGES.freq, f);
     if (shape === SHAPE.bell) setRealFor(targetTrackId, bandId(i, 'gain'), RANGES.gain, g);
+    const qVal = (opts && typeof opts.q === 'number') ? clamp(opts.q, 0.025, 40) : defaultQForShape(shape);
+    gestureFor(targetTrackId, bandId(i, 'q'), true);
+    setRealFor(targetTrackId, bandId(i, 'q'), RANGES.q, qVal);
+    gestureFor(targetTrackId, bandId(i, 'q'), false);
+    free.q = qVal;
     setComboFor(targetTrackId, bandId(i, 'shape'), shape);
-    const mute = tgFor(targetTrackId, bandId(i, 'mute'));
-    if (mute) mute.setValue(false);
+    const muteT = tgFor(targetTrackId, bandId(i, 'mute'));
+    if (muteT) muteT.setValue(false);
     const on = tgFor(targetTrackId, bandId(i, 'on'));
     if (on) on.setValue(true);
     free.on = true; free.muted = false; free.freq = f; free.shape = shape;
@@ -3967,7 +4812,10 @@
   }
 
   function createNextBand() {
-    const r = activeResp();
+    let r = activeResp();
+    if (activeTargetId === 0 && (!r || !Array.isArray(r.bands))) {
+      r = ensureLocalResp();
+    }
     if (!r || !Array.isArray(r.bands)) return;
     const active = r.bands.filter(b => b.on).length;
     const seedFreqs = [100, 250, 600, 1200, 2800, 6500, 12000, 45];
@@ -3980,22 +4828,25 @@
   function removeBand(i, targetTrackId = activeTargetId) {
     const b = bandOf(i, targetTrackId);
     if (!b) return;
-    if (Math.round(getRealFor(targetTrackId, 'listen', RANGES.listen)) === i + 1)
-      setRealFor(targetTrackId, 'listen', RANGES.listen, 0);
-    const mute = tgFor(targetTrackId, bandId(i, 'mute'));
-    if (mute) mute.setValue(false);
+    if (getListenBand(targetTrackId) === i + 1)
+      setListenBand(0, targetTrackId);
+    const muteT = tgFor(targetTrackId, bandId(i, 'mute'));
+    if (muteT) muteT.setValue(false);
     const on = tgFor(targetTrackId, bandId(i, 'on'));
     if (on) on.setValue(false);
     b.on = false;
     b.muted = false;
     if (targetTrackId === activeTargetId && selected === i) selected = -1;
+    if (floatListen.band === i && floatListen.trackId === targetTrackId) hideFloatListenNow();
     railDirty = uiDirty = true;
   }
 
   function beginDrag(i, ev, targetTrackId = activeTargetId, vp = null) {
+    hideFloatListenNow();
     const b = bandOf(i, targetTrackId);
     if (!b) return;
-    const ySuffix = usesGainY(b.shape) ? 'gain' : usesSlopeY(b.shape) ? 'slope' : 'q';
+    const mIdx = b.mode | 0;
+    const ySuffix = isColorMode(mIdx) ? 'splitamount' : (usesGainY(b.shape) ? 'gain' : usesSlopeY(b.shape) ? 'slope' : 'q');
     const gIds = [bandId(i, 'freq'), bandId(i, ySuffix)];
     const vpH = vp ? vp.vpH : plotHeight();
     drag = {
@@ -4006,12 +4857,14 @@
       gestureIds: gIds,
       startX: ev.clientX, startY: ev.clientY,
       f0: b.freq, g0: b.gain, q0: b.q, s0: b.slope,
+      sa0: b.splitAmount ?? 50,
     };
     for (const gid of gIds) gestureFor(targetTrackId, gid, true);
     try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
   }
 
   canvas.addEventListener('pointerdown', ev => {
+    hideFloatListenNow();
     canvas.focus({ preventScroll: true });
     if ((ev.button ?? 0) !== 0) return;
     const r = canvas.getBoundingClientRect();
@@ -4027,6 +4880,19 @@
       else selectBand(hit.band);
       beginDrag(hit.band, ev, hit.trackId, hit.vp);
     } else {
+      const vps = getViewports(getVisibleTracks());
+      const lmHit = specMode !== 'off' ? hitLandmark(x, y, vps) : { idx: -1, lm: null, vp: hit.vp };
+      if (lmHit.idx >= 0 && lmHit.lm) {
+        const targetId = activeTargetId;
+        const lm = lmHit.lm;
+        const created = createBandAt(xOf(lm.freq), yOfVp(0, lmHit.vp.vpTop, lmHit.vp.vpH), targetId, lmHit.vp, { forceBell: true, gain: 0.0, q: 2.5 });
+        if (created >= 0) {
+          hover.landmark = -1;
+          landmarks = landmarks.filter((_, idx) => idx !== lmHit.idx);
+          beginDrag(created, ev, targetId, lmHit.vp);
+        }
+        return;
+      }
       const targetId = hit.vp.isSplit ? hit.vp.track.id : activeTargetId;
       if (hit.vp.isSplit && targetId !== activeTargetId) focusTrack(targetId);
       drag = {
@@ -4072,8 +4938,8 @@
           const wantListen = ev.altKey ? drag.band + 1 : 0;
           if (wantListen !== listenEngaged) {
             if (listenEngaged === 0 && wantListen > 0)
-              listenRestore = Math.round(getRealFor(tid, 'listen', RANGES.listen));
-            setRealFor(tid, 'listen', RANGES.listen, wantListen > 0 ? wantListen : listenRestore);
+              listenRestore = getListenBand(tid);
+            setListenBand(wantListen > 0 ? wantListen : listenRestore, tid);
             listenEngaged = wantListen;
           }
           const fine = ev.shiftKey ? 0.25 : 1;
@@ -4083,7 +4949,11 @@
           b.freq = f;
 
           const dy = ev.clientY - drag.startY;
-          if (usesGainY(b.shape)) {
+          if (isColorMode(b.mode | 0)) {
+            const sa = clamp(drag.sa0 - dy / (drag.vpH / 2) * 100 * fine, 0, 100);
+            setRealFor(tid, bandId(b.i, 'splitamount'), RANGES.splitamount, sa);
+            b.splitAmount = sa;
+          } else if (usesGainY(b.shape)) {
             const g = clamp(drag.g0 - dy / (drag.vpH / 2) * dbRange * fine, -30, 30);
             setRealFor(tid, bandId(b.i, 'gain'), RANGES.gain, g);
             b.gain = g;
@@ -4099,19 +4969,33 @@
         }
       }
     } else {
-      const prevNode = hover.node, prevTrack = hover.trackId, prevClash = hover.clashIdx;
+      const prevNode = hover.node, prevTrack = hover.trackId, prevLm = hover.landmark, prevClash = hover.clashIdx;
       const clashHit = hitClashChip(x, y);
       hover.clashIdx = clashHit;
       if (clashHit >= 0) {
         hover.node = -1;
+        hover.landmark = -1;
         canvas.style.cursor = 'pointer';
+        if (!floatListen.overPill) hideFloatListenSoon(120);
       } else {
         const hit = hitNodeAnyTrack(x, y);
         hover.node = hit.band;
         hover.trackId = hit.trackId;
-        canvas.style.cursor = hover.node >= 0 ? 'grab' : 'crosshair';
+        if (hover.node >= 0) {
+          hover.landmark = -1;
+        } else {
+          const vps = getViewports(getVisibleTracks());
+          hover.landmark = specMode !== 'off' ? hitLandmark(x, y, vps).idx : -1;
+        }
+        canvas.style.cursor = hover.node >= 0 ? 'grab' : (hover.landmark >= 0 ? 'pointer' : 'crosshair');
+        if (hover.node >= 0) {
+          showFloatListenFor(hover.node, hover.trackId, hit.vp);
+        } else if (!floatListen.overPill) {
+          if (isInFloatCorridor(x, y)) clearFloatListenTimer();
+          else hideFloatListenSoon(240);
+        }
       }
-      if (prevNode !== hover.node || prevTrack !== hover.trackId || prevClash !== hover.clashIdx) uiDirty = true;
+      if (prevNode !== hover.node || prevTrack !== hover.trackId || prevLm !== hover.landmark || prevClash !== hover.clashIdx) uiDirty = true;
     }
     uiDirty = true;
   });
@@ -4126,7 +5010,7 @@
       railDirty = true;
     }
     if (listenEngaged) {
-      setRealFor(tid, 'listen', RANGES.listen, listenRestore);
+      setListenBand(listenRestore, tid);
       listenEngaged = 0;
     }
     drag = null;
@@ -4139,6 +5023,8 @@
   canvas.addEventListener('pointerleave', () => {
     hover.inPlot = false;
     hover.node = -1;
+    hover.landmark = -1;
+    hideFloatListenSoon(240);
     uiDirty = true;
   });
 
@@ -4214,7 +5100,10 @@
       nudgeParam(bandId(b.i, 'freq'), RANGES.freq, f); b.freq = f;
     } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
       const dir = ev.key === 'ArrowUp' ? 1 : -1;
-      if (usesGainY(b.shape)) {
+      if (isColorMode(b.mode | 0)) {
+        const sa = clamp((b.splitAmount ?? 50) + dir * (fine ? 1 : 5), 0, 100);
+        setReal(bandId(b.i, 'splitamount'), RANGES.splitamount, sa); b.splitAmount = sa;
+      } else if (usesGainY(b.shape)) {
         const g = clamp(b.gain + dir * (fine ? 0.1 : 0.5), -30, 30);
         nudgeParam(bandId(b.i, 'gain'), RANGES.gain, g); b.gain = g;
       } else if (usesSlopeY(b.shape)) {
@@ -4366,8 +5255,12 @@
     }
 
     const dynOf = b => { const t = tg(bandId(b.i, 'dynon')); return t ? !!t.getValue() : !!b.dyn; };
+    const specOf = b => { const t = tg(bandId(b.i, 'spectralon')); return t ? !!t.getValue() : !!b.spectral; };
     const extOf = b => comboIndex(bandId(b.i, 'dynsc'), 2) === 1;
-    const sig = activeTargetId + '#' + view.map(b => `${b.i}:${b.freq.toFixed(1)}:${b.gain.toFixed(2)}:${b.shape}:${b.slope.toFixed(0)}:${(b.q || 0).toFixed(3)}:${b.chan | 0}:${dynOf(b)}:${extOf(b)}:${muteOf(b)}:${b.i === selected}`)
+    const modeOf = b => host ? comboIndex(bandId(b.i, 'mode'), 6) : (b.mode | 0);
+    const mutedOf = b => isBandMuted(b.i, activeTargetId);
+    const listenBand = getListenBand(activeTargetId);
+    const sig = activeTargetId + '#' + listenBand + '#' + view.map(b => `${b.i}:${b.freq.toFixed(1)}:${b.gain.toFixed(2)}:${b.shape}:${b.slope.toFixed(0)}:${(b.q || 0).toFixed(3)}:${b.chan | 0}:${modeOf(b)}:${(b.splitAmount ?? 50).toFixed(1)}:${dynOf(b)}:${specOf(b)}:${extOf(b)}:${mutedOf(b)}:${b.i === selected}`)
                     .join('|') + '#' + blSortByFreq;
     if (sig === blSig) return;
     blSig = sig;
@@ -4397,28 +5290,53 @@
       e.textContent = text;
       return e;
     };
+    const makeListenIcon = () => {
+      const svg = document.createElementNS(SVGNS, 'svg');
+      svg.setAttribute('width', '12');
+      svg.setAttribute('height', '12');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('aria-hidden', 'true');
+      const p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', 'M3 9v3a1.5 1.5 0 0 0 3 0V9.5A1.5 1.5 0 0 0 4.5 8H3a5 5 0 0 1 10 0h-1.5A1.5 1.5 0 0 0 10 9.5V12a1.5 1.5 0 0 0 3 0V9');
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'currentColor');
+      p.setAttribute('stroke-width', '1.5');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(p);
+      return svg;
+    };
 
     for (let idxPos = 0; idxPos < view.length; ++idxPos) {
       const b = view[idxPos];
-      const hasGain = usesGainY(b.shape);
-      const cut = usesSlopeY(b.shape);
-      const isDyn = dynOf(b);
+      const mIdx = modeOf(b);
+      const colorBand = isColorMode(mIdx);
+      const hasGain = !colorBand && usesGainY(b.shape);
+      const cut = !colorBand && usesSlopeY(b.shape);
+      const isDyn = (mIdx === 4) || (mIdx === 0 && dynOf(b));
+      const isSpec = specOf(b);
       const isExt = isDyn && extOf(b);
-      const isMuted = muteOf(b);
+      const isSolo = listenBand === b.i + 1;
+      const isMuted = mutedOf(b);
       const chan = b.chan | 0;
       const freqTxt = fmtHzList(b.freq);
-      const shapeTxt = SHAPES[b.shape] || '?';
+      const shapeTxt = colorBand ? BAND_MODES[mIdx] : (SHAPES[b.shape] || '?');
       const qTxt = 'Q ' + fmtQ(b.q || 0);
-      const gainN = hasGain ? ((b.gain > 0 ? '+' : '') + b.gain.toFixed(1)) : cut ? String(Math.round(b.slope)) : '—';
-      const gainU = hasGain ? 'dB' : cut ? 'dB/oct' : '';
-      const titleTxt = 'Band ' + (b.i + 1) + ' · ' + shapeTxt + ' · ' + fmtHz(b.freq)
-        + (hasGain ? ' · ' + fmtDb(b.gain) : cut ? ' · ' + Math.round(b.slope) + ' dB/oct' : '')
-        + ' · ' + qTxt + (chan > 0 ? ' · ' + CHANS[chan] : '') + (isDyn ? ' · Dynamic' : '')
-        + (isMuted ? ' · Muted' : '');
+      const splitAmt = b.splitAmount ?? 50;
+      const gainN = colorBand ? String(Math.round(splitAmt))
+        : hasGain ? ((b.gain > 0 ? '+' : '') + b.gain.toFixed(1))
+        : cut ? String(Math.round(b.slope)) : '—';
+      const gainU = colorBand ? '%' : hasGain ? 'dB' : cut ? 'dB/oct' : '';
+      const modeBadge = MODE_BADGES[mIdx] || '';
+      const titleTxt = 'Band ' + (b.i + 1) + ' · ' + BAND_MODES[mIdx] + ' · ' + shapeTxt + ' · ' + fmtHz(b.freq)
+        + (colorBand ? ' · ' + Math.round(splitAmt) + '%' : hasGain ? ' · ' + fmtDb(b.gain) : cut ? ' · ' + Math.round(b.slope) + ' dB/oct' : '')
+        + ' · ' + qTxt + (chan > 0 ? ' · ' + CHANS[chan] : '') + (isDyn ? ' · Dynamic' : '') + (isSpec ? ' · Spectral' : '') + (isMuted ? ' · Muted' : '');
+      const soloTitle = isSolo ? ('Stop listening to Band ' + (b.i + 1)) : ('Listen / solo Band ' + (b.i + 1));
+      const muteTitle = isMuted ? ('Unmute Band ' + (b.i + 1)) : ('Mute Band ' + (b.i + 1));
 
       if (canReuse) {
         const row = rowsEl.children[idxPos];
-        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isMuted ? ' muted' : '');
+        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isSolo ? ' listening' : '') + (isMuted ? ' muted' : '');
         row.setAttribute('aria-selected', b.i === selected ? 'true' : 'false');
         row.title = titleTxt;
         row._bandIdx = b.i;
@@ -4427,34 +5345,43 @@
         const bsEl = row.querySelector('.bs');
         const bgN = row.querySelector('.bg .n');
         const bgU = row.querySelector('.bg .u');
+        const soloBtn = row.querySelector('.brow-solo');
         const mBtn = row.querySelector('.bmute');
         if (hzEl && hzEl.textContent !== freqTxt) hzEl.textContent = freqTxt;
         if (shEl && shEl.textContent !== shapeTxt) shEl.textContent = shapeTxt;
         if (bgN && bgN.textContent !== gainN) bgN.textContent = gainN;
         if (bgU && bgU.textContent !== gainU) bgU.textContent = gainU;
+        if (soloBtn) {
+          soloBtn.classList.toggle('on', isSolo);
+          soloBtn.setAttribute('aria-pressed', isSolo ? 'true' : 'false');
+          soloBtn.setAttribute('aria-label', 'Listen to Band ' + (b.i + 1));
+          soloBtn.title = soloTitle;
+        }
         if (mBtn) {
           mBtn.className = 'bmute' + (isMuted ? ' on' : '');
-          mBtn.title = (isMuted ? 'Unmute' : 'Mute') + ' Band ' + (b.i + 1);
-          mBtn.setAttribute('aria-label', mBtn.title);
+          mBtn.title = muteTitle;
+          mBtn.setAttribute('aria-label', muteTitle);
           mBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
         }
         if (bsEl) {
-          const bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt + '|' + isMuted;
+          const bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + mIdx + '|' + isDyn + '|' + isSpec + '|' + isExt + '|' + isMuted;
           if (bsEl.dataset.bsSig !== bsSig) {
             bsEl.dataset.bsSig = bsSig;
             bsEl.textContent = '';
             bsEl.appendChild(mk('q', qTxt));
+            if (modeBadge) bsEl.append(mk('sep', '·'), mk('mtag m' + mIdx, modeBadge));
             if (chan > 0 && CHANS[chan]) bsEl.append(mk('sep', '·'), mk('chan', CHANS[chan]));
-            if (isDyn) bsEl.append(mk('sep', '·'), mk('dyn', 'DYN'));
+            if (isDyn && mIdx !== 4) bsEl.append(mk('sep', '·'), mk('dyn', 'DYN'));
+            if (isSpec) bsEl.append(mk('sep', '·'), mk('spc', 'SPEC'));
             if (isExt) bsEl.append(mk('sep', '·'), mk('ext', 'EXT'));
             if (isMuted) bsEl.append(mk('sep', '·'), mk('muted-tag', 'MUTED'));
           }
         }
       } else {
         const row = document.createElement('div');
-        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isMuted ? ' muted' : '');
+        row.className = 'brow' + (b.i === selected ? ' sel' : '') + (isSolo ? ' listening' : '') + (isMuted ? ' muted' : '');
         row.setAttribute('role', 'option');
-        row.setAttribute('tabindex', '0');
+        row.tabIndex = 0;
         row.setAttribute('aria-selected', b.i === selected ? 'true' : 'false');
         row._bandIdx = b.i;
 
@@ -4465,10 +5392,12 @@
         bf.append(mk('hz', freqTxt), mk('shape', shapeTxt));
         const bs = document.createElement('div');
         bs.className = 'bs';
-        bs.dataset.bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + isDyn + '|' + isExt + '|' + isMuted;
+        bs.dataset.bsSig = qTxt + '|' + (chan > 0 ? CHANS[chan] : '') + '|' + mIdx + '|' + isDyn + '|' + isSpec + '|' + isExt + '|' + isMuted;
         bs.appendChild(mk('q', qTxt));
+        if (modeBadge) bs.append(mk('sep', '·'), mk('mtag m' + mIdx, modeBadge));
         if (chan > 0 && CHANS[chan]) bs.append(mk('sep', '·'), mk('chan', CHANS[chan]));
-        if (isDyn) bs.append(mk('sep', '·'), mk('dyn', 'DYN'));
+        if (isDyn && mIdx !== 4) bs.append(mk('sep', '·'), mk('dyn', 'DYN'));
+        if (isSpec) bs.append(mk('sep', '·'), mk('spc', 'SPEC'));
         if (isExt) bs.append(mk('sep', '·'), mk('ext', 'EXT'));
         if (isMuted) bs.append(mk('sep', '·'), mk('muted-tag', 'MUTED'));
         meta.append(bf, bs);
@@ -4476,27 +5405,33 @@
         const bg = mk('bg', '');
         bg.append(mk('n', gainN), mk('u', gainU));
 
+        const soloBtn = document.createElement('button');
+        soloBtn.type = 'button';
+        soloBtn.className = 'brow-solo' + (isSolo ? ' on' : '');
+        soloBtn.title = soloTitle;
+        soloBtn.setAttribute('aria-label', 'Listen to Band ' + (b.i + 1));
+        soloBtn.setAttribute('aria-pressed', isSolo ? 'true' : 'false');
+        soloBtn.appendChild(makeListenIcon());
+        soloBtn.addEventListener('pointerdown', ev => ev.stopPropagation());
+        soloBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          toggleBandListen(row._bandIdx, activeTargetId);
+        });
+
         const mBtn = document.createElement('button');
         mBtn.type = 'button';
         mBtn.className = 'bmute' + (isMuted ? ' on' : '');
         mBtn.textContent = 'M';
-        mBtn.title = (isMuted ? 'Unmute' : 'Mute') + ' Band ' + (b.i + 1);
-        mBtn.setAttribute('aria-label', mBtn.title);
+        mBtn.title = muteTitle;
+        mBtn.setAttribute('aria-label', muteTitle);
         mBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        mBtn.addEventListener('pointerdown', ev => ev.stopPropagation());
         mBtn.addEventListener('click', ev => {
           ev.stopPropagation();
-          const idxBand = row._bandIdx;
-          const band = bandOf(idxBand, activeTargetId);
-          const t = tg(bandId(idxBand, 'mute'));
-          const next = t ? !t.getValue() : !(band && band.muted);
-          if (t) t.setValue(next);
-          if (band) band.muted = next;
-          blSig = '';
-          uiDirty = true;
-          railDirty = true;
+          toggleBandMute(row._bandIdx, activeTargetId);
         });
 
-        row.append(idx, meta, bg, mBtn);
+        row.append(idx, meta, bg, soloBtn, mBtn);
         row.title = titleTxt;
         row.addEventListener('click', () => selectBand(row._bandIdx));
         row.addEventListener('keydown', ev => {
@@ -4528,6 +5463,8 @@
   let railBand = -2;
   let railTarget = -1;
   let railDynOn = false;
+  let railSpecOn = false;
+  let subPaneView = 'spec';
   let lastAutoThrShown = -999;
   const fmtQ = v => v.toFixed(v < 1 ? 3 : 2);
   const fmtMs = v => v < 10 ? v.toFixed(1) + ' ms' : Math.round(v) + ' ms';
@@ -4539,6 +5476,54 @@
     el.classList.toggle('active', on);
     el.setAttribute('aria-hidden', on ? 'false' : 'true');
   };
+
+  function updateBandSubRow() {
+    const sw = $('subPaneSwitch');
+    const showSw = !!(railDynOn && railSpecOn);
+    if (sw) {
+      sw.classList.toggle('is-hidden', !showSw);
+      sw.setAttribute('aria-hidden', showSw ? 'false' : 'true');
+      sw.tabIndex = showSw ? 0 : -1;
+      if (showSw) {
+        sw.textContent = subPaneView === 'spec' ? 'Spec View' : 'Dyn View';
+        sw.classList.toggle('on', subPaneView === 'spec');
+      }
+    }
+    if (showSw) {
+      showPiece('dynRow', subPaneView === 'dyn');
+      showPiece('specRow', subPaneView === 'spec');
+    } else {
+      showPiece('dynRow', railDynOn);
+      showPiece('specRow', railSpecOn);
+    }
+  }
+
+  function updateSpectralModeUi(mode) {
+    const isManual = (mode === 0);
+    const setKnobDisabled = (el, off) => {
+      if (!el) return;
+      el.classList.toggle('disabled', off);
+      el.setAttribute('aria-disabled', off ? 'true' : 'false');
+    };
+    setKnobDisabled($('param_spectralthreshold'), !isManual);
+    setKnobDisabled($('param_spectraltilt'), !isManual);
+    setKnobDisabled($('param_spectralsense'), isManual);
+    if ($('param_spectralsense'))
+      $('param_spectralsense').classList.toggle('prominent', !isManual);
+  }
+
+  function updateBandModeUi(modeIdx) {
+    const colorBand = isColorMode(modeIdx);
+    const showEq = !colorBand;
+    const showDrive = (modeIdx === 1);
+    if ($('modeEqKnobs')) $('modeEqKnobs').classList.toggle('active', showEq);
+    if ($('modeEqShape')) $('modeEqShape').classList.toggle('active', showEq);
+    if ($('modeDriveGroup')) $('modeDriveGroup').classList.toggle('active', showDrive);
+    if ($('modeSplitGroup')) $('modeSplitGroup').classList.toggle('active', colorBand);
+    if ($('modeTubeBiasWrap')) $('modeTubeBiasWrap').classList.toggle('active', modeIdx === 2);
+    if ($('modeTapeTiltWrap')) $('modeTapeTiltWrap').classList.toggle('active', modeIdx === 3);
+    if ($('modeLiftThreshWrap')) $('modeLiftThreshWrap').classList.toggle('active', modeIdx === 5);
+  }
 
   function bindBandPane(i) {
     clearBindings(bandBindings);
@@ -4552,6 +5537,12 @@
     showPiece('bandPane', have);
     showPiece('noBand', !have);
     showPiece('dynRow', false);
+    showPiece('specRow', false);
+    if ($('subPaneSwitch')) {
+      $('subPaneSwitch').classList.add('is-hidden');
+      $('subPaneSwitch').setAttribute('aria-hidden', 'true');
+      $('subPaneSwitch').tabIndex = -1;
+    }
     $('chanLabel').style.visibility = have ? 'visible' : 'hidden';
     $('chan-group').style.visibility = have ? 'visible' : 'hidden';
     $('bandActs').style.visibility = have ? 'visible' : 'hidden';
@@ -4563,17 +5554,77 @@
         muteEl.setAttribute('aria-pressed', 'false');
       }
       railDynOn = false;
+      railSpecOn = false;
       return;
     }
     $('bandTitle').textContent = tPrefix + 'Band ' + (i + 1) + (muteOf(b) ? ' · Muted' : '');
 
-    bindChoicePills($('shape-group'), bandId(i, 'shape'), SHAPES, null, bandBindings);
+    const fmtPctSigned = v => (v > 0 ? '+' : '') + Math.round(v) + '%';
+    const fmtPct = v => Math.round(v) + '%';
+
+    // Bind ALL band & mode knobs/choices unconditionally upfront so UiCheckSweep
+    // finds zero dead or hidden-unbound knobs regardless of active BandMode.
+    let prevModeIdx = null;
+    bindChoicePills($('bandmode-group'), bandId(i, 'mode'), BAND_MODES, idx => {
+      const modeChanged = (prevModeIdx !== null && idx !== prevModeIdx);
+      prevModeIdx = idx;
+      updateBandModeUi(idx);
+      if (modeChanged) {
+        tg(bandId(i, 'saton'))?.setValue(idx === 1);
+      }
+      const dynToggle = tg(bandId(i, 'dynon'));
+      if (idx === 4) {
+        if (modeChanged && dynToggle && !dynToggle.getValue()) {
+          dynToggle.setValue(true);
+        }
+        railDynOn = true;
+        if (modeChanged) subPaneView = 'dyn';
+        updateBandSubRow();
+      } else if (idx === 0) {
+        const dynActive = dynToggle ? !!dynToggle.getValue() : false;
+        railDynOn = dynActive;
+        updateBandSubRow();
+      } else {
+        railDynOn = false;
+        updateBandSubRow();
+      }
+      $('param_dynon')?.classList.toggle('on', railDynOn);
+      blSig = '';
+      liveSig = '';
+      uiDirty = true;
+    }, bandBindings);
+    let prevShapeIdx = comboIndexFor(targetSnap, bandId(i, 'shape'), SHAPES.length);
+    bindChoicePills($('shape-group'), bandId(i, 'shape'), SHAPES, (idx, fromUser) => {
+      const prev = prevShapeIdx;
+      prevShapeIdx = idx;
+      if (fromUser && idx !== prev && isCutShape(idx) !== isCutShape(prev)) {
+        const qId = bandId(i, 'q');
+        const curQ = getRealFor(targetSnap, qId, RANGES.q);
+        if (Math.abs(curQ - defaultQForShape(prev)) < 0.02) {
+          const nextQ = defaultQForShape(idx);
+          gestureFor(targetSnap, qId, true);
+          setRealFor(targetSnap, qId, RANGES.q, nextQ);
+          gestureFor(targetSnap, qId, false);
+          const band = bandOf(i, targetSnap);
+          if (band) band.q = nextQ;
+        }
+      }
+      blSig = '';
+      liveSig = '';
+      uiDirty = true;
+    }, bandBindings);
     bindChoicePills($('chan-group'), bandId(i, 'chan'), CHANS, null, bandBindings);
+    bindChoicePills($('satmodel-group'), bandId(i, 'satmodel'), SAT_MODELS, null, bandBindings);
 
     bindSlider($('param_freq'), bandId(i, 'freq'), fmtHz, null, bandBindings);
     bindSlider($('param_gain'), bandId(i, 'gain'), fmtDb, null, bandBindings);
     bindSlider($('param_q'), bandId(i, 'q'), fmtQ, null, bandBindings);
     bindSlider($('param_slope'), bandId(i, 'slope'), v => v.toFixed(1) + ' dB/oct', null, bandBindings);
+    bindSlider($('param_satdrive'), bandId(i, 'satdrive'), fmtPct, null, bandBindings);
+    bindSlider($('param_splitamount'), bandId(i, 'splitamount'), fmtPct, null, bandBindings);
+    bindSlider($('param_splitbias'), bandId(i, 'splitbias'), fmtPctSigned, null, bandBindings);
+    bindSlider($('param_splittilt'), bandId(i, 'splittilt'), fmtPctSigned, null, bandBindings);
+    bindSlider($('param_liftthresh'), bandId(i, 'liftthresh'), fmtDb, null, bandBindings);
 
     bindToggle($('param_mute'), bandId(i, 'mute'), (v, el) => {
       const band = bandOf(i, targetSnap);
@@ -4581,6 +5632,7 @@
       if (targetSnap !== activeTargetId) return;
       if (el) el.setAttribute('aria-pressed', v ? 'true' : 'false');
       blSig = '';
+      liveSig = '';
       uiDirty = true;
       railDirty = true;
     }, bandBindings);
@@ -4590,15 +5642,80 @@
       $('param_mute').setAttribute('aria-pressed', mutedOn ? 'true' : 'false');
     }
 
-    bindToggle($('param_dynon'), bandId(i, 'dynon'), v => {
-      if (targetSnap !== activeTargetId || railBand !== i) return;
-      railDynOn = v;
-      showPiece('dynRow', v);
+    {
+      let dynEl = $('param_dynon');
+      const dynT = tg(bandId(i, 'dynon'));
+      if (dynEl && dynT) {
+        const newDynEl = dynEl.cloneNode(true);
+        dynEl.parentNode.replaceChild(newDynEl, dynEl);
+        dynEl = newDynEl;
+
+        let prevDynToggle = null;
+        const syncDynDisplay = () => {
+          const v = !!dynT.getValue();
+          const dynChanged = (prevDynToggle !== null && v !== prevDynToggle);
+          prevDynToggle = v;
+          const activeMode = comboIndex(bandId(i, 'mode'), 6);
+          railDynOn = (activeMode === 4) || (activeMode === 0 && v);
+          dynEl.classList.toggle('on', railDynOn);
+          if (v && dynChanged && activeMode === 0) subPaneView = 'dyn';
+          if (targetSnap === activeTargetId && railBand === i) {
+            updateBandSubRow();
+            blSig = '';
+          }
+        };
+
+        if (dynT.customListenerId != null && dynT.valueChangedEvent.removeListener)
+          dynT.valueChangedEvent.removeListener(dynT.customListenerId);
+        dynT.customListenerId = dynT.valueChangedEvent.addListener(syncDynDisplay);
+        bandBindings.push({ state: dynT, id: dynT.customListenerId });
+        syncDynDisplay();
+
+        dynEl.addEventListener('click', () => {
+          const curMode = comboIndex(bandId(i, 'mode'), 6);
+          if (curMode === 1 || isColorMode(curMode)) {
+            if (!dynT.getValue()) dynT.setValue(true);
+            setComboIndex(bandId(i, 'mode'), 4);
+            subPaneView = 'dyn';
+            railDynOn = true;
+            dynEl.classList.toggle('on', true);
+            updateBandSubRow();
+            blSig = '';
+            liveSig = '';
+            uiDirty = true;
+          } else if (curMode === 4) {
+            dynT.setValue(false);
+            setComboIndex(bandId(i, 'mode'), 0);
+            railDynOn = false;
+            dynEl.classList.toggle('on', false);
+            updateBandSubRow();
+            blSig = '';
+            liveSig = '';
+            uiDirty = true;
+          } else {
+            const nextVal = !dynT.getValue();
+            dynT.setValue(nextVal);
+            if (nextVal) subPaneView = 'dyn';
+            syncDynDisplay();
+          }
+        });
+      }
+    }
+    bindToggle($('param_spectralon'), bandId(i, 'spectralon'), v => {
+      const turnedOn = v && !railSpecOn;
+      railSpecOn = v;
+      if (turnedOn) subPaneView = 'spec';
+      if (targetSnap === activeTargetId && railBand === i) updateBandSubRow();
     }, bandBindings);
+    const initMode = host ? comboIndex(bandId(i, 'mode'), 6) : (b.mode | 0);
+    updateBandModeUi(initMode);
     if (!host) {
-      railDynOn = !!b.dyn;
-      showPiece('dynRow', railDynOn);
+      railDynOn = (initMode === 4) || (initMode === 0 && !!b.dyn);
+      railSpecOn = !!b.spectral;
+      subPaneView = railSpecOn ? 'spec' : 'dyn';
       $('param_dynon').classList.toggle('on', railDynOn);
+      $('param_spectralon').classList.toggle('on', railSpecOn);
+      updateBandSubRow();
     }
 
     bindSlider($('param_dynrange'), bandId(i, 'dynrange'), fmtDb, null, bandBindings);
@@ -4612,6 +5729,20 @@
     bindToggle($('param_dynscfreqtrack'), bandId(i, 'dynscfreqtrack'), null, bandBindings);
     bindChoicePills($('dynsc-group'), bandId(i, 'dynsc'), ['Self', 'External'], null, bandBindings);
 
+    bindSlider($('param_spectralrange'), bandId(i, 'spectralrange'), fmtDb, null, bandBindings);
+    bindSlider($('param_spectralthreshold'), bandId(i, 'spectralthreshold'), fmtDb, null, bandBindings);
+    bindSlider($('param_spectralsense'), bandId(i, 'spectralsense'), fmtDb, null, bandBindings);
+    bindSlider($('param_spectraltilt'), bandId(i, 'spectraltilt'), v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB/oct', null, bandBindings);
+    bindSlider($('param_spectralattack'), bandId(i, 'spectralattack'), fmtMs, null, bandBindings);
+    bindSlider($('param_spectralrelease'), bandId(i, 'spectralrelease'), fmtRel, null, bandBindings);
+    bindSlider($('param_spectralcoupling'), bandId(i, 'spectralcoupling'), v => Math.round(v) + '%', null, bandBindings);
+    bindChoicePills($('spectraldensity-group'), bandId(i, 'spectraldensity'), ['Low', 'Med', 'High'], null, bandBindings);
+    bindChoicePills($('spectralmode-group'), bandId(i, 'spectralmode'), ['Manual', 'Relative', 'Sidechain'], idx => {
+      updateSpectralModeUi(idx);
+      liveSig = '';
+    }, bandBindings);
+    updateSpectralModeUi(host ? comboIndex(bandId(i, 'spectralmode'), 3) : (b.spectralMode | 0));
+
     $('param_dynthresh').addEventListener('pointerdown', () => {
       const t = tgFor(targetSnap, bandId(i, 'dynauto'));
       if (t && t.getValue()) t.setValue(false);
@@ -4622,12 +5753,15 @@
     }, true);
   }
 
+  if ($('subPaneSwitch')) {
+    $('subPaneSwitch').addEventListener('click', () => {
+      subPaneView = (subPaneView === 'spec') ? 'dyn' : 'spec';
+      updateBandSubRow();
+    });
+  }
+
   $('param_listen').addEventListener('click', () => {
-    const b = bandOf(selected, activeTargetId);
-    if (!b || !b.on) return;
-    const held = Math.round(getReal('listen', RANGES.listen)) === b.i + 1;
-    setReal('listen', RANGES.listen, held ? 0 : b.i + 1);
-    uiDirty = true;
+    toggleBandListen(selected, activeTargetId);
   });
   $('removeBand').addEventListener('click', () => removeBand(selected, activeTargetId));
   if (!host) {
@@ -4655,21 +5789,18 @@
     const b = bandOf(selected, activeTargetId);
     if (!b || !b.on || railBand !== selected || railTarget !== activeTargetId) return;
     const i = b.i;
-    const mutedOn = muteOf(b);
-    const muteBtn = $('param_mute');
-    if (muteBtn) {
-      muteBtn.classList.toggle('on', mutedOn);
-      muteBtn.setAttribute('aria-pressed', mutedOn ? 'true' : 'false');
-    }
+    const listenOn = getListenBand(activeTargetId) === i + 1;
+    const muteOn = isBandMuted(i, activeTargetId);
     const titleEl = $('bandTitle');
     if (titleEl) {
       const tPrefix = activeTargetId ? (trackMeta(activeTargetId).name + ' · ') : '';
-      const wantedTitle = tPrefix + 'Band ' + (i + 1) + (mutedOn ? ' · Muted' : '');
+      const wantedTitle = tPrefix + 'Band ' + (i + 1) + (muteOn ? ' · Muted' : '');
       if (titleEl.textContent !== wantedTitle) titleEl.textContent = wantedTitle;
     }
-    const listenOn = Math.round(getReal('listen', RANGES.listen)) === i + 1;
     $('param_listen').classList.toggle('on', listenOn);
-    if (!railDynOn) return;
+    $('param_mute').classList.toggle('on', muteOn);
+    $('param_mute').setAttribute('aria-pressed', muteOn ? 'true' : 'false');
+    if (!railDynOn && !railSpecOn) return;
 
     const pm = activeTargetId ? peerMeters.get(activeTargetId) : null;
     const rides = pm && pm.rides ? pm.rides : dynRides;
@@ -4679,35 +5810,54 @@
     const auto = tg(bandId(i, 'dynauto'));
     const track = tg(bandId(i, 'dynscfreqtrack'));
     const ride = rides[i] || 0;
-    const sig = [activeTargetId, listenOn, auto && auto.getValue() ? thrs[i].toFixed(1) : '',
+    const specModeIdx = comboIndex(bandId(i, 'spectralmode'), 3);
+    const spGr = (activeTargetId === 0 ? (specBandGr[i] || 0) : 0);
+    const noScWarn = railSpecOn && specModeIdx === 2 && !scActive && Math.abs(spGr) < 0.05;
+    const sig = [activeTargetId, listenOn, muteOn, railDynOn, railSpecOn,
+                 auto && auto.getValue() ? thrs[i].toFixed(1) : '',
                  track && track.getValue() ? b.freq.toFixed(1) : '',
-                 ride.toFixed(1), dets[i].toFixed(1), thrs[i].toFixed(1)].join('|');
+                 ride.toFixed(1), dets[i].toFixed(1), thrs[i].toFixed(1),
+                 spGr.toFixed(1), noScWarn].join('|');
     if (sig === liveSig) return;
     liveSig = sig;
 
-    if (auto && auto.getValue()) {
-      const thrVal = thrs[i];
-      if (Math.abs(ride) >= 0.1 || Math.abs(thrVal - lastAutoThrShown) >= 0.15) {
-        lastAutoThrShown = thrVal;
-        const el = $('param_dynthresh');
+    if (railDynOn) {
+      if (auto && auto.getValue()) {
+        const thrVal = thrs[i];
+        if (Math.abs(ride) >= 0.1 || Math.abs(thrVal - lastAutoThrShown) >= 0.15) {
+          lastAutoThrShown = thrVal;
+          const el = $('param_dynthresh');
+          const span = el.querySelector('span.v');
+          if (span) span.textContent = fmtDb(thrVal);
+          paintKnob(el, toNormR(RANGES.dynthresh, thrVal));
+        }
+      }
+      if (track && track.getValue()) {
+        const el = $('param_dynscfreq');
         const span = el.querySelector('span.v');
-        if (span) span.textContent = fmtDb(thrVal);
-        paintKnob(el, toNormR(RANGES.dynthresh, thrVal));
+        if (span) span.textContent = fmtHz(b.freq);
+        paintKnob(el, toNormR(RANGES.freq, b.freq));
+      }
+      const half = clamp(Math.abs(ride) / 24, 0, 1) * 50;
+      const fill = $('dynRide');
+      fill.style.left = ride < 0 ? (50 - half) + '%' : '50%';
+      fill.style.width = half + '%';
+      $('dynRideVal').textContent = (ride > 0 ? '+' : '') + ride.toFixed(1);
+      $('dynDet').style.width = dbPos(dets[i]) + '%';
+      $('dynThr').style.left = dbPos(thrs[i]) + '%';
+    }
+    if (railSpecOn) {
+      const bar = $('specGrBar');
+      const valEl = $('specGrVal');
+      if (noScWarn) {
+        if (bar) bar.style.width = '0%';
+        if (valEl) valEl.textContent = 'No SC';
+      } else {
+        const pct = clamp(-spGr / 30, 0, 1) * 100;
+        if (bar) bar.style.width = pct.toFixed(1) + '%';
+        if (valEl) valEl.textContent = spGr.toFixed(1) + ' dB';
       }
     }
-    if (track && track.getValue()) {
-      const el = $('param_dynscfreq');
-      const span = el.querySelector('span.v');
-      if (span) span.textContent = fmtHz(b.freq);
-      paintKnob(el, toNormR(RANGES.freq, b.freq));
-    }
-    const half = clamp(Math.abs(ride) / 24, 0, 1) * 50;
-    const fill = $('dynRide');
-    fill.style.left = ride < 0 ? (50 - half) + '%' : '50%';
-    fill.style.width = half + '%';
-    $('dynRideVal').textContent = (ride > 0 ? '+' : '') + ride.toFixed(1);
-    $('dynDet').style.width = dbPos(dets[i]) + '%';
-    $('dynThr').style.left = dbPos(thrs[i]) + '%';
   }
 
   // ------------------------------------------------------------- meters
@@ -4785,18 +5935,439 @@
     railDirty = uiDirty = true;
   }
 
+  // ------------------------------------------------ Slots & Preset Browser
+  const SLOT_LETTERS = ['A', 'B', 'C', 'D'];
+  let headerKit = null;
+  let lastHeaderSlot = 0;
+  let lastHeaderPreset = '';
+  let currentActiveSlot = 0;
+  let populatedSlots = [true, false, false, false];
+  let factoryPresets = [
+    'Init / Flat',
+    'Vocal Presence',
+    'Master Air & Sub Trim',
+    'Acoustic De-Box',
+    'Dynamic De-Harsh',
+    'Bass Tightener',
+  ];
+  let selectedPresetName = '';
+  let pendingDeletePresetName = '';
+
+  const isFactoryPreset = name => {
+    const clean = String(name || '').trim().toLowerCase();
+    return clean !== '' && factoryPresets.some(f => f.toLowerCase() === clean);
+  };
+  const isValidPresetFilename = name => {
+    const clean = String(name || '').trim();
+    if (!clean || clean === '.' || clean === '..' || clean.includes('..')) return false;
+    if (/[\/\\:<>\"|?*]/.test(clean) || clean.endsWith('.')) return false;
+    for (let i = 0; i < clean.length; ++i) {
+      const code = clean.charCodeAt(i);
+      if (code < 0x20 || code === 0x7f) return false;
+    }
+    if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)/i.test(clean)) return false;
+    return true;
+  };
+
+  function applySlotState(activeIdx, popFlags) {
+    if (typeof activeIdx === 'number' && isFinite(activeIdx))
+      currentActiveSlot = clamp(Math.round(activeIdx), 0, 3);
+    if (Array.isArray(popFlags) && popFlags.length >= 4)
+      populatedSlots = popFlags.slice(0, 4).map(Boolean);
+    populatedSlots[currentActiveSlot] = true;
+
+    for (let i = 0; i < 4; ++i) {
+      const btn = $('btn_slot' + i);
+      if (!btn) continue;
+      btn.classList.toggle('on', i === currentActiveSlot);
+      btn.classList.toggle('populated', !!populatedSlots[i]);
+      btn.setAttribute('aria-pressed', i === currentActiveSlot ? 'true' : 'false');
+    }
+    const titleEl = $('slotCopyTitle');
+    if (titleEl) titleEl.textContent = 'Copy Slot ' + SLOT_LETTERS[currentActiveSlot] + ' to';
+    document.querySelectorAll('.slot-copy-target').forEach(btn => {
+      const dst = parseInt(btn.dataset.dst || '-1', 10);
+      btn.hidden = dst === currentActiveSlot;
+      if (dst >= 0 && dst < 4) {
+        btn.textContent = 'Slot ' + SLOT_LETTERS[dst] + (populatedSlots[dst] ? ' (occupied)' : '');
+      }
+    });
+  }
+
+  function closeSlotCopyMenu() {
+    const menu = $('slotCopyMenu');
+    if (menu) menu.hidden = true;
+  }
+
+  function updateDeleteButton() {
+    const delBtn = $('btn_deletePreset');
+    if (!delBtn) return;
+    delBtn.disabled = !selectedPresetName || isFactoryPreset(selectedPresetName);
+  }
+
+  function renderPresetSelect(rawList) {
+    const sel = $('presetSelect');
+    if (!sel) return;
+
+    let factory = [...factoryPresets];
+    let user = [];
+    if (Array.isArray(rawList)) {
+      const fList = [];
+      const uList = [];
+      for (const item of rawList) {
+        const s = String(item || '').trim();
+        if (!s) continue;
+        if (isFactoryPreset(s)) {
+          if (!fList.some(x => x.toLowerCase() === s.toLowerCase())) fList.push(s);
+        } else {
+          if (!uList.some(x => x.toLowerCase() === s.toLowerCase())) uList.push(s);
+        }
+      }
+      if (fList.length) factory = fList;
+      user = uList;
+    } else if (rawList && typeof rawList === 'object' && Array.isArray(rawList.factory)) {
+      factory = rawList.factory.map(x => String(x || '').trim()).filter(Boolean);
+      user = Array.isArray(rawList.user)
+        ? rawList.user.map(x => String(x || '').trim()).filter(Boolean)
+        : [];
+    }
+
+    sel.textContent = '';
+    const ph = document.createElement('option');
+    ph.value = '';
+    ph.disabled = true;
+    ph.hidden = true;
+    ph.textContent = 'Presets…';
+    sel.appendChild(ph);
+
+    const fg = document.createElement('optgroup');
+    fg.label = 'Factory';
+    for (const name of factory) {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      fg.appendChild(opt);
+    }
+    sel.appendChild(fg);
+
+    if (user.length > 0) {
+      const ug = document.createElement('optgroup');
+      ug.label = 'User';
+      for (const name of user) {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        ug.appendChild(opt);
+      }
+      sel.appendChild(ug);
+    }
+
+    const allNames = [...factory, ...user];
+    const matched = selectedPresetName
+      ? allNames.find(n => n.toLowerCase() === selectedPresetName.toLowerCase())
+      : null;
+    if (matched) {
+      selectedPresetName = matched;
+      sel.value = matched;
+    } else {
+      selectedPresetName = '';
+      ph.selected = true;
+      sel.selectedIndex = 0;
+    }
+    updateDeleteButton();
+  }
+
+  async function refreshPresets() {
+    let res = null;
+    if (host) {
+      try { res = await host.call('listPresets'); } catch (e) { res = null; }
+    }
+    renderPresetSelect(res);
+  }
+
+  function closeSaveModal() {
+    const modal = $('presetModal');
+    const errEl = $('presetSaveError');
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    if (modal) modal.hidden = true;
+  }
+
+  function openSaveModal() {
+    closeSlotCopyMenu();
+    const modal = $('presetModal');
+    const inp = $('presetNameInput');
+    const errEl = $('presetSaveError');
+    if (!modal || !inp) return;
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    inp.value = (selectedPresetName && !isFactoryPreset(selectedPresetName)) ? selectedPresetName : '';
+    modal.hidden = false;
+    inp.focus({ preventScroll: true });
+    inp.select();
+  }
+
+  function closeDeleteModal() {
+    pendingDeletePresetName = '';
+    const modal = $('presetDeleteModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function openDeleteModal(name) {
+    closeSlotCopyMenu();
+    if (!name || isFactoryPreset(name)) return;
+    pendingDeletePresetName = name;
+    const msg = $('presetDeleteMsg');
+    const modal = $('presetDeleteModal');
+    if (msg) msg.textContent = 'Delete user preset "' + name + '"? This cannot be undone.';
+    if (modal) modal.hidden = false;
+  }
+
+  {
+    for (let i = 0; i < 4; ++i) {
+      const btn = $('btn_slot' + i);
+      if (!btn) continue;
+      btn.addEventListener('click', async () => {
+        closeSlotCopyMenu();
+        if (activeTargetId !== 0) focusTrack(0);
+        if (i === currentActiveSlot) return;
+        if (host) {
+          try {
+            const res = await host.call('selectSlot', i);
+            if (res && typeof res.activeSlot === 'number') {
+              applySlotState(res.activeSlot, res.slotPopulated);
+              lastHeaderSlot = res.activeSlot;
+              if (headerKit && headerKit.setActiveSlotExternal) headerKit.setActiveSlotExternal(res.activeSlot);
+            }
+            if (headerKit && headerKit.refresh) headerKit.refresh();
+            try { await host.call('requestResponse'); } catch (e) {}
+          } catch (e) {}
+        } else {
+          populatedSlots[i] = true;
+          applySlotState(i, populatedSlots);
+        }
+        uiDirty = railDirty = true;
+      });
+    }
+
+    const copyBtn = $('btn_copySlot');
+    const copyMenu = $('slotCopyMenu');
+    if (copyBtn && copyMenu) {
+      copyBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        if (!copyMenu.hidden) { closeSlotCopyMenu(); return; }
+        applySlotState(currentActiveSlot, populatedSlots);
+        copyMenu.hidden = false;
+        const r = copyBtn.getBoundingClientRect();
+        const mw = copyMenu.offsetWidth || 150;
+        const mh = copyMenu.offsetHeight || 110;
+        const left = clamp(r.left, 8, Math.max(8, window.innerWidth - mw - 8));
+        const top = clamp(r.bottom + 4, 8, Math.max(8, window.innerHeight - mh - 8));
+        copyMenu.style.left = Math.round(left) + 'px';
+        copyMenu.style.top = Math.round(top) + 'px';
+      });
+      copyMenu.addEventListener('pointerdown', ev => ev.stopPropagation());
+      copyMenu.querySelectorAll('.slot-copy-target').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const dst = parseInt(btn.dataset.dst || '-1', 10);
+          const src = currentActiveSlot;
+          closeSlotCopyMenu();
+          if (dst < 0 || dst >= 4 || dst === src) return;
+          if (host) {
+            try {
+              const res = await host.call('copySlot', src, dst);
+              if (res && res.ok) {
+                applySlotState(res.activeSlot, res.slotPopulated);
+                if (headerKit && headerKit.refresh) headerKit.refresh();
+                toast('Copied Slot ' + SLOT_LETTERS[src] + ' to Slot ' + SLOT_LETTERS[dst]);
+              }
+            } catch (e) {}
+          } else {
+            populatedSlots[dst] = true;
+            applySlotState(currentActiveSlot, populatedSlots);
+            toast('Copied Slot ' + SLOT_LETTERS[src] + ' to Slot ' + SLOT_LETTERS[dst]);
+          }
+        });
+      });
+    }
+
+    const sel = $('presetSelect');
+    if (sel) {
+      sel.addEventListener('change', async () => {
+        const name = sel.value;
+        if (!name) return;
+        if (activeTargetId !== 0) focusTrack(0);
+        if (host) {
+          try {
+            const res = await host.call('loadPreset', name);
+            if (res === true || (res && res.ok === true)) {
+              selectedPresetName = name;
+              updateDeleteButton();
+              if (headerKit && headerKit.refresh) headerKit.refresh();
+              try { await host.call('requestResponse'); } catch (e) {}
+              toast('Loaded "' + name + '"');
+            }
+          } catch (e) {}
+        } else {
+          selectedPresetName = name;
+          updateDeleteButton();
+          toast('Loaded "' + name + '"');
+        }
+        uiDirty = railDirty = true;
+        blSig = '';
+      });
+    }
+
+    if ($('btn_savePreset')) $('btn_savePreset').addEventListener('click', openSaveModal);
+    if ($('btn_cancelSave')) $('btn_cancelSave').addEventListener('click', closeSaveModal);
+    if ($('btn_confirmSave')) {
+      $('btn_confirmSave').addEventListener('click', async () => {
+        const modal = $('presetModal');
+        const inp = $('presetNameInput');
+        const errEl = $('presetSaveError');
+        const name = inp ? inp.value.trim() : '';
+        if (modal && modal.hidden && !name) return;
+        const showErr = msg => {
+          if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+        };
+        if (!name) { showErr('Please enter a preset name.'); return; }
+        if (isFactoryPreset(name)) { showErr('Factory presets are read-only and cannot be overwritten.'); return; }
+        if (!isValidPresetFilename(name)) { showErr('Preset name contains invalid characters or a reserved name.'); return; }
+
+        if (host) {
+          try {
+            const res = await host.call('savePreset', name);
+            if (res === true || (res && res.ok === true)) {
+              selectedPresetName = name;
+              await refreshPresets();
+              if (headerKit && headerKit.refresh) headerKit.refresh();
+              closeSaveModal();
+              toast('Saved preset "' + name + '"');
+            } else if (res === false || (res && res.ok === false)) {
+              showErr('Could not save preset.');
+            } else {
+              closeSaveModal();
+            }
+          } catch (e) { closeSaveModal(); }
+        } else {
+          selectedPresetName = name;
+          closeSaveModal();
+          toast('Saved preset "' + name + '"');
+        }
+      });
+    }
+
+    if ($('presetNameInput')) {
+      $('presetNameInput').addEventListener('keydown', ev => {
+        if (ev.key === 'Enter') { ev.preventDefault(); $('btn_confirmSave')?.click(); }
+        else if (ev.key === 'Escape') { ev.preventDefault(); closeSaveModal(); }
+        ev.stopPropagation();
+      });
+    }
+
+    if ($('btn_deletePreset')) {
+      $('btn_deletePreset').addEventListener('click', () => {
+        if (selectedPresetName && !isFactoryPreset(selectedPresetName))
+          openDeleteModal(selectedPresetName);
+      });
+    }
+    if ($('btn_cancelDelete')) $('btn_cancelDelete').addEventListener('click', closeDeleteModal);
+    if ($('btn_confirmDelete')) {
+      $('btn_confirmDelete').addEventListener('click', async () => {
+        const name = pendingDeletePresetName;
+        if (!name) { closeDeleteModal(); return; }
+        if (host) {
+          try {
+            const res = await host.call('deletePreset', name);
+            if (res === true || (res && res.ok === true)) {
+              if (selectedPresetName.toLowerCase() === name.toLowerCase()) selectedPresetName = '';
+              await refreshPresets();
+              if (headerKit && headerKit.refresh) headerKit.refresh();
+              closeDeleteModal();
+              toast('Deleted preset "' + name + '"');
+            } else {
+              closeDeleteModal();
+            }
+          } catch (e) { closeDeleteModal(); }
+        } else {
+          if (selectedPresetName.toLowerCase() === name.toLowerCase()) selectedPresetName = '';
+          closeDeleteModal();
+          toast('Deleted preset "' + name + '"');
+        }
+      });
+    }
+
+    for (const modalId of ['presetModal', 'presetDeleteModal']) {
+      const m = $(modalId);
+      if (m) {
+        m.addEventListener('pointerdown', ev => {
+          if (ev.target === m) {
+            if (modalId === 'presetModal') closeSaveModal();
+            else closeDeleteModal();
+          }
+        });
+      }
+    }
+    document.addEventListener('pointerdown', ev => {
+      if (copyMenu && !copyMenu.hidden && !copyMenu.contains(ev.target) && ev.target !== copyBtn)
+        closeSlotCopyMenu();
+    });
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      if (copyMenu && !copyMenu.hidden) closeSlotCopyMenu();
+      if ($('presetModal') && !$('presetModal').hidden) closeSaveModal();
+      if ($('presetDeleteModal') && !$('presetDeleteModal').hidden) closeDeleteModal();
+    });
+    applySlotState(0, [true, false, false, false]);
+    renderPresetSelect(null);
+  }
+
   function initAll() {
     document.querySelectorAll('.knob').forEach(mountKnob);
     mountPills($('shape-group'), SHAPES);
     mountPills($('chan-group'), CHANS);
     mountPills($('dynsc-group'), ['Self', 'External']);
+    mountPills($('spectralmode-group'), ['Manual', 'Relative', 'Sidechain']);
+    mountPills($('spectraldensity-group'), ['Low', 'Med', 'High']);
+    localSl('listen');
+    localCb('listenchan');
     bindGlobalControls();
   }
 
   setTimeout(() => {
     initAll();
     if (window.WDKit) {
-      window.WDKit.mountHeaderKit({ host, onPresetApplied: () => { if (host) host.call('requestResponse').catch(() => {}); } });
+      const syncEqFromHeader = () => {
+        if (host) host.call('requestResponse').catch(() => {});
+        uiDirty = railDirty = true;
+        blSig = '';
+      };
+      headerKit = window.WDKit.mountHeaderKit({
+        host,
+        onPresetApplied: syncEqFromHeader,
+        onParametersChanged: syncEqFromHeader,
+        onStateChange: st => {
+          if (!st) return;
+          if (typeof st.activeSlot === 'number') {
+            const slotChanged = st.activeSlot !== lastHeaderSlot;
+            lastHeaderSlot = st.activeSlot;
+            applySlotState(st.activeSlot, populatedSlots);
+            if (slotChanged && activeTargetId !== 0) focusTrack(0);
+          }
+          if (typeof st.currentPreset === 'string' && st.currentPreset !== lastHeaderPreset) {
+            lastHeaderPreset = st.currentPreset;
+            selectedPresetName = st.currentPreset;
+            updateDeleteButton();
+          }
+        },
+      });
+      for (const gid of ['slotControlGroup', 'presetControlGroup']) {
+        const g = $(gid);
+        if (g) {
+          g.hidden = true;
+          g.style.display = 'none';
+          if (g.previousElementSibling && g.previousElementSibling.classList.contains('headsep'))
+            g.previousElementSibling.style.display = 'none';
+        }
+      }
       window.WDKit.syncGlobalTheme(host, applyTheme);
       window.WDKit.enhanceAllKnobs(id => sl(id));
     }
@@ -4864,6 +6435,12 @@
         }
         if (moved && activeTargetId === 0) uiDirty = true;
       }
+      if (Array.isArray(m.spectralBandGr) && activeTargetId === 0) {
+        for (let b = 0; b < 24; ++b) {
+          const v = m.spectralBandGr[b];
+          specBandGr[b] = (typeof v === 'number' && isFinite(v)) ? v : 0;
+        }
+      }
       if (activeTargetId === 0) {
         mInT = (typeof m.in === 'number' && isFinite(m.in)) ? m.in : -70;
         mOutT = (typeof m.out === 'number' && isFinite(m.out)) ? m.out : -70;
@@ -4874,6 +6451,16 @@
         if (typeof m.scActive === 'boolean' && m.scActive !== scActive) {
           scActive = m.scActive;
           uiDirty = true;
+        }
+      }
+      if (typeof m.activeSlot === 'number' || Array.isArray(m.slotPopulated)) {
+        applySlotState(
+          typeof m.activeSlot === 'number' ? m.activeSlot : currentActiveSlot,
+          Array.isArray(m.slotPopulated) ? m.slotPopulated : populatedSlots
+        );
+        if (typeof m.activeSlot === 'number') {
+          lastHeaderSlot = m.activeSlot;
+          if (headerKit && headerKit.setActiveSlotExternal) headerKit.setActiveSlotExternal(m.activeSlot);
         }
       }
     });
@@ -4888,6 +6475,27 @@
         }
         uiDirty = true;
       }
+    });
+    host.on('spectralGr', payload => {
+      if (!payload) return;
+      specGrActive = !!payload.active;
+      if (specGrActive && Array.isArray(payload.bins)) {
+        for (let b = 0; b < SPEC_BINS; ++b) {
+          const v = payload.bins[b];
+          specGrTarget[b] = (typeof v === 'number' && isFinite(v)) ? clamp(v, -36, 0) : 0;
+        }
+      } else {
+        specGrTarget.fill(0);
+      }
+      if (Array.isArray(payload.bands)) {
+        for (let b = 0; b < 24; ++b) {
+          const v = payload.bands[b];
+          specBandGr[b] = (typeof v === 'number' && isFinite(v)) ? v : 0;
+        }
+      } else if (!specGrActive) {
+        specBandGr.fill(0);
+      }
+      uiDirty = true;
     });
     host.on('peerResponses', payload => {
       if (!payload || !Array.isArray(payload.peers)) return;
@@ -4973,10 +6581,23 @@
         if (typeof state.selfColorIndex === 'number') selfMeta.colorIndex = state.selfColorIndex;
         if (state.multiViewMode === 'split') multiViewMode = 'split';
         if (Array.isArray(state.pinnedPeerNames)) pendingRestorePinnedNames = state.pinnedPeerNames.slice();
+        if (Array.isArray(state.factoryPresets) && state.factoryPresets.length)
+          factoryPresets = state.factoryPresets.map(x => String(x || '').trim()).filter(Boolean);
+        if (typeof state.activeSlot === 'number' || Array.isArray(state.slotPopulated)) {
+          applySlotState(
+            typeof state.activeSlot === 'number' ? state.activeSlot : 0,
+            Array.isArray(state.slotPopulated) ? state.slotPopulated : [true, false, false, false]
+          );
+          if (typeof state.activeSlot === 'number') {
+            lastHeaderSlot = state.activeSlot;
+            if (headerKit && headerKit.setActiveSlotExternal) headerKit.setActiveSlotExternal(state.activeSlot);
+          }
+        }
         renderSelfChip();
         renderSessionHeaderBadge();
       }
     } catch (e) { /* preview */ }
+    if (!window.WDKit) await refreshPresets();
     if (!isWebDemo) {
       await refreshLinkSources();
       await refreshSessionState();
@@ -4986,6 +6607,8 @@
   } else {
     // plain-browser preview
     renderSelfChip();
+    applySlotState(0, [true, false, false, false]);
+    renderPresetSelect(null);
     const freqs = [], total = [];
     for (let i = 0; i < 200; ++i) {
       const f = 10 * Math.pow(3000, i / 199);
@@ -4998,7 +6621,7 @@
                i, on: i < 6, muted: false, shape: 0,
                freq: [60, 180, 520, 1800, 4200, 11000][i] || 1000,
                gain: [4.5, -3.5, 2.5, -5.0, -7.5, 3.0][i] || 0,
-               q: 1.2, slope: 12, chan: 0, dyn: i === 3,
+               q: 1.2, slope: 12, chan: 0, dyn: i === 3, spectral: i === 4,
                curve: i < 6 ? total.map(v => v / 4) : undefined })) };
     selected = 0;
     scActive = true; linkSelected = 'Kick Bus'; linkReceiving = true;

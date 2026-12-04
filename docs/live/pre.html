@@ -132,7 +132,7 @@
   <a href="annihilator.html">WD Annihilator</a>
   <a href="damper.html">WD Damper</a>
   <a href="outboard.html">WD Outboard</a>
-  <a href="../demos/">17 A/B Demos</a>
+  <a href="../player/">17 A/B Demos</a>
   <a href="../">Home</a>
 </nav>
 
@@ -211,7 +211,7 @@ const KNOBS = [
   { id: P.gain,  name: 'Gain',   min: -25, max: 80,  def: 0,   fmt: v => (v >= 0 ? '+' : '') + v.toFixed(0) + ' dB' },
   { id: P.toast, name: 'Toast',  min: 0,   max: 100, def: 45,  fmt: v => v.toFixed(0) + ' %' },
   { id: P.iron,  name: 'Iron',   min: 0.5, max: 2.0, def: 1.0, fmt: v => v.toFixed(2) + 'x' },
-  { id: P.hpf,   name: 'HPF',    min: 0,   max: 400, def: 0,   fmt: v => v < 1 ? 'OFF' : v.toFixed(0) + ' Hz' },
+  { id: P.hpf,   name: 'HPF',    min: 0,   max: 400, def: 0,   fmt: v => v < 20 ? 'OFF' : v.toFixed(0) + ' Hz' },
   { id: P.level, name: 'Output', min: -24, max: 24,  def: 0,   fmt: v => (v >= 0 ? '+' : '') + v.toFixed(1) + ' dB' },
 ];
 

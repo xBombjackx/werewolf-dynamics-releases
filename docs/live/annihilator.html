@@ -42,7 +42,7 @@ mountLiveDemo({
   meter: {
     ticks: ['-24', '-12', 'AG 0', '+12', '+24 dB'],
     init: 'AG +0.0 dB · Out -70.0 dB',
-    pct: m => Math.min(100, Math.max(0, (m.ag + 24) / 48 * 100)),
+    pct: m => Math.min(100, Math.max(0, (m.gr + 24) / 48 * 100)),
     text: m => `AG ${m.gr >= 0 ? '+' : ''}${m.gr.toFixed(1)} dB · Out ${m.ag.toFixed(1)} dB`,
   },
 });

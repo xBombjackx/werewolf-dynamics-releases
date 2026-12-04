@@ -49,25 +49,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#a3391a;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -77,7 +59,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#8c2f14;
@@ -259,12 +241,12 @@
     white-space: nowrap;
   }
   .spec-legend .sw.key { background: #38bdf8; }
-  :root[data-theme="japandi-light"] .spec-legend .lg-item.key {
+  :root[data-theme="light"] .spec-legend .lg-item.key {
     color: #0284c7;
     background: rgba(2, 132, 199, 0.12);
     border-color: rgba(2, 132, 199, 0.28);
   }
-  :root[data-theme="japandi-light"] .spec-legend .sw.key { background: #0284c7; }
+  :root[data-theme="light"] .spec-legend .sw.key { background: #0284c7; }
   .well-title { font: 700 11px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
   .well-hint { font: 500 11.5px/1 var(--font); color: var(--muted); white-space: nowrap; }
   .well-hint.accent { color: var(--accent-deep); font-weight: 600; }
@@ -331,7 +313,7 @@
   .pill.power.on { background: var(--well); color: #f9f4ed; }
   .pill.power.on .led { background: #34d399; box-shadow: 0 0 7px #34d399; }
 
-  /* exclusive groups sit in a track-coloured bed */
+  /* exclusive groups sit in a track-colored bed */
   .pillbed { display: flex; gap: 4px; padding: 3px; border-radius: var(--r-pill); background: var(--track); }
   .pillbed button {
     height: 26px; padding: 0 14px; border-radius: var(--r-pill); border: 0;
@@ -419,6 +401,19 @@
   /* ---------- modulation strip ---------- */
   .mod { flex: 0 0 auto; }
   .mod-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  #xlfoSyncDivSelect {
+    height: 28px;
+    padding: 0 7px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: var(--track);
+    color: var(--text);
+    font: 600 11.5px/1 var(--font);
+    cursor: pointer;
+    outline: none;
+  }
+  #xlfoSyncDivSelect option { background: var(--panel); color: var(--text); }
+  #xlfoSyncDivSelect:disabled { opacity: 0.45; cursor: default; }
   .mod-title { display: flex; flex-direction: column; gap: 3px; }
   .mod-title .t { font: 700 10.5px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); }
   .mod-title .s { font: 500 11px/1 var(--font); color: var(--muted); }
@@ -542,7 +537,7 @@
   .knob input.v-edit {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -642,9 +637,8 @@
     <button class="pill sm header-audition-pill" id="param_delta" title="Listen to ONLY what the saturator is adding — the harmonics on their own.">Delta</button>
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div id="buildTag">—</div>
   </header>
@@ -719,6 +713,7 @@
             <div class="vsep"></div>
             <div class="bandacts">
               <button class="pill" id="param_bandsolo1" title="Hear this band on its own.">Solo band</button>
+              <button class="pill" id="param_bandmute1" title="Mute this band in the output.">Mute band</button>
               <button class="pill" id="param_bandbypass1" title="Leave this band clean.">Bypass band</button>
             </div>
           </div>
@@ -737,6 +732,7 @@
             <div class="vsep"></div>
             <div class="bandacts">
               <button class="pill" id="param_bandsolo2">Solo band</button>
+              <button class="pill" id="param_bandmute2" title="Mute this band in the output.">Mute band</button>
               <button class="pill" id="param_bandbypass2">Bypass band</button>
             </div>
           </div>
@@ -755,6 +751,7 @@
             <div class="vsep"></div>
             <div class="bandacts">
               <button class="pill" id="param_bandsolo3">Solo band</button>
+              <button class="pill" id="param_bandmute3" title="Mute this band in the output.">Mute band</button>
               <button class="pill" id="param_bandbypass3">Bypass band</button>
             </div>
           </div>
@@ -773,6 +770,7 @@
             <div class="vsep"></div>
             <div class="bandacts">
               <button class="pill" id="param_bandsolo4">Solo band</button>
+              <button class="pill" id="param_bandmute4" title="Mute this band in the output.">Mute band</button>
               <button class="pill" id="param_bandbypass4">Bypass band</button>
             </div>
           </div>
@@ -810,9 +808,19 @@
             <div class="knobs" style="gap: 12px;">
               <div class="knob sm" id="xlfo_rate" data-label="Rate" data-size="38" title="How fast this LFO cycles. On its own it does nothing until you point it at a control below."></div>
               <div class="knob sm" id="xlfo_phase" data-label="Phase" data-size="38" title="Where in its cycle this LFO starts. Offset two LFOs so they don't move in lockstep."></div>
-              <div class="knob sm" id="xlfo_snap" data-label="Snap" data-size="38" title="Quantise the LFO into steps instead of a smooth sweep."></div>
+              <div class="knob sm" id="xlfo_snap" data-label="Snap" data-size="38" title="Quantize the LFO into steps instead of a smooth sweep."></div>
             </div>
             <button class="pill sm" id="xlfo_balance" title="Bipolar: the LFO swings both above and below center.">Bipolar</button>
+            <button class="pill sm on" id="xlfoSyncBtn" title="Lock this LFO's pattern to the host tempo.">Sync</button>
+            <select id="xlfoSyncDivSelect" title="Tempo-synced pattern cycle length.">
+              <option value="0.25">1/16</option>
+              <option value="0.5">1/8</option>
+              <option value="1" selected>1/4</option>
+              <option value="2">1/2</option>
+              <option value="4">1 bar</option>
+              <option value="8">2 bars</option>
+              <option value="16">4 bars</option>
+            </select>
           </div>
           <div class="pane mod-pane" id="mod_pane_env">
             <button class="pill sm" id="param_envext" title="Trigger envelope follower from the selected WD Beacon track or DAW sidechain bus instead of main input.">Ext Key</button>
@@ -881,7 +889,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
 
-  // Canvas 2D silently rejects 'var(--x)' colour strings, so the theme is
+  // Canvas 2D silently rejects 'var(--x)' color strings, so the theme is
   // resolved to literals once and the wells draw from these.
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const COL = {
@@ -891,9 +899,9 @@
     cream:     cssVar('--cream')      || '#f2f5fa',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -907,8 +915,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -956,8 +964,8 @@
   for (let i = 0; i < 3; ++i) {
     const steps = [];
     for (let step = 0; step < 32; ++step)
-      steps.push({ index: step, value: 0.5 - 0.5 * Math.cos(2 * Math.PI * ((step + 1) / 16)), glide: 100.0, slope: 0.0 });
-    xlfosState.push({ index: i, numSteps: 16, isSynced: false, syncRateBeats: 1.0, retriggerMode: 0, steps });
+      steps.push({ index: step, value: step % 2 === 0 ? 0.0 : 1.0, glide: 100.0, slope: 0.0 });
+    xlfosState.push({ index: i, numSteps: 4, isSynced: true, syncRateBeats: 1.0, retriggerMode: 1, steps });
   }
 
   const SRC_META = {
@@ -1010,6 +1018,44 @@
 
   // Full words, per the language. The DSP order is unchanged.
   const SHAPER_CHOICES = ["Tanh", "Diode", "Asymmetric", "Tape", "Tube", "Transformer", "Fold"];
+  const CHAR_META = [
+    {
+      name: "Tanh",
+      summary: "Symmetric odd harmonics",
+      tooltip: "Tanh: symmetric odd-harmonic soft clipper with smooth, balanced saturation."
+    },
+    {
+      name: "Diode",
+      summary: "Shockley asymmetric soft knee",
+      tooltip: "Diode: Shockley-style asymmetric diode clipper — clean below the threshold with a crisp soft-knee turn-on."
+    },
+    {
+      name: "Asymmetric",
+      summary: "Dual-ceiling 2nd + 3rd warmth",
+      tooltip: "Asymmetric: dual-ceiling asymmetric soft clipper generating rich 2nd and 3rd harmonics."
+    },
+    {
+      name: "Tape",
+      summary: "Pre/de-emphasis, hysteresis & HF rolloff",
+      tooltip: "Tape: analog tape machine with +6/-6 dB pre/de-emphasis, bias warmth, magnetic hysteresis, flux compression, and HF self-erasure."
+    },
+    {
+      name: "Tube",
+      summary: "Triode 2nd-harmonic grid sag",
+      tooltip: "Tube: triode plate asymmetry with rich 2nd harmonics and dynamic grid-bias sag on peaks."
+    },
+    {
+      name: "Transformer",
+      summary: "1/f LF iron-core flux & hysteresis",
+      tooltip: "Transformer: iron-core saturation with +9/-9 dB low-frequency flux weighting and B-H hysteresis for bass weight."
+    },
+    {
+      name: "Fold",
+      summary: "Smooth multi-lobe wavefolder",
+      tooltip: "Fold: smooth asymmetric sinusoidal wavefolder delivering musical multi-lobe upper harmonics."
+    }
+  ];
+  const CHAR_TOOLTIPS = CHAR_META.map(m => m.tooltip);
 
   const sliders = {}, combos = {}, toggles = {};
   const sl = id => { if (!host) return null; if (!sliders[id]) sliders[id] = host.slider(id); return sliders[id]; };
@@ -1047,7 +1093,7 @@
 
   // A choice parameter as a row of pills. Replaces both the old button group
   // and the per-band <select> — one control shape for one kind of parameter.
-  function bindChoicePills(groupEl, id, choices, onChange = null) {
+  function bindChoicePills(groupEl, id, choices, onChange = null, tooltips = null) {
     if (!groupEl) return;
     groupEl.innerHTML = '';
     choices.forEach((name, i) => {
@@ -1055,6 +1101,7 @@
       b.className = 'pill sm';
       b.dataset.index = String(i);
       b.textContent = name;
+      if (tooltips && tooltips[i]) b.title = tooltips[i];
       groupEl.appendChild(b);
     });
     const buttons = groupEl.querySelectorAll('button');
@@ -1126,35 +1173,70 @@
   }
   new ResizeObserver(fitCurveCanvas).observe(curveCanvas);
 
-  // Pure waveshaping functions matching WdSat.h precisely
+  // Pure waveshaping functions matching WdShaper.h / WdSat.h precisely
   const shapeTanh = (x, g) => Math.tanh(x * g);
-  const shapeDiode = (x, g) => clamp(x * g, -1.0, 1.0);
-  const shapeAsymmetric = (x, g) => {
-    const b = 0.5 + 0.5 * Math.tanh((g - 1.0) * 0.25);
-    return Math.tanh(x * g + b) - Math.tanh(b);
+  const shapeDiode = (x, g) => {
+    const u = x * g;
+    const vPos = 0.48, lPos = 0.37;
+    const vNeg = 0.34, lNeg = 0.31;
+    if (u > vPos) return vPos + lPos * (1.0 - Math.exp(-(u - vPos) / lPos));
+    if (u < -vNeg) return -vNeg - lNeg * (1.0 - Math.exp((u + vNeg) / lNeg));
+    return u;
   };
-  const shapeTape = (x, g) => { const u = x * g; return u / Math.sqrt(1.0 + u * u); };
+  const shapeAsymmetric = (x, g) => {
+    const u = x * g;
+    const k = u >= 0.0 ? 0.72 : 1.38;
+    const c2 = 0.18 * Math.tanh(0.25 * g);
+    const tu = Math.tanh(u);
+    return Math.tanh(k * u) / k + c2 * tu * tu;
+  };
+  const shapeTape = (x, g) => {
+    const u = x * g;
+    const beta = 0.14 * Math.tanh(0.35 * Math.max(0.0, g - 1.0));
+    const invSqrt = 1.0 / Math.sqrt(1.0 + u * u);
+    return u * invSqrt + beta * (invSqrt - 1.0);
+  };
   const shapeTube = (x, g) => {
-    const b = 0.35 * Math.tanh((g - 1.0) * 0.25);
-    const u = x * g, tu = Math.tanh(u);
-    return tu + b * tu * tu;
+    const u = x * g;
+    const k = u >= 0.0 ? 0.80 : 1.20;
+    const b = 0.22 * Math.tanh(0.30 * g);
+    const tu = Math.tanh(u);
+    return Math.tanh(k * u) / k + b * tu * tu;
   };
   const shapeTransformer = (x, g) => {
-    const u = x * g, tu = Math.tanh(u);
-    return tu + (1.0 / 3.0) * tu * tu * tu;
+    const u = x * g;
+    const b = 0.06 * Math.tanh(0.35 * g);
+    const tu = Math.tanh(u);
+    return tu - 0.20 * tu * tu * tu + b * tu * tu;
   };
   const shapeFold = (x, g) => {
     const u = x * g;
-    const n = Math.floor(u * 0.5 + 0.5);
-    return ((n % 2 === 0) ? 1.0 : -1.0) * (u - 2.0 * n);
+    const phi0 = 0.22 * Math.tanh(0.25 * Math.max(0.0, g - 1.0));
+    return Math.sin(u + phi0) - Math.sin(phi0);
   };
 
-  function shaperRms(shaper, amp, g) {
+  const SHAPERS = [shapeTanh, shapeDiode, shapeAsymmetric, shapeTape, shapeTube, shapeTransformer, shapeFold];
+
+  function evalSteadyProbe(x, charIdx, amp, g) {
+    const shaper = SHAPERS[charIdx] || shapeTanh;
+    if (charIdx === 3) {
+      const gEff = g / (1.0 + 0.18 * Math.tanh(0.25 * Math.max(0.0, g - 1.0)) * (0.95 * amp));
+      return shapeTape(x, gEff);
+    }
+    if (charIdx === 4) {
+      const vSag = 0.38 * Math.tanh(0.45 * Math.max(0.0, g * amp - 0.6)) * 0.85;
+      const biasOff = vSag / Math.max(1e-3, g);
+      return shapeTube(x - biasOff, g) - shapeTube(-biasOff, g);
+    }
+    return shaper(x, g);
+  }
+
+  function shaperRms(charIdx, amp, g) {
     let sumOut = 0.0;
-    const steps = 32;
+    const steps = 64;
     for (let k = 0; k < steps; ++k) {
       const testX = amp * Math.sin(2.0 * Math.PI * k / steps);
-      const testY = shaper(testX, g);
+      const testY = evalSteadyProbe(testX, charIdx, amp, g);
       sumOut += testY * testY;
     }
     return Math.sqrt(Math.max(1e-12, sumOut / steps));
@@ -1162,9 +1244,39 @@
 
   // Block-rate satAutoGain calibration, mirrored so the drawn curve is the
   // curve you hear rather than the raw shaper.
-  function autoGain(shaper, g) {
+  function autoGain(charIdx, g) {
     const inRms = 0.25 * Math.SQRT1_2;
-    return clamp(inRms / shaperRms(shaper, 0.25, g), 0.0316, 31.6);
+    return clamp(inRms / shaperRms(charIdx, 0.25, g), 0.0316, 31.6);
+  }
+
+  function computeHarmonicPreview(charIdx, g) {
+    const N = 32;
+    const amp = 0.45;
+    const yBuf = new Float64Array(N);
+    const probeG = charIdx === 5 ? g * 2.2 : g; // reflect LF flux weighting for Transformer
+    for (let n = 0; n < N; ++n) {
+      const x = amp * Math.sin(2.0 * Math.PI * n / N);
+      let y = evalSteadyProbe(x, charIdx, amp, probeG);
+      if (charIdx === 3) {
+        const driveNorm = Math.tanh(0.18 * Math.max(0.0, g - 1.0));
+        y *= (1.0 - 0.14 * driveNorm); // reflect Tape HF self-erasure warmth
+      }
+      yBuf[n] = y;
+    }
+    const mags = [];
+    let fund = 1e-9;
+    for (let h = 1; h <= 7; ++h) {
+      let re = 0.0, im = 0.0;
+      for (let n = 0; n < N; ++n) {
+        const ang = 2.0 * Math.PI * h * n / N;
+        re += yBuf[n] * Math.cos(ang);
+        im += yBuf[n] * Math.sin(ang);
+      }
+      const m = Math.sqrt(re * re + im * im) * (2.0 / N);
+      if (h === 1) fund = Math.max(1e-9, m);
+      else mags.push(m / fund);
+    }
+    return mags; // H2..H7 normalized to fundamental
   }
 
   function drawCurve() {
@@ -1194,11 +1306,10 @@
     const modulatedCharIdx = clamp(Math.round(charIdx + (liveDestOffsets[charDestId] || 0.0)), 0, 6);
     const gBase = Math.pow(10.0, driveDb / 20.0);
     const g = Math.pow(10.0, modulatedDriveDb / 20.0);
-    const shaper = [shapeTanh, shapeDiode, shapeAsymmetric, shapeTape, shapeTube,
-                    shapeTransformer, shapeFold][modulatedCharIdx] || shapeTanh;
-    let ag = autoGain(shaper, gBase);
+    const shaper = SHAPERS[modulatedCharIdx] || shapeTanh;
+    let ag = autoGain(modulatedCharIdx, gBase);
     if (Math.abs(g - gBase) > 1e-4) {
-      ag = clamp(ag * (shaperRms(shaper, 0.5, gBase) / Math.max(1e-6, shaperRms(shaper, 0.5, g))), 0.0316, 31.6);
+      ag = clamp(ag * (shaperRms(modulatedCharIdx, 0.5, gBase) / Math.max(1e-6, shaperRms(modulatedCharIdx, 0.5, g))), 0.0316, 31.6);
     }
 
     const pad = 18;
@@ -1220,6 +1331,35 @@
     curveCtx.lineTo(pad + drawW, pad);
     curveCtx.stroke();
     curveCtx.setLineDash([]);
+
+    // Secondary reference trace for stateful character physics
+    if (modulatedCharIdx === 3 || modulatedCharIdx === 4 || modulatedCharIdx === 5) {
+      curveCtx.save();
+      curveCtx.strokeStyle = hexToRgba(COL.accentLit, 0.36);
+      curveCtx.lineWidth = 1.4;
+      curveCtx.setLineDash([4, 3]);
+      curveCtx.beginPath();
+      for (let px = 0; px <= drawW; ++px) {
+        const x = (px / drawW) * 2.0 - 1.0;
+        let secOut = shaper(x, g);
+        if (modulatedCharIdx === 3) {
+          // Tape: HF self-erasure / flux-compressed dynamic trace
+          const driveNorm = Math.tanh(0.18 * Math.max(0.0, g - 1.0));
+          const kErase = 1.0 - 0.332 * driveNorm;
+          secOut = shapeTape(x, g * 0.85) * kErase;
+        } else if (modulatedCharIdx === 4) {
+          // Tube: dynamic grid-bias sag trace under hot peaks
+          secOut = evalSteadyProbe(x, 4, 0.75, g);
+        } else if (modulatedCharIdx === 5) {
+          // Transformer: +9 dB low-frequency flux-weighted curve
+          secOut = shapeTransformer(x, g * 2.818) * 0.42;
+        }
+        const y = yFor(secOut);
+        px ? curveCtx.lineTo(pad + px, y) : curveCtx.moveTo(pad + px, y);
+      }
+      curveCtx.stroke();
+      curveCtx.restore();
+    }
 
     // the setting: accent
     curveCtx.strokeStyle = COL.accentLit;
@@ -1251,6 +1391,32 @@
       curveCtx.arc(pad + drawW / 2 + spanPx, yFor(shaper(excursion, g)), 4, 0, Math.PI * 2);
       curveCtx.fill();
     }
+
+    // Active mode physical summary (top-left) + compact H2..H7 harmonic distribution bars (bottom-right)
+    const meta = CHAR_META[modulatedCharIdx] || CHAR_META[0];
+    curveCtx.save();
+    curveCtx.font = '600 9.5px ' + cssVar('--font');
+    curveCtx.fillStyle = ink(0.46);
+    curveCtx.textAlign = 'left';
+    curveCtx.textBaseline = 'top';
+    curveCtx.fillText(meta.summary, 10, 8);
+
+    const harmonics = computeHarmonicPreview(modulatedCharIdx, g);
+    const barW = 6, barGap = 4, chartH = 28;
+    const totalBarW = harmonics.length * barW + (harmonics.length - 1) * barGap;
+    const bx0 = cW - totalBarW - 10;
+    const by0 = cH - 12;
+    curveCtx.fillStyle = ink(0.10);
+    curveCtx.fillRect(bx0 - 4, by0 - chartH - 4, totalBarW + 8, chartH + 8);
+    for (let i = 0; i < harmonics.length; ++i) {
+      const hOrder = i + 2;
+      const normMag = clamp(Math.sqrt(harmonics[i] * 2.2), 0.04, 1.0);
+      const bh = Math.max(2, normMag * (chartH - 4));
+      const bx = bx0 + i * (barW + barGap);
+      curveCtx.fillStyle = (hOrder % 2 === 0) ? COL.accentLit : ink(0.68);
+      curveCtx.fillRect(bx, by0 - bh, barW, bh);
+    }
+    curveCtx.restore();
   }
 
   // --------------------------------------------- crossover well (draggable)
@@ -1419,11 +1585,18 @@
     const plotH = sH - axis;
     const { bandCount, splits } = readSplits();
 
-    // Bands alternate two subtle washes when multiband is active
+    const isBandMuted = b => {
+      if (bandCount <= 1) return false;
+      const t = tg('bandmute' + (b + 1));
+      return !!(t && t.getValue());
+    };
+
+    // Bands alternate two subtle washes when multiband is active (dimmed when muted)
     let sx = 0;
     for (let b = 0; b < bandCount; ++b) {
       const ex = b < bandCount - 1 ? hzToX(splits[b]) : sW;
-      splitCtx.fillStyle = ink(b % 2 === 0 ? 0.055 : 0.028);
+      const muted = isBandMuted(b);
+      splitCtx.fillStyle = muted ? ink(0.012) : ink(b % 2 === 0 ? 0.055 : 0.028);
       splitCtx.fillRect(sx, 0, ex - sx, plotH);
       sx = ex;
     }
@@ -1464,7 +1637,7 @@
     drawSpecTrace(curPre, plotH, ink(0.08), ink(0.32), 1.2, true);
     drawSpecTrace(curPost, plotH, outGrad, COL.accentLit, 1.8, true);
 
-    const isLight = document.documentElement.getAttribute('data-theme') === 'japandi-light';
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const keyStroke = isLight ? '#0284c7' : '#38bdf8';
     const keyTopRgba = isLight ? 'rgba(2, 132, 199, 0.24)' : 'rgba(56, 189, 248, 0.24)';
     const keyBotRgba = isLight ? 'rgba(2, 132, 199, 0.02)' : 'rgba(56, 189, 248, 0.02)';
@@ -1482,10 +1655,11 @@
       for (let b = 0; b < bandCount; ++b) {
         const ex = b < bandCount - 1 ? hzToX(splits[b]) : sW;
         const cx = sx + (ex - sx) / 2;
-        const label = 'BAND ' + (b + 1);
+        const muted = isBandMuted(b);
+        const label = muted ? ('BAND ' + (b + 1) + ' · MUTED') : ('BAND ' + (b + 1));
         const tw = splitCtx.measureText(label).width;
         if (ex - sx > tw + 22) {
-          splitCtx.fillStyle = 'rgba(46, 43, 37, 0.85)';
+          splitCtx.fillStyle = muted ? 'rgba(68, 36, 32, 0.88)' : 'rgba(46, 43, 37, 0.85)';
           splitCtx.beginPath();
           if (splitCtx.roundRect) {
             splitCtx.roundRect(cx - tw / 2 - 7, plotH - 26, tw + 14, 16, 8);
@@ -1493,7 +1667,7 @@
             splitCtx.rect(cx - tw / 2 - 7, plotH - 26, tw + 14, 16);
           }
           splitCtx.fill();
-          splitCtx.fillStyle = ink(b === currentBandIdx ? 0.85 : 0.45);
+          splitCtx.fillStyle = muted ? 'rgba(255, 220, 210, 0.92)' : ink(b === currentBandIdx ? 0.85 : 0.45);
           splitCtx.fillText(label, cx, plotH - 17.5);
         }
         sx = ex;
@@ -1644,14 +1818,17 @@
         });
       }
       bindToggle($('param_bandsolo' + b), 'bandsolo' + b);
+      bindToggle($('param_bandmute' + b), 'bandmute' + b, () => drawSplits());
       bindToggle($('param_bandbypass' + b), 'bandbypass' + b);
       bindChoicePills($('char-group-' + b), 'bandchar' + b, SHAPER_CHOICES, () => {
         if (b === currentBandIdx + 1) {
           const idx = comboIndex('bandchar' + b, SHAPER_CHOICES.length);
-          $('activeShaperLabel').textContent = SHAPER_CHOICES[idx] || 'Tanh';
+          const lbl = $('activeShaperLabel');
+          lbl.textContent = SHAPER_CHOICES[idx] || 'Tanh';
+          lbl.title = (CHAR_META[idx] || CHAR_META[0]).tooltip;
           drawCurve();
         }
-      });
+      }, CHAR_TOOLTIPS);
     }
   }
 
@@ -1682,7 +1859,9 @@
 
     const idx = multi ? comboIndex('bandchar' + b, SHAPER_CHOICES.length)
                       : comboIndex('character', SHAPER_CHOICES.length);
-    $('activeShaperLabel').textContent = SHAPER_CHOICES[idx] || 'Tanh';
+    const lbl = $('activeShaperLabel');
+    lbl.textContent = SHAPER_CHOICES[idx] || 'Tanh';
+    lbl.title = (CHAR_META[idx] || CHAR_META[0]).tooltip;
 
     updateCurveTitle();
     drawCurve();
@@ -1872,6 +2051,32 @@
   }
 
   // ------------------------------------------------------------- modulation
+  function nearestSyncDivOption(beats) {
+    const sel = $('xlfoSyncDivSelect');
+    if (!sel || !sel.options.length) return String(beats || 1);
+    const target = Number(beats) || 1;
+    let bestVal = sel.options[0].value;
+    let bestDiff = Math.abs(parseFloat(bestVal) - target);
+    for (let i = 1; i < sel.options.length; ++i) {
+      const diff = Math.abs(parseFloat(sel.options[i].value) - target);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestVal = sel.options[i].value;
+      }
+    }
+    return bestVal;
+  }
+  function syncXlfoMetaUI() {
+    const xlfo = xlfosState[currentXlfoIdx];
+    if (!xlfo) return;
+    const syncBtn = $('xlfoSyncBtn');
+    if (syncBtn) syncBtn.classList.toggle('on', !!xlfo.isSynced);
+    const syncDivSel = $('xlfoSyncDivSelect');
+    if (syncDivSel) {
+      syncDivSel.value = nearestSyncDivOption(xlfo.syncRateBeats);
+      syncDivSel.disabled = !xlfo.isSynced;
+    }
+  }
   const xlfoTabs = document.querySelectorAll('#xlfo-tabs button');
   function selectXlfoTab(idx) {
     currentXlfoIdx = clamp(idx, 0, 2);
@@ -1882,6 +2087,7 @@
       p.classList.toggle('on', parseInt(p.dataset.sourceId, 10) === currentXlfoIdx);
     });
     bindActiveXlfoControls();
+    syncXlfoMetaUI();
     drawXlfoCurve();
   }
 
@@ -1898,6 +2104,7 @@
           p.classList.toggle('on', parseInt(p.dataset.sourceId, 10) === currentXlfoIdx);
         });
         bindActiveXlfoControls();
+        syncXlfoMetaUI();
         drawXlfoCurve();
       }
     });
@@ -1991,12 +2198,13 @@
     trace(0, Math.round(xW));
 
     const phase = liveXlfoPhases[currentXlfoIdx];
-    if (typeof phase === 'number' && phase > 0) {
-      const px = clamp(Math.round(phase * xW), 0, xW);
+    if (Number.isFinite(phase)) {
+      const phNorm = ((phase % 1) + 1) % 1;
+      const px = clamp(Math.round(phNorm * xW), 0, xW);
       xCtx.lineWidth = 2.8;
       xCtx.strokeStyle = ink(0.92);
       trace(0, px);
-      const tipY = xYFor(xPatternAt(xlfo, clamp(phase, 0, 0.999999)));
+      const tipY = xYFor(xPatternAt(xlfo, clamp(phNorm, 0, 0.999999)));
       xCtx.fillStyle = COL.cream;
       xCtx.beginPath();
       xCtx.arc(px, tipY, 3.2, 0, Math.PI * 2);
@@ -2101,9 +2309,13 @@
   function applyXlfoPreset(presetName) {
     const xlfo = xlfosState[currentXlfoIdx];
     if (!xlfo || !window.WDKit || !WDKit.buildXlfoPresetSteps) return;
-    const numSteps = xlfo.numSteps || 16;
-    const built = WDKit.buildXlfoPresetSteps(presetName, numSteps);
+    const prevSteps = xlfo.numSteps || 4;
+    const built = WDKit.buildXlfoPresetSteps(presetName, prevSteps);
     const steps = Array.isArray(built) ? built : (built && built.steps ? built.steps : []);
+    const numSteps = (built && typeof built.numSteps === 'number' && built.numSteps > 0)
+      ? clamp(Math.round(built.numSteps), 1, 32)
+      : prevSteps;
+    xlfo.numSteps = numSteps;
     for (let i = 0; i < 32 && i < steps.length; ++i) {
       xlfo.steps[i] = {
         index: i,
@@ -2147,6 +2359,37 @@
       bar.querySelectorAll('[data-xlfo-op]').forEach(btn => {
         btn.addEventListener('click', () => applyXlfoTransform(btn.dataset.xlfoOp));
       });
+    }
+    if ($('xlfoSyncBtn')) {
+      $('xlfoSyncBtn').addEventListener('click', () => {
+        const xlfo = xlfosState[currentXlfoIdx];
+        if (!xlfo) return;
+        xlfo.isSynced = !xlfo.isSynced;
+        syncXlfoMetaUI();
+        saveXlfoConfig(currentXlfoIdx);
+      });
+    }
+    if ($('xlfoSyncDivSelect')) {
+      $('xlfoSyncDivSelect').addEventListener('change', e => {
+        const xlfo = xlfosState[currentXlfoIdx];
+        if (!xlfo) return;
+        xlfo.syncRateBeats = parseFloat(e.target.value) || 1.0;
+        xlfo.isSynced = true;
+        syncXlfoMetaUI();
+        saveXlfoConfig(currentXlfoIdx);
+      });
+    }
+    const autoUnsyncOnRateAdjust = () => {
+      const xlfo = xlfosState[currentXlfoIdx];
+      if (!xlfo || !xlfo.isSynced) return;
+      xlfo.isSynced = false;
+      syncXlfoMetaUI();
+      saveXlfoConfig(currentXlfoIdx);
+    };
+    const rateKnob = $('xlfo_rate');
+    if (rateKnob) {
+      rateKnob.addEventListener('pointerdown', autoUnsyncOnRateAdjust, { capture: true });
+      rateKnob.addEventListener('wheel', autoUnsyncOnRateAdjust, { capture: true, passive: true });
     }
   }
 
@@ -2386,10 +2629,12 @@
     bindStepPills($('bandcount-group'), 'bandcount', () => updateBandAvailability());
     bindChoicePills($('char-group'), 'character', SHAPER_CHOICES, idx => {
       if (bandCountNow() <= 1) {
-        $('activeShaperLabel').textContent = SHAPER_CHOICES[idx] || 'Tanh';
+        const lbl = $('activeShaperLabel');
+        lbl.textContent = SHAPER_CHOICES[idx] || 'Tanh';
+        lbl.title = (CHAR_META[idx] || CHAR_META[0]).tooltip;
         drawCurve();
       }
-    });
+    }, CHAR_TOOLTIPS);
 
     bindToggle($('param_aa'), 'aa');
     bindToggle($('param_delta'), 'delta');
@@ -2619,6 +2864,7 @@
     }
 
     applySlotsToRows();
+    syncXlfoMetaUI();
     fitCurveCanvas();
     fitSplitCanvas();
     fitXCanvas();

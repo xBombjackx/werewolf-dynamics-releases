@@ -13,21 +13,22 @@
     const autoGain = hostCtx.getPlain('autogain') > 0.5;
     const scSource = Math.round(hostCtx.getPlain('scsource'));
 
-    const staticGrDb = inDb => {
+    const staticGrDb = (inDb, overrideKnee) => {
+      const kDb = overrideKnee !== undefined ? clamp(overrideKnee, 0, 72) : kneeDb;
       let ratioTerm = 1.0;
       if (Number.isFinite(ratio) && ratio < 100.0) {
         ratioTerm = 1.0 - 1.0 / Math.max(1.0, ratio);
       }
       const over = inDb - thresholdDb;
       let grDb = 0.0;
-      if (kneeDb <= 0.001) {
+      if (kDb <= 0.001) {
         if (over > 0.0) grDb = -over * ratioTerm;
       } else {
-        if (over <= -0.5 * kneeDb) grDb = 0.0;
-        else if (over >= 0.5 * kneeDb) grDb = -over * ratioTerm;
+        if (over <= -0.5 * kDb) grDb = 0.0;
+        else if (over >= 0.5 * kDb) grDb = -over * ratioTerm;
         else {
-          const t = over + 0.5 * kneeDb;
-          grDb = -(t * t / (2.0 * kneeDb)) * ratioTerm;
+          const t = over + 0.5 * kDb;
+          grDb = -(t * t / (2.0 * kDb)) * ratioTerm;
         }
       }
       if (rangeDb < 40.0) grDb = Math.max(grDb, -rangeDb);
@@ -36,9 +37,10 @@
 
     let autoGainDb = 0.0;
     if (autoGain && scSource === 0) {
+      const agKnee = Math.min(kneeDb, 6.0);
       const refs = [-24.0, -18.0, -12.0, -6.0];
       const wts = [0.15, 0.35, 0.35, 0.15];
-      for (let i = 0; i < 4; i++) autoGainDb += wts[i] * (-staticGrDb(refs[i]));
+      for (let i = 0; i < 4; i++) autoGainDb += wts[i] * (-staticGrDb(refs[i], agKnee));
       autoGainDb = clamp(autoGainDb, 0.0, 24.0);
     }
 
@@ -148,6 +150,7 @@
       { id: 'autothreshold', kind: 'toggle', def: false },
       { id: 'stereolink',    kind: 'slider', min: 0.0,    max: 100.0,   def: 100.0 },
       { id: 'routingmode',   kind: 'combo',  choices: ['L/R', 'Mid-Only', 'Side-Only', 'M-Keyed', 'S-Keyed'], def: 0 },
+      { id: 'character',     kind: 'combo',  choices: ['Clean', 'Tube', 'Diode', 'Bright'], def: 0 },
     ],
 
     nativeFunctions: {
@@ -204,7 +207,9 @@
         }
         if (fresh || lastDetFresh) {
           lastDetFresh = fresh;
-          hostCtx.pushTelemetry(7, 2, detBins, ++seq);
+          const scActive = Math.round(hostCtx.getPlain('scsource')) === 1;
+          const flags = (scActive ? 1 : 0) | (fresh ? 2 : 0);
+          hostCtx.pushTelemetry(7, flags, detBins, ++seq);
         }
       }
     },

@@ -102,10 +102,10 @@
       numSteps: 4,
       isSynced: true,
       syncRateBeats: 1.0,
-      retriggerMode: 0,
+      retriggerMode: 1,
       steps: Array.from({ length: 32 }, (_, s) => ({
         index: s,
-        value: s % 2 === 0 ? 0.8 : -0.8,
+        value: s % 2 === 0 ? 0.0 : 1.0,
         glide: 100.0,
         slope: 0.0,
       })),
@@ -225,7 +225,7 @@
   }
 
   // ------------------------------------------------------------- settings
-  const settings = { theme: 'studio', uiScale: 1.0, tooltips: true };
+  const settings = { theme: 'dark', uiScale: 1.0, tooltips: true };
 
   // --------------------------------------------------------- JUCE relays
   const sliderStates = {};
@@ -547,8 +547,9 @@
           if (x) {
             x.numSteps = clamp(numSteps | 0, 1, 32);
             x.isSynced = !!isSynced;
-            x.syncRateBeats = Number(syncRateBeats) || 1.0;
-            x.retriggerMode = retriggerMode | 0;
+            const beats = Number(syncRateBeats);
+            x.syncRateBeats = (Number.isFinite(beats) && beats > 0.001) ? beats : 1.0;
+            x.retriggerMode = clamp(retriggerMode | 0, 0, 3);
             syncModToWorklet();
           }
           return true;
@@ -559,14 +560,21 @@
           const x = modState.xlfos[xlfoIdx | 0];
           if (x && x.steps[stepIdx | 0]) {
             const st = x.steps[stepIdx | 0];
-            st.value = Number(val) || 0; st.glide = Number(glide) || 0; st.slope = Number(slope) || 0;
+            const v = Number(val), g = Number(glide), sl = Number(slope);
+            st.value = clamp(Number.isFinite(v) ? v : 0, 0, 1);
+            st.glide = clamp(Number.isFinite(g) ? g : 0, 0, 100);
+            st.slope = clamp(Number.isFinite(sl) ? sl : 0, -1, 1);
             syncModToWorklet();
           }
           return true;
         };
       }
       if (name === 'setFollowerExtSc') {
-        return async ext => { modState.followerExtSc = !!ext; return modState.followerExtSc; };
+        return async ext => {
+          modState.followerExtSc = !!ext;
+          syncModToWorklet();
+          return modState.followerExtSc;
+        };
       }
       if (name === 'toggleAB') {
         return async () => {

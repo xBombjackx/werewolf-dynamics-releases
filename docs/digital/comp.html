@@ -47,25 +47,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#8f4c1a;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -75,7 +57,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#7f4213;
@@ -207,9 +189,9 @@
     outline: none;
   }
   .well-hint.key-active { color: #38bdf8; font-weight: 600; }
-  :root[data-theme="japandi-light"] .well-hint.key-active { color: #0284c7; }
+  :root[data-theme="light"] .well-hint.key-active { color: #0284c7; }
   .strip-hint.sc-ready { color: #f59e0b; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-  :root[data-theme="japandi-light"] .strip-hint.sc-ready { color: #b45309; }
+  :root[data-theme="light"] .strip-hint.sc-ready { color: #b45309; }
 
   /* ---------- frame ---------- */
   .body {
@@ -264,17 +246,19 @@
   .panel {
     background: var(--panel);
     border-radius: var(--r-panel);
-    padding: 8px 12px;
+    padding: 7px 10px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   /* Content-sized. Only when the window is shorter than the measured minimum
-     (it can't be — the editor floor is 680) does the rail give way and scroll,
-     so the wells never drop below their floor and nothing is silently cut. */
-  .panel.rail { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
-  .rail-head { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
-  .rail-head .rhgroup { display: flex; align-items: center; gap: 8px; }
+     does the rail give way and scroll, so nothing is silently cut. */
+  .panel.rail { flex: 0 0 auto; min-height: 0; overflow-y: auto; }
+  @media (max-height: 620px) {
+    .panel.rail { flex: 0 1 auto; }
+  }
+  .rail-head { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .rail-head .rhgroup { display: flex; align-items: center; gap: 6px; }
   .rail-range { font: 700 11px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
 
   /* The eight main knobs sit on ONE line: 8 x 70px = 560 fits the 584px rail
@@ -330,9 +314,9 @@
 
   /* ---------- knob ---------- */
   .knob {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
     width: 70px; cursor: ns-resize; touch-action: none;
-    border-radius: 12px; padding: 3px 2px;
+    border-radius: 12px; padding: 1px 2px;
   }
   .knob:hover { background: var(--hover-bg); }
   .knob .klabel { font: 600 10.5px/1 var(--font); color: var(--label); pointer-events: none; }
@@ -341,17 +325,23 @@
   .knob.dragging .v { color: var(--accent-deep); }
   .knob.auto-on .v { color: var(--accent-deep); font-weight: 800; }
   .knob.lg { width: 92px; }
-  .knob.sm { width: auto; flex-direction: row; align-items: center; gap: 7px; }
+  .knob.sm { width: auto; flex-direction: row; align-items: center; gap: 6px; }
   .knob.sm .kstack { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
   .knob.sm .klabel { font-size: 10px; }
-  .knob.sm .v { font-size: 12.5px; }
+  .knob.sm .v { font-size: 12px; }
 
   /* ---------- detector & sidechain strips ---------- */
-  .strip-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
-  .strip-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .strip-panel { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .strip-row { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; width: 100%; }
+  .sc-strip-row { border-top: 1px solid var(--line); padding-top: 5px; gap: 6px 8px; }
+  .sc-strip-row .knob.sm { gap: 4px; }
+  .sc-strip-row .knob.sm .kstack { min-width: 46px; }
+  .sc-strip-row .knob.sm .klabel { font-size: 9px; }
+  .sc-strip-row .knob.sm .v { font-size: 11px; }
+  .strip-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .strip-title { font: 700 10.5px/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); }
   .strip-hint { font: 500 11px/1 var(--font); color: var(--muted); }
-  .vsep { width: 1px; height: 32px; background: var(--line); }
+  .vsep { width: 1px; height: 28px; background: var(--line); }
 
   /* ---------- meters: vertical in desktop, horizontal in bottom bar ---------- */
   .vmeters { flex: 1; min-height: 0; width: 100%; display: flex; gap: 12px; justify-content: center; }
@@ -494,17 +484,29 @@
   }
   .vmeter i { border-radius: 2px; }
 
-  @media (max-width: 1180px) {
-    #buildTag, .sep-build { display: none; }
+  #audition-group {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 3px;
+  }
+  #audition-group .pill.sm {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+
+  @media (max-width: 1220px) {
+    #buildTag, .sep-build, .stat, .sep-stat { display: none; }
+    #selfTrackChip { flex: 0 1 98px; min-width: 62px; }
+    .beacon-select { max-width: 92px; min-width: 68px; }
   }
   @media (max-width: 1040px) {
-    .stat, .sep-stat { display: none; }
-    header { gap: 7px; padding: 0 10px; }
+    header { gap: 6px; padding: 0 10px; }
     .hcell .k { display: none; }
     select.pill { width: 108px; }
     .pill.sm { padding: 0 9px; }
-    .beacon-select { max-width: 96px; min-width: 74px; }
-    #selfTrackChip { flex: 0 1 104px; min-width: 68px; }
+    #audition-group .pill.sm { padding: 0 7px; }
   }
   @media (max-width: 860px) {
     header { padding: 0 10px; gap: 6px; }
@@ -524,7 +526,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -569,9 +571,8 @@
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="headsep sep-stat"></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep sep-build"></div>
     <div id="buildTag">—</div>
@@ -669,32 +670,41 @@
         </div>
 
         <div class="strip-panel">
-          <div class="strip-group">
-            <div class="strip-title">Detector</div>
-            <div class="strip-hint" id="detectorHint">—</div>
-            <div class="knob sm" id="param_detector" data-label="Peak / RMS" data-size="38" title="Blend between peak and RMS sensing."></div>
-            <div class="knob sm" id="param_rmsWindow" data-label="RMS window" data-size="38" title="Averaging time of the RMS detector."></div>
-            <div class="knob sm" id="param_range" data-label="Range" data-size="38" title="Maximum gain reduction."></div>
+          <div class="strip-row">
+            <div class="strip-group">
+              <div class="strip-title">Detector</div>
+              <div class="strip-hint" id="detectorHint">—</div>
+              <div class="knob sm" id="param_detector" data-label="Peak / RMS" data-size="34" title="Blend between peak and RMS sensing."></div>
+              <div class="knob sm" id="param_rmsWindow" data-label="RMS window" data-size="34" title="Averaging time of the RMS detector."></div>
+              <div class="knob sm" id="param_range" data-label="Range" data-size="34" title="Maximum gain reduction."></div>
+            </div>
+
+            <div class="vsep"></div>
+
+            <div class="strip-group">
+              <div class="strip-title">Character</div>
+              <div class="charset" id="character-group" title="Post-compressor harmonic coloration: Clean = transparent digital · Tube = warm triode saturation with dynamic bias sag · Diode = crisp soft-knee asymmetric clipping · Bright = upper-harmonic presence and air."></div>
+            </div>
+
+            <div class="deck-master-bay">
+              <div class="knob sm" id="param_mix" data-size="36" data-label="Mix" title="Blend of compressed and dry signal."></div>
+            </div>
           </div>
 
-          <div class="vsep"></div>
-
-          <div class="strip-group">
-            <div class="strip-title">Sidechain</div>
-            <div class="strip-hint" id="scHint">—</div>
-            <div class="charset" id="scsource-group" title="Detector key source: Internal or External."></div>
-            <div class="knob sm" id="param_schp" data-label="SC HP" data-size="34" title="High-pass filter on detector key."></div>
-            <div class="knob sm" id="param_sclp" data-label="SC LP" data-size="34" title="Low-pass filter on detector key."></div>
-            <div class="knob sm" id="param_scb1freq" data-label="Bell 1 Freq" data-size="34" title="Center frequency of sidechain bell filter 1."></div>
-            <div class="knob sm" id="param_scb1gain" data-label="Bell 1 Gain" data-size="34" data-bipolar="1" title="Boost or cut at sidechain bell filter 1."></div>
-            <div class="knob sm" id="param_scb1q" data-label="Bell 1 Q" data-size="34" title="Width (Q) of sidechain bell filter 1."></div>
-            <div class="knob sm" id="param_scb2freq" data-label="Bell 2 Freq" data-size="34" title="Center frequency of sidechain bell filter 2."></div>
-            <div class="knob sm" id="param_scb2gain" data-label="Bell 2 Gain" data-size="34" data-bipolar="1" title="Boost or cut at sidechain bell filter 2."></div>
-            <div class="knob sm" id="param_scb2q" data-label="Bell 2 Q" data-size="34" title="Width (Q) of sidechain bell filter 2."></div>
-          </div>
-
-          <div class="deck-master-bay">
-            <div class="knob sm" id="param_mix" data-size="40" data-label="Mix" title="Blend of compressed and dry signal."></div>
+          <div class="strip-row sc-strip-row">
+            <div class="strip-group">
+              <div class="strip-title">Sidechain</div>
+              <div class="strip-hint" id="scHint">—</div>
+              <div class="charset" id="scsource-group" title="Detector key source: Internal or External."></div>
+              <div class="knob sm" id="param_schp" data-label="SC HP" data-size="30" title="High-pass filter on detector key."></div>
+              <div class="knob sm" id="param_sclp" data-label="SC LP" data-size="30" title="Low-pass filter on detector key."></div>
+              <div class="knob sm" id="param_scb1freq" data-label="Bell 1 Freq" data-size="30" title="Center frequency of sidechain bell filter 1."></div>
+              <div class="knob sm" id="param_scb1gain" data-label="Bell 1 Gain" data-size="30" data-bipolar="1" title="Boost or cut at sidechain bell filter 1."></div>
+              <div class="knob sm" id="param_scb1q" data-label="Bell 1 Q" data-size="30" title="Width (Q) of sidechain bell filter 1."></div>
+              <div class="knob sm" id="param_scb2freq" data-label="Bell 2 Freq" data-size="30" title="Center frequency of sidechain bell filter 2."></div>
+              <div class="knob sm" id="param_scb2gain" data-label="Bell 2 Gain" data-size="30" data-bipolar="1" title="Boost or cut at sidechain bell filter 2."></div>
+              <div class="knob sm" id="param_scb2q" data-label="Bell 2 Q" data-size="30" title="Width (Q) of sidechain bell filter 2."></div>
+            </div>
           </div>
         </div>
       </div>
@@ -731,9 +741,9 @@
     label:     cssVar('--label')      || '#8b96a8',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -749,8 +759,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -947,6 +957,7 @@
     }
     el.dataset.paramId = id;
     const span = el.querySelector('.v');
+    let st = null;
 
     const toNorm = (scaled) => {
       const p = slider.properties || { start: 0, end: 1, skew: 1 };
@@ -955,17 +966,19 @@
       return Math.pow(lin, p.skew || 1);
     };
 
-    const updateDisplay = () => {
+    const updateDisplay = (fromLocal = false) => {
+      if (st && !fromLocal) return;
       const v = slider.getScaledValue();
       if (span.isConnected) span.textContent = fmt(v);
       paintKnob(el, slider.getNormalisedValue());
       if (onValueChange) onValueChange(v);
     };
 
+    const onExternalChange = () => updateDisplay(false);
     if (slider.customListener) slider.valueChangedEvent.removeListener(slider.customListener);
-    slider.customListener = updateDisplay;
-    slider.valueChangedEvent.addListener(updateDisplay);
-    updateDisplay();
+    slider.customListener = onExternalChange;
+    slider.valueChangedEvent.addListener(onExternalChange);
+    updateDisplay(true);
 
     el.addEventListener('dblclick', ev => {
       ev.preventDefault();
@@ -974,10 +987,9 @@
       slider.sliderDragStarted();
       slider.setNormalisedValue(toNorm(def));
       slider.sliderDragEnded();
-      updateDisplay();
+      updateDisplay(true);
     });
 
-    let st = null;
     el.addEventListener('pointerdown', ev => {
       if ((ev.button ?? 0) !== 0) return;
       // Drag + wheel step in NORMALISED (knob-arc) space. Stepping in real units
@@ -996,7 +1008,7 @@
       const fine = ev.shiftKey ? 0.1 : 1.0;
       const delta = (st.y - ev.clientY) * fine / 250.0;
       slider.setNormalisedValue(Math.min(1, Math.max(0, st.n + delta)));
-      updateDisplay();
+      updateDisplay(true);
     });
 
     const endKnobDrag = ev => {
@@ -1013,7 +1025,7 @@
     if (window.WDKit && WDKit.attachWheelGesture) {
       WDKit.attachWheelGesture(el, () => slider, (s, stepNorm) => {
         s.setNormalisedValue(clamp(s.getNormalisedValue() + stepNorm, 0, 1));
-        updateDisplay();
+        updateDisplay(true);
       });
     } else {
       el.addEventListener('wheel', ev => {
@@ -1024,7 +1036,7 @@
         slider.sliderDragStarted();
         slider.setNormalisedValue(Math.min(1, Math.max(0, n)));
         slider.sliderDragEnded();
-        updateDisplay();
+        updateDisplay(true);
       }, { passive: false });
     }
 
@@ -1135,6 +1147,7 @@
   let mGr = 0, mIn = -70, mOut = -70;
   let currentActiveSlot = 0;
   let lawThreshold = -20, lawRatio = 4, lawKnee = 6, lawRange = 40, lawMakeup = 0, lawMix = 100;
+  let characterIdx = 0;
   let scHp = 0, scLp = 20001, scB1Freq = 1000, scB1Gain = 0, scB1Q = 1, scB2Freq = 1000, scB2Gain = 0, scB2Q = 1;
   let auditionIdx = 0;
   const DET_FFT_BINS = 240;
@@ -1153,7 +1166,7 @@
   let beaconMetersSeen = false;
   let lastBeaconSig = '';
 
-  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'japandi-light';
+  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'light';
   const keyCyan = () => (isLightTheme() ? '#0284c7' : '#38bdf8');
 
   const FMIN_DB = -60;
@@ -1186,10 +1199,11 @@
   const curveInDbOfX = mx => clamp(rawCurveInDbOfX(mx), FMIN_DB, FMAX_DB);
   const curveOutDbOfY = my => clamp(rawCurveOutDbOfY(my), FMIN_DB, FMAX_DB);
 
-  function analyticStaticGrDb(inDb) {
+  function analyticStaticGrDb(inDb, overrideKnee) {
     const safeIn = Number.isFinite(inDb) ? inDb : -120;
     const thresh = Number.isFinite(lawThreshold) ? clamp(lawThreshold, -60, 0) : -20;
-    const knee = Number.isFinite(lawKnee) ? clamp(lawKnee, 0, 72) : 6;
+    const rawKnee = overrideKnee !== undefined ? overrideKnee : lawKnee;
+    const knee = Number.isFinite(rawKnee) ? clamp(rawKnee, 0, 72) : 6;
     const range = Number.isFinite(lawRange) ? clamp(lawRange, 0, 40) : 40;
     const mixPct = Number.isFinite(lawMix) ? clamp(lawMix, 0, 200) : 100;
     let ratioTerm = 1.0;
@@ -1215,10 +1229,11 @@
 
   function analyticAutoGainDb() {
     if (!autoGainOn || scSourceIdx !== 0) return 0.0;
+    const agKnee = Math.min(Number.isFinite(lawKnee) ? clamp(lawKnee, 0, 72) : 6, 6.0);
     const refLevels = [-24, -18, -12, -6];
     const refWeights = [0.15, 0.35, 0.35, 0.15];
     let w = 0.0;
-    for (let i = 0; i < 4; ++i) w += refWeights[i] * (-analyticStaticGrDb(refLevels[i]));
+    for (let i = 0; i < 4; ++i) w += refWeights[i] * (-analyticStaticGrDb(refLevels[i], agKnee));
     return clamp(w, 0.0, 24.0);
   }
 
@@ -1243,12 +1258,14 @@
     const tIn = clamp(lawThreshold, -60, 0);
     handles.push({ id: 'threshold', tag: 'T', inDb: tIn, outDb: curveOut(tIn), x: xOf(tIn), y: yOf(curveOut(tIn)) });
 
-    const kIn = clamp(tIn + Math.max(lawKnee * 0.5, 4), -58, 10);
+    // Continuous [0..72] dB knee handle offset in [2.5, 7.5] dB above T (distinct from T and R across all combos)
+    const kOffset = 2.5 + (clamp(lawKnee, 0, 72) / 72.0) * 5.0;
+    const kIn = clamp(tIn + kOffset, -57.5, 7.5);
     const kOut = curveOut(kIn);
     handles.push({ id: 'knee', tag: 'K', inDb: kIn, outDb: kOut, x: xOf(kIn), y: yOf(kOut) });
 
-    const ratioMinIn = Math.min(8, tIn + Math.max(lawKnee * 0.5, 4) + 6);
-    const rIn = clamp(tIn + 20, ratioMinIn, 8);
+    const ratioMinIn = Math.min(10.5, kIn + 3.0);
+    const rIn = clamp(tIn + 20, ratioMinIn, 10.5);
     const rOut = curveOut(rIn);
     handles.push({ id: 'ratio', tag: 'R', inDb: rIn, outDb: rOut, x: xOf(rIn), y: yOf(rOut) });
 
@@ -1270,7 +1287,7 @@
       const dx = mx - h.x;
       const dy = my - h.y;
       const d2 = dx * dx + dy * dy;
-      if (d2 <= bestD2) {
+      if (d2 < bestD2) {
         bestD2 = d2;
         best = h;
       }
@@ -1437,7 +1454,8 @@
       const slope = clamp(curveDrag.startSlope + deltaSlope, 0.01, 1.0);
       setSliderScaled('ratio', clamp(1.0 / slope, 1.0, 100.0));
     } else if (curveDrag.id === 'knee') {
-      setSliderScaled('knee', clamp(curveDrag.startKnee + 2.0 * (curInDb - curveDrag.startInDb), 0, 72));
+      const deltaKnee = 14.4 * (curInDb - curveDrag.startInDb) + 4.5 * (curveDrag.startOutDb - curOutDb);
+      setSliderScaled('knee', clamp(curveDrag.startKnee + deltaKnee, 0, 72));
     } else if (curveDrag.id === 'range') {
       const deltaOut = curOutDb - curveDrag.startOutDb;
       setSliderScaled('range', clamp(curveDrag.startRange - deltaOut / mixScale, 0, 40));
@@ -1740,21 +1758,30 @@
 
     const r = canvas.getBoundingClientRect();
     W = r.width; H = r.height;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
+    const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const sr = scrollCanvas.getBoundingClientRect();
     sW = sr.width; sH = sr.height;
-    scrollCanvas.width = Math.round(sW * dpr);
-    scrollCanvas.height = Math.round(sH * dpr);
+    const sw = Math.round(sW * dpr), sh = Math.round(sH * dpr);
+    if (scrollCanvas.width !== sw || scrollCanvas.height !== sh) {
+      scrollCanvas.width = sw;
+      scrollCanvas.height = sh;
+    }
     sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (scEqCanvas && eqCtx) {
       const er = scEqCanvas.getBoundingClientRect();
       eqW = er.width; eqH = er.height;
-      scEqCanvas.width = Math.round(eqW * dpr);
-      scEqCanvas.height = Math.round(eqH * dpr);
+      const ew = Math.round(eqW * dpr), eh = Math.round(eqH * dpr);
+      if (scEqCanvas.width !== ew || scEqCanvas.height !== eh) {
+        scEqCanvas.width = ew;
+        scEqCanvas.height = eh;
+      }
       eqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -2000,11 +2027,13 @@
   // Mirrors the "audition" AudioParameterChoice in CompProcessor.cpp:
   // Off, Sidechain EQ, Gain Signal, Delta.
   const AUDITION_CHOICES = ['Off', 'SC EQ', 'Gain', 'Delta'];
+  const CHARACTER_CHOICES = ['Clean', 'Tube', 'Diode', 'Bright'];
 
   function updateLawHint() {
     const el = $('lawHint');
     if (!el || lawThreshold === null || lawRatio === null) return;
-    el.textContent = fmtRatio(lawRatio) + ' at ' + lawThreshold.toFixed(1) + ' dB';
+    el.textContent = fmtRatio(lawRatio) + ' at ' + lawThreshold.toFixed(1) + ' dB'
+      + (characterIdx > 0 ? (' · ' + CHARACTER_CHOICES[characterIdx]) : '');
   }
 
   function syncAutoGainUi() {
@@ -2091,6 +2120,10 @@
     bindChoicePills($('audition-group'), 'audition', AUDITION_CHOICES, idx => {
       auditionIdx = idx;
       drawScEq();
+    });
+    bindChoicePills($('character-group'), 'character', CHARACTER_CHOICES, idx => {
+      characterIdx = idx;
+      updateLawHint();
     });
 
     const zlBtn = $('param_zerolatency');

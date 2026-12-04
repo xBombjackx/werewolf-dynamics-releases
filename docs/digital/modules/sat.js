@@ -70,6 +70,10 @@
     { id: 'envatk',   kind: 'slider', min: 0.1,   max: 200.0,  center: 10.0,  def: 10.0 },
     { id: 'envrel',   kind: 'slider', min: 5.0,   max: 1000.0, center: 100.0, def: 100.0 },
     { id: 'envext',   kind: 'toggle',                          def: false },
+    { id: 'bandmute1', kind: 'toggle', def: false },
+    { id: 'bandmute2', kind: 'toggle', def: false },
+    { id: 'bandmute3', kind: 'toggle', def: false },
+    { id: 'bandmute4', kind: 'toggle', def: false },
   );
 
   window.__WD_PLUGIN_SPEC__ = {

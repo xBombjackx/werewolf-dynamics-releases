@@ -1,4 +1,4 @@
-# Werewolf Dynamics — Analog Collection (v0.9.1)
+# Werewolf Dynamics — Analog Collection (v0.9.2)
 ![Downloads](https://img.shields.io/github/downloads/xBombjackx/werewolf-dynamics-releases/total)
 
 Analog gear, simulated from the circuit up. Thirty free audio plugins (**22 Core + 8 Preview Mode**) built as live circuit solvers — VST3, CLAP, and AU for Windows, macOS, and Linux Beta.
@@ -125,7 +125,7 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 
 ## Preview Mode (8 Plugins — 4 New in v0.9.1)
 
-Included in all v0.9.1 bundles for everyday mixing while visual polish and edge behaviors continue toward v1.0:
+Included in all v0.9.2 bundles for everyday mixing while visual polish and edge behaviors continue toward v1.0:
 
 **WD Horse Girl** — linked two-channel spectral sculptor operating across `LO / HI`, `MID / SIDE`, or `LEFT / RIGHT` axes with live energy blobs and zone listener telemetry.
 
@@ -161,7 +161,7 @@ Included in all v0.9.1 bundles for everyday mixing while visual polish and edge 
 
 ## Requirements & Install
 
-- **Windows 10 / 11 (64-bit VST3 + CLAP):** Run `WerewolfDynamics-v0.9.1-Windows-Installer.exe`, or copy `.vst3` bundles into `C:\Program Files\Common Files\VST3` and `.clap` files into `C:\Program Files\Common Files\CLAP`.
+- **Windows 10 / 11 (64-bit VST3 + CLAP):** Run `WerewolfDynamics-v0.9.2-Windows-Installer.exe`, or copy `.vst3` bundles into `C:\Program Files\Common Files\VST3` and `.clap` files into `C:\Program Files\Common Files\CLAP`.
 - **macOS 10.15+ (Universal VST3 + AU):** Copy `.vst3` into `/Library/Audio/Plug-Ins/VST3` and `.component` into `/Library/Audio/Plug-Ins/Components`, then run the single `xattr` quarantine command inside `INSTALL.txt` (these builds are not notarized yet).
 - **Linux x86_64 (Beta, VST3 + CLAP):** Requires glibc 2.35+ and WebKitGTK 4.1 (`sudo apt install libwebkit2gtk-4.1-0`). Extract into `~/.vst3` and `~/.clap`.
 

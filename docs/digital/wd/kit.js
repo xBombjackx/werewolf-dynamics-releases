@@ -24,6 +24,13 @@
   let activePopover = null;
   let gradCounter = 0;
 
+  const editCommitListeners = new Set();
+  function notifyEditCommitted(delayMs = 16) {
+    for (const fn of editCommitListeners) {
+      try { fn(delayMs); } catch (_) {}
+    }
+  }
+
   function createAbortController() {
     const AC = (typeof window !== 'undefined' && typeof window.AbortController === 'function')
       ? window.AbortController
@@ -156,6 +163,7 @@
         wheelGestureOpen = false;
         const s = getSlider();
         if (s && typeof s.sliderDragEnded === 'function') s.sliderDragEnded();
+        notifyEditCommitted(16);
       }
     };
 
@@ -183,6 +191,7 @@
         slider.sliderDragStarted();
         applyStepFn(slider, stepNorm, ev);
         slider.sliderDragEnded();
+        notifyEditCommitted(16);
       } else {
         // Precision trackpad pixel stream (< 100 px): coalesce into one host gesture
         const fracNotch = clamp(-dyPx / 120.0, -2.0, 2.0);
@@ -192,6 +201,7 @@
           slider.sliderDragStarted();
         }
         applyStepFn(slider, stepNorm, ev);
+        notifyEditCommitted(200);
         if (wheelTimer) clearTimeout(wheelTimer);
         wheelTimer = setTimeout(closeGesture, 180);
       }
@@ -625,6 +635,7 @@
     const fmt = typeof opts.fmt === 'function' ? opts.fmt : (v => Number(v).toFixed(2));
     const onValueChange = typeof opts.onValueChange === 'function' ? opts.onValueChange : null;
     const span = el.querySelector('.v');
+    let dragState = null;
 
     const toNorm = scaled => {
       const p = slider.properties || { start: 0, end: 1, skew: 1 };
@@ -634,21 +645,23 @@
       return Math.pow(lin, skew);
     };
 
-    const updateDisplay = () => {
+    const updateDisplay = (fromLocal = false) => {
+      if (dragState && !fromLocal) return;
       const v = slider.getScaledValue();
       if (span && span.isConnected) span.textContent = fmt(v);
       paintKnob(el, slider.getNormalisedValue());
       if (onValueChange) onValueChange(v);
     };
 
+    const onExternalChange = () => updateDisplay(false);
     if (slider.customListener) {
       try { slider.valueChangedEvent.removeListener(slider.customListener); } catch (_) {}
     }
-    slider.customListener = updateDisplay;
+    slider.customListener = onExternalChange;
     el._wdBoundSlider = slider;
-    el._wdValListener = updateDisplay;
-    slider.valueChangedEvent.addListener(updateDisplay);
-    updateDisplay();
+    el._wdValListener = onExternalChange;
+    slider.valueChangedEvent.addListener(onExternalChange);
+    updateDisplay(true);
 
     // Click-to-type numeric entry on .v (P2-04: supports '0.05k', 'A3', '1/8d', etc.)
     if (span) {
@@ -686,11 +699,12 @@
               slider.sliderDragStarted();
               slider.setNormalisedValue(toNorm(clamped));
               slider.sliderDragEnded();
+              notifyEditCommitted(16);
             }
           }
           input.remove();
           span.style.display = '';
-          updateDisplay();
+          updateDisplay(true);
         };
         input.addEventListener('keydown', kev => {
           kev.stopPropagation();
@@ -711,10 +725,10 @@
       slider.sliderDragStarted();
       slider.setNormalisedValue(toNorm(def));
       slider.sliderDragEnded();
-      updateDisplay();
+      notifyEditCommitted(16);
+      updateDisplay(true);
     }, evOpts);
 
-    let dragState = null;
     el.addEventListener('pointerdown', ev => {
       if ((ev.button ?? 0) !== 0) return;
       if ((span && ev.target === span) || (ev.target && ev.target.tagName === 'INPUT')) return;
@@ -734,13 +748,14 @@
       const fine = ev.shiftKey ? (opts.fineScale || 0.1) : 1.0;
       const delta = (dragState.y - ev.clientY) * fine / 250.0;
       slider.setNormalisedValue(clamp(dragState.n + delta, 0, 1));
-      updateDisplay();
+      updateDisplay(true);
     }, evOpts);
 
     const endDrag = ev => {
       if (dragState) {
         slider.sliderDragEnded();
         dragState = null;
+        notifyEditCommitted(16);
       }
       el.classList.remove('dragging');
       try { el.releasePointerCapture(ev.pointerId); } catch (_) {}
@@ -750,7 +765,7 @@
 
     attachWheelGesture(el, () => slider, (s, stepNorm) => {
       s.setNormalisedValue(clamp(s.getNormalisedValue() + stepNorm, 0, 1));
-      updateDisplay();
+      updateDisplay(true);
     }, sig);
 
     attachKnobContextMenu(el, () => slider, sig);
@@ -927,6 +942,7 @@
           slider.sliderDragStarted();
           slider.setNormalisedValue(toNorm(p.defaultValue));
           slider.sliderDragEnded();
+          notifyEditCommitted(16);
         }
       });
 
@@ -950,6 +966,7 @@
           slider.sliderDragStarted();
           slider.setNormalisedValue(toNorm(clipboardValue));
           slider.sliderDragEnded();
+          notifyEditCommitted(16);
         }
       }, clipboardValue === null);
 
@@ -1025,8 +1042,8 @@
         finishBtn = document.createElement('button');
         finishBtn.className = 'wd-hbtn wd-finish-btn';
         finishBtn.textContent = '◐';
-        finishBtn.title = 'Visual finish (Studio / Sumi / Washi) & diagnostics';
-        finishBtn.setAttribute('aria-label', 'Visual finish and diagnostics');
+        finishBtn.title = 'Theme (Dark / Light) & diagnostics';
+        finishBtn.setAttribute('aria-label', 'Theme and diagnostics');
         themeEl.replaceWith(finishBtn);
 
         const themeRow = document.createElement('div');
@@ -1261,12 +1278,60 @@
       if (!confirmDeleteArmed) delBtn.textContent = 'Delete';
     }
 
-    async function refreshState() {
+    let recentEditCommitted = false;
+    let pendingUndoRefresh = false;
+    let refreshTimer = null;
+    let followUpTimer = null;
+    let refreshSeq = 0;
+
+    function clearPendingUndoFlags() {
+      recentEditCommitted = false;
+      pendingUndoRefresh = false;
+      if (followUpTimer) {
+        clearTimeout(followUpTimer);
+        followUpTimer = null;
+      }
+    }
+
+    async function refreshState(fromCommittedEdit = false) {
       if (!host) return;
+      const seq = ++refreshSeq;
       try {
         const res = await host.call('wdGetPresetState');
+        if (seq !== refreshSeq) return;
         if (res && typeof res === 'object') applyState(res);
-      } catch (_) {}
+        if (state.canUndo) {
+          clearPendingUndoFlags();
+        } else if (fromCommittedEdit && recentEditCommitted) {
+          if (followUpTimer) clearTimeout(followUpTimer);
+          followUpTimer = setTimeout(async () => {
+            followUpTimer = null;
+            await refreshState(false);
+            clearPendingUndoFlags();
+          }, 50);
+        } else {
+          clearPendingUndoFlags();
+        }
+      } catch (_) {
+        clearPendingUndoFlags();
+      }
+    }
+
+    function scheduleUndoRefresh(delayMs = 16, fromCommittedEdit = true) {
+      if (!host) return;
+      if (fromCommittedEdit) {
+        recentEditCommitted = true;
+        pendingUndoRefresh = true;
+      }
+      if (refreshTimer) clearTimeout(refreshTimer);
+      if (followUpTimer) {
+        clearTimeout(followUpTimer);
+        followUpTimer = null;
+      }
+      refreshTimer = setTimeout(() => {
+        refreshTimer = null;
+        refreshState(fromCommittedEdit);
+      }, Math.max(0, delayMs));
     }
 
     async function loadNamedPreset(name) {
@@ -1377,6 +1442,7 @@
       } else {
         applyState({ activeSlot: idx });
       }
+      if (opts.onParametersChanged) opts.onParametersChanged();
     }
 
     // Popover 2: 2D Bilinear A/B/C/D XY Morph Pad
@@ -1487,7 +1553,10 @@
       morphDragging = false;
       try { morphCanvas.releasePointerCapture(ev.pointerId); } catch (_) {}
       if (host) {
-        host.call('wdEndMorphXY').then(res => { if (res && res.state) applyState(res.state); }).catch(() => {});
+        host.call('wdEndMorphXY').then(res => {
+          if (res && res.state) applyState(res.state);
+          if (opts.onParametersChanged) opts.onParametersChanged();
+        }).catch(() => {});
       }
     };
     morphCanvas.addEventListener('pointerup', endMorphDrag);
@@ -1509,17 +1578,30 @@
     // Undo / Redo + Keyboard Shortcuts + Lock management
     const triggerUndo = async () => {
       if (!host) return;
+      const hadRecentCommit = recentEditCommitted || pendingUndoRefresh;
       try {
-        const res = await host.call('wdUndo');
+        let res = await host.call('wdUndo');
+        if (res && res.ok === false && hadRecentCommit) {
+          await new Promise(r => setTimeout(r, 25));
+          res = await host.call('wdUndo');
+        }
         if (res && res.state) applyState(res.state);
-      } catch (_) {}
+        clearPendingUndoFlags();
+        if (opts.onParametersChanged) opts.onParametersChanged();
+      } catch (_) {
+        clearPendingUndoFlags();
+      }
     };
     const triggerRedo = async () => {
       if (!host) return;
       try {
         const res = await host.call('wdRedo');
         if (res && res.state) applyState(res.state);
-      } catch (_) {}
+        clearPendingUndoFlags();
+        if (opts.onParametersChanged) opts.onParametersChanged();
+      } catch (_) {
+        clearPendingUndoFlags();
+      }
     };
 
     undoBtn.addEventListener('click', triggerUndo);
@@ -1545,14 +1627,92 @@
       }
     };
 
+    const isHeaderOrMenuTarget = target => !!(
+      target && target.closest
+      && target.closest('.wd-header-kit, .wd-popover, .wd-ctx-menu')
+    );
+    const isTextEntryTarget = target => {
+      if (!target) return false;
+      const tag = target.tagName ? target.tagName.toUpperCase() : '';
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!target.isContentEditable;
+    };
+    const isInlineNumericInput = target => {
+      if (!target || !target.tagName || target.tagName.toUpperCase() !== 'INPUT') return false;
+      if (target.classList && (
+          target.classList.contains('v-edit')
+          || target.classList.contains('value-entry')
+          || target.classList.contains('num-edit')
+          || target.classList.contains('num-edit-input')
+          || target.classList.contains('val-input')
+          || target.classList.contains('kval-input')
+          || target.classList.contains('dragnum-input')
+          || target.classList.contains('knob-value-input')
+          || target.classList.contains('knobVal-input')
+          || (target.classList.contains('v') && target.closest && target.closest('.knob')))) {
+        return true;
+      }
+      return !!(target.closest && target.closest('.knob, .num, .val, [data-param-id]'));
+    };
+
+    editCommitListeners.add(delayMs => scheduleUndoRefresh(delayMs, true));
+
+    // Hook JUCE backend emitEvent once so custom UI edits (sliderDragEnded,
+    // standalone slider/combo/toggle valueChanged) sync Undo/Redo promptly.
+    let openBackendSliderGestures = 0;
+    const be = typeof window !== 'undefined' && window.__JUCE__ && window.__JUCE__.backend;
+    if (be && typeof be.emitEvent === 'function' && !be.emitEvent._wdUndoHooked) {
+      const origEmit = be.emitEvent.bind(be);
+      const wrappedEmit = function (identifier, payload) {
+        const res = origEmit(identifier, payload);
+        try {
+          if (payload && typeof identifier === 'string' && identifier !== '__juce__invoke') {
+            const evType = payload.eventType;
+            if (evType === 'sliderDragStarted') {
+              openBackendSliderGestures++;
+            } else if (evType === 'sliderDragEnded') {
+              openBackendSliderGestures = Math.max(0, openBackendSliderGestures - 1);
+              if (openBackendSliderGestures === 0) notifyEditCommitted(16);
+            } else if (evType === 'valueChanged') {
+              if (identifier.startsWith('__juce__comboBox') || identifier.startsWith('__juce__toggle')) {
+                notifyEditCommitted(16);
+              } else if (identifier.startsWith('__juce__slider') && openBackendSliderGestures === 0) {
+                notifyEditCommitted(16);
+              }
+            }
+          }
+        } catch (_) {}
+        return res;
+      };
+      wrappedEmit._wdUndoHooked = true;
+      be.emitEvent = wrappedEmit;
+    }
+
+    // Capture-phase keydown detects inline numeric Enter commits (even when the
+    // input calls stopPropagation()) and keyboard parameter nudges immediately.
+    document.addEventListener('keydown', ev => {
+      const tgt = ev.target;
+      if (isHeaderOrMenuTarget(tgt)) return;
+      if (ev.key === 'Enter' && isInlineNumericInput(tgt)) {
+        scheduleUndoRefresh(16, true);
+        return;
+      }
+      if (!isTextEntryTarget(tgt) && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown'
+            || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight'
+            || ev.key === 'Delete' || ev.key === 'Backspace'
+            || ev.key === 'Home' || ev.key === 'End') {
+          scheduleUndoRefresh(16, true);
+        }
+      }
+    }, true);
+
     // Attach on document (upstream of window in DOM bubble order) so plugin
     // Undo/Redo shortcuts call preventDefault() BEFORE WebKeyForwarding.h runs.
     document.addEventListener('keydown', ev => {
-      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (isTextEntryTarget(ev.target)) return;
       if ((ev.ctrlKey || ev.metaKey) && !ev.altKey) {
         const k = (ev.key || '').toLowerCase();
-        if (k === 'z' && !ev.shiftKey && state.canUndo) {
+        if (k === 'z' && !ev.shiftKey && (state.canUndo || recentEditCommitted || pendingUndoRefresh)) {
           ev.preventDefault();
           triggerUndo();
         } else if ((k === 'y' || (k === 'z' && ev.shiftKey)) && state.canRedo) {
@@ -1562,15 +1722,24 @@
       }
     });
 
-    // Refresh Undo/Redo availability after parameter gestures finish
-    window.addEventListener('pointerup', () => {
-      if (host) setTimeout(refreshState, 90);
-    });
+    // Refresh Undo/Redo availability promptly after pointerup, wheel, and change edits
+    window.addEventListener('pointerup', ev => {
+      if (isHeaderOrMenuTarget(ev.target)) return;
+      scheduleUndoRefresh(16, true);
+    }, true);
+    window.addEventListener('wheel', ev => {
+      if (isHeaderOrMenuTarget(ev.target)) return;
+      scheduleUndoRefresh(200, true);
+    }, { capture: true, passive: true });
+    document.addEventListener('change', ev => {
+      if (isHeaderOrMenuTarget(ev.target)) return;
+      scheduleUndoRefresh(16, true);
+    }, true);
 
-    if (host) setTimeout(refreshState, 160);
+    if (host) setTimeout(() => refreshState(false), 160);
 
     return {
-      refresh: refreshState,
+      refresh: () => refreshState(false),
       setActiveSlotExternal(slotIdx) {
         state.activeSlot = clamp(slotIdx, 0, 3);
         slotBtns.forEach((b, i) => b.classList.toggle('on', i === state.activeSlot));
@@ -2066,8 +2235,9 @@
 
   function buildXlfoPresetSteps(name, numSteps = 16, opts = {}) {
     const rawNum = (numSteps === null || numSteps === undefined) ? 16 : Number(numSteps);
-    const n = Number.isFinite(rawNum) ? clamp(Math.round(rawNum), 1, 32) : 16;
     const key = String(name || 'Sine').trim().toLowerCase();
+    let n = Number.isFinite(rawNum) ? clamp(Math.round(rawNum), 1, 32) : 16;
+    if (key === 'sine' && n < 16) n = 16;
     const steps = new Array(32);
 
     let euc = null;

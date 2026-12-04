@@ -45,25 +45,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#8f6214;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -73,7 +55,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#77500c;
@@ -405,7 +387,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -444,9 +426,8 @@
     <button class="pill sm header-audition-pill" id="param_delta" title="Monitor only what the retro chain is adding or changing — the difference between output and input.">Delta</button>
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep build-sep"></div>
     <div id="buildTag">—</div>
@@ -630,9 +611,9 @@
     cream:     cssVar('--cream')      || '#f2f5fa',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -646,8 +627,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -935,8 +916,9 @@
         done = true;
         if (keep) {
           const raw = input.value.trim();
+          const unitHint = /ms\s*$/i.test(span.textContent || '') ? 'ms' : (/hz/i.test(span.textContent || '') ? 'Hz' : undefined);
           const v = (window.WDKit && WDKit.parseMusicalValue)
-            ? WDKit.parseMusicalValue(raw)
+            ? WDKit.parseMusicalValue(raw, { unit: unitHint })
             : parseFloat(raw.replace(/[^0-9.+\-eE]/g, ''));
           if (isFinite(v)) {
             slider.sliderDragStarted();
@@ -1103,7 +1085,8 @@
     const eff = clamp(blockEff(modIdx) / 100, 0, 1);
     const ch = blockChar(modIdx);
     const vx0 = sx + 12, vx1 = sx + bw - 12, vw = vx1 - vx0;
-    const vyMid = plotH * 0.60, vh = Math.min(22, plotH * 0.16);
+    const vh = Math.min(22, plotH * 0.16);
+    const vyMid = plotH >= 150 ? (plotH * 0.60) : clamp(plotH * 0.62, 26 + 38 + vh, plotH - 22 - vh);
 
     chainCtx.save();
     chainCtx.strokeStyle = on ? 'rgba(232, 181, 99, 0.55)' : ink(0.14);
@@ -1111,7 +1094,7 @@
     chainCtx.beginPath();
 
     if (modIdx === 0) {
-      // Drive waveshaper transfer curve (matches WdRetro.h:240-271, 703-715)
+      // Drive waveshaper transfer curve (matches WdRetro.h)
       const drive = Math.pow(10, (eff * 18.0) / 20.0);
       const tubeB = ch === 1 ? 0.35 * Math.tanh((drive - 1.0) * 0.25) : 0.0;
       for (let i = 0; i <= 24; ++i) {
@@ -1124,10 +1107,15 @@
         } else if (ch === 2) {
           yv = ud / Math.sqrt(1.0 + ud * ud);
         } else if (ch === 3) {
-          yv = clamp(ud, -1.0, 1.0);
+          const vPos = 0.15, lPos = 0.70, vNeg = 0.09, lNeg = 0.56;
+          if (ud > vPos) yv = vPos + lPos * (1.0 - Math.exp(-(ud - vPos) / lPos));
+          else if (ud < -vNeg) yv = -vNeg - lNeg * (1.0 - Math.exp((ud + vNeg) / lNeg));
+          else yv = ud;
         } else if (ch === 4) {
-          const aud = Math.abs(ud);
-          yv = aud > 0.7 ? Math.sign(ud) * (0.7 + 0.3 * Math.tanh((aud - 0.7) / 0.3)) : ud;
+          const fuzzDrive = (drive > 1.0) ? (1.0 + 2.5 * (drive - 1.0)) : drive;
+          const uf = u * fuzzDrive;
+          const auf = Math.abs(uf);
+          yv = auf > 0.30 ? Math.sign(uf) * (0.30 + 0.40 * Math.tanh((auf - 0.30) / 0.40)) : uf;
         } else {
           yv = Math.tanh(ud);
         }
@@ -1137,11 +1125,14 @@
       }
       chainCtx.stroke();
     } else if (modIdx === 1) {
-      // Crush quantized stairsteps
-      const steps = Math.max(2, Math.round(12 - eff * 9.5));
+      // Mid-tread Crush quantized stairsteps (matches WdRetro.h)
+      const bits = (eff <= 0) ? 16.0 : (16.0 * Math.pow(0.25, Math.pow(eff, 0.42)));
+      const N = Math.pow(2.0, bits);
+      const halfMax = Math.max(1, Math.floor(N * 0.5) - 1);
       for (let i = 0; i <= 28; ++i) {
         const t = i / 28;
-        const q = Math.round(Math.sin(t * Math.PI * 2) * steps) / steps;
+        const x = Math.sin(t * Math.PI * 2);
+        const q = clamp(Math.round(x * halfMax), -halfMax, halfMax) / halfMax;
         const px = vx0 + t * vw;
         const py = vyMid - q * vh * 0.75;
         if (i === 0) chainCtx.moveTo(px, py);
@@ -1260,34 +1251,54 @@
       drawBlockMicroViz(modIdx, sx, bw, plotH, on);
     }
 
-    // Amount fader bars & effective percentage readouts
-    const top = headerH + 12, bottom = plotH - 14;
+    // Amount fader bars (amt%) & Age-scaled effective depth readouts (eff%)
+    const top = headerH + 10, bottom = plotH - 18;
     chainCtx.lineCap = 'round';
     for (let slot = 0; slot < n; ++slot) {
       const modIdx = chainOrder[slot];
       const sx = slot * bw, ex = (slot + 1) * bw, cx = sx + bw * 0.5;
       const on = blockOn(modIdx);
       const sel = modIdx === currentBlock;
+      const amt = blockAmt(modIdx);
       const eff = blockEff(modIdx);
-      const y = bottom - (eff / 100) * (bottom - top);
+      const yAmt = bottom - (amt / 100) * (bottom - top);
+      const yEff = bottom - (eff / 100) * (bottom - top);
 
       if (on) {
-        chainCtx.fillStyle = 'rgba(189, 134, 48, 0.12)';
-        chainCtx.fillRect(sx + 8, y, Math.max(0, bw - 16), bottom - y);
+        chainCtx.fillStyle = 'rgba(189, 134, 48, 0.08)';
+        chainCtx.fillRect(sx + 8, yEff, Math.max(0, bw - 16), bottom - yEff);
+
+        if (Math.abs(eff - amt) >= 0.5) {
+          chainCtx.save();
+          chainCtx.strokeStyle = 'rgba(232, 181, 99, 0.45)';
+          chainCtx.lineWidth = 1.2;
+          chainCtx.setLineDash([3, 3]);
+          chainCtx.beginPath();
+          chainCtx.moveTo(sx + 10, yEff);
+          chainCtx.lineTo(ex - 10, yEff);
+          chainCtx.stroke();
+          chainCtx.restore();
+        }
+
         chainCtx.strokeStyle = sel ? COL.accentLit : COL.accent;
-        chainCtx.lineWidth = 2.6;
+        chainCtx.lineWidth = 2.4;
         chainCtx.beginPath();
-        chainCtx.moveTo(sx + 10, y);
-        chainCtx.lineTo(ex - 10, y);
+        chainCtx.moveTo(sx + 8, yAmt);
+        chainCtx.lineTo(ex - 8, yAmt);
         chainCtx.stroke();
       }
 
       chainCtx.textAlign = 'center';
       chainCtx.textBaseline = 'middle';
       if (bw > 34) {
-        chainCtx.font = '700 17px ' + cssVar('--font');
-        chainCtx.fillStyle = ink(on ? (sel ? 0.95 : 0.68) : 0.24);
-        chainCtx.fillText(on ? Math.round(eff) + '%' : 'OFF', cx, headerH + 22);
+        chainCtx.font = '700 16px ' + cssVar('--font');
+        chainCtx.fillStyle = ink(on ? (sel ? 0.95 : 0.72) : 0.24);
+        chainCtx.fillText(on ? Math.round(amt) + '%' : 'OFF', cx, headerH + 15);
+        if (on && bw > 54 && plotH >= 96) {
+          chainCtx.font = '600 9px ' + cssVar('--font-mono');
+          chainCtx.fillStyle = ink(sel ? 0.62 : 0.42);
+          chainCtx.fillText('eff ' + Math.round(eff) + '%', cx, headerH + 29);
+        }
       }
       if (bw > 58) {
         chainCtx.font = '600 9.5px ' + cssVar('--font');

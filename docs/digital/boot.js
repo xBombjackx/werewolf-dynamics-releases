@@ -31,8 +31,19 @@
     dynscfreq: { min: 10, max: 30000, centre: 1000 },
     satdrive:  { min: 0, max: 100 },
     tsamount:  { min: 0, max: 100 },
-    matchamount: { min: 0, max: 200 },
-    matchbands:  { min: 2, max: 16 },
+    spectralrange:     { min: -30, max: 0 },
+    spectralthreshold: { min: -60, max: 12 },
+    spectralattack:    { min: 0.1, max: 100, centre: 2 },
+    spectralrelease:   { min: 5, max: 1000, centre: 50 },
+    spectraltilt:      { min: -6, max: 6 },
+    spectralcoupling:  { min: 0, max: 100 },
+    spectralsense:     { min: -24, max: 24 },
+    splitamount:       { min: 0, max: 100 },
+    splitbias:         { min: -100, max: 100 },
+    splittilt:         { min: -100, max: 100 },
+    liftthresh:        { min: -60, max: 0 },
+    matchamount:       { min: 0, max: 200 },
+    matchbands:        { min: 2, max: 16 },
   };
   const skewOf = r => r.centre
     ? Math.log(0.5) / Math.log((r.centre - r.min) / (r.max - r.min)) : 1;
@@ -50,10 +61,12 @@
   };
 
   const CHOICES = { shape: 11, chan: 5, listenchan: 5, channelmode: 3,
-                    phase: 3, lpres: 4, quality: 4, chassis: 4, unit: 8,
+                    phase: 3, lpres: 4, quality: 3, chassis: 4, unit: 8,
                     oversampling: 3, matchcapturemode: 3,
-                    dynsc: 2, lookahead: 4, satmodel: 3, tsmode: 3 };
+                    dynsc: 2, lookahead: 4, satmodel: 3, tsmode: 3,
+                    spectraldensity: 3, spectralmode: 3, mode: 6 };
   const suffixOf = id => (id.match(/^b\d+(.*)$/) || [null, id])[1];
+  const comboDefault = id => (suffixOf(id) === 'spectraldensity' || id === 'quality') ? 0.5 : 0;
 
   const sliderDefault = id => {
     switch (suffixOf(id)) {
@@ -76,6 +89,17 @@
       case 'dynscfreq': return toNorm(RANGES.dynscfreq, 1000);
       case 'satdrive': return toNorm(RANGES.satdrive, 25);
       case 'tsamount': return toNorm(RANGES.tsamount, 50);
+      case 'spectralrange': return toNorm(RANGES.spectralrange, -12);
+      case 'spectralthreshold': return toNorm(RANGES.spectralthreshold, -30);
+      case 'spectralattack': return toNorm(RANGES.spectralattack, 2);
+      case 'spectralrelease': return toNorm(RANGES.spectralrelease, 50);
+      case 'spectraltilt': return 0.5;
+      case 'spectralcoupling': return toNorm(RANGES.spectralcoupling, 30);
+      case 'spectralsense': return 0.5;
+      case 'splitamount': return toNorm(RANGES.splitamount, 50);
+      case 'splitbias': return toNorm(RANGES.splitbias, 50);
+      case 'splittilt': return 0.5;
+      case 'liftthresh': return toNorm(RANGES.liftthresh, -30);
       case 'matchamount': return 0.5;
       case 'matchbands': return toNorm(RANGES.matchbands, 8);
       default: return 0;
@@ -106,40 +130,254 @@
   };
 
   const sliderStates = {}, comboStates = {}, toggleStates = {};
-  const webSettings = { theme: 'studio', uiScale: 1.0, tooltips: true };
+  const webSettings = { theme: 'dark', uiScale: 1.0, tooltips: true };
   let activePresetName = 'Init';
   const WEB_FACTORY_PRESETS = {
-    'Vocal Clarity & Air': { b1on: true, b1shape: 4, b1freq: 90, b2on: true, b2shape: 0, b2freq: 320, b2gain: -2.5, b2q: 1.8, b3on: true, b3shape: 2, b3freq: 9500, b3gain: 2.5 },
-    'Mix Bus Polish':      { b1on: true, b1shape: 4, b1freq: 28, b2on: true, b2shape: 1, b2freq: 85, b2gain: 1.2, b3on: true, b3shape: 2, b3freq: 12000, b3gain: 1.5 },
-    'Mud Cleanup':         { b1on: true, b1shape: 4, b1freq: 70, b2on: true, b2shape: 0, b2freq: 260, b2gain: -4.0, b2q: 2.2 },
+    'Vocal Presence': {
+      b1on: true, b1shape: 4, b1freq: 90, b1slope: 18, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 240, b2gain: -2.5, b2q: 1.4,
+      b3on: true, b3shape: 0, b3freq: 5500, b3gain: 0.0, b3q: 3.2,
+      b3mode: 4, b3dynon: true, b3dynrange: -4.5, b3dynratio: 4.0, b3dynknee: 6.0, b3dynauto: true, b3dynatk: 3.0, b3dynrel: 80.0,
+      b4on: true, b4shape: 2, b4freq: 10000, b4gain: 2.5, b4q: 0.71,
+    },
+    'Master Air & Sub Trim': {
+      b1on: true, b1shape: 4, b1freq: 28, b1slope: 24, b1q: 0.71,
+      b2on: true, b2shape: 4, b2freq: 110, b2slope: 12, b2q: 0.71, b2chan: 4,
+      b3on: true, b3shape: 0, b3freq: 120, b3gain: 0.8, b3q: 0.8,
+      b4on: true, b4shape: 2, b4freq: 12000, b4gain: 1.5, b4q: 0.71,
+    },
+    'Acoustic De-Box': {
+      b1on: true, b1shape: 4, b1freq: 75, b1slope: 12, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 220, b2gain: -1.5, b2q: 2.0,
+      b2mode: 4, b2dynon: true, b2dynrange: -3.5, b2dynratio: 3.5, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 15.0, b2dynrel: 160.0,
+      b3on: true, b3shape: 0, b3freq: 480, b3gain: -2.0, b3q: 2.4,
+      b4on: true, b4shape: 2, b4freq: 8000, b4gain: 2.0, b4q: 0.71,
+    },
+    'Dynamic De-Harsh': {
+      b1on: true, b1shape: 0, b1freq: 2800, b1gain: 0.0, b1q: 2.6,
+      b1mode: 4, b1dynon: true, b1dynrange: -5.0, b1dynratio: 5.0, b1dynknee: 6.0, b1dynauto: true, b1dynatk: 4.0, b1dynrel: 90.0,
+      b2on: true, b2shape: 0, b2freq: 4600, b2gain: 0.0, b2q: 3.2,
+      b2mode: 4, b2dynon: true, b2dynrange: -5.5, b2dynratio: 5.0, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 3.0, b2dynrel: 80.0,
+      b3on: true, b3shape: 0, b3freq: 7200, b3gain: 0.0, b3q: 3.5,
+      b3mode: 4, b3dynon: true, b3dynrange: -4.5, b3dynratio: 4.5, b3dynknee: 6.0, b3dynauto: true, b3dynatk: 2.0, b3dynrel: 70.0,
+    },
+    'Bass Tightener': {
+      b1on: true, b1shape: 4, b1freq: 32, b1slope: 24, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 85, b2gain: 0.0, b2q: 1.8,
+      b2mode: 4, b2dynon: true, b2dynrange: -4.0, b2dynratio: 4.0, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 12.0, b2dynrel: 140.0,
+      b3on: true, b3shape: 0, b3freq: 280, b3gain: -2.5, b3q: 1.6,
+      b4on: true, b4shape: 0, b4freq: 900, b4gain: 2.0, b4q: 1.4,
+    },
   };
-  const buildWebPresetState = () => ({
-    presets: [
-      { name: 'Init', factory: true },
-      ...Object.keys(WEB_FACTORY_PRESETS).map(n => ({ name: n, factory: true })),
-    ],
-    currentPreset: activePresetName,
-    activeSlot: 0,
-    canUndo: false,
-    canRedo: false,
-    morphX: 0,
-    morphY: 0,
-    locks: [],
-  });
+  const lockedParams = new Set();
+  const undoStack = [];
+  const redoStack = [];
+  let morphX = 0;
+  let morphY = 0;
+  let morphGestureActive = false;
+  let gestureDepth = 0;
+  let gestureStart = null;
+  let suppressUndo = false;
+
+  const buildWebPresetState = () => {
+    const userList = Array.from(userPresets.keys())
+      .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
+      .map(n => ({ name: n, factory: false }));
+    return {
+      presets: [
+        { name: 'Init', factory: true },
+        ...Object.keys(WEB_FACTORY_PRESETS).map(n => ({ name: n, factory: true })),
+        ...userList,
+      ],
+      currentPreset: activePresetName,
+      activeSlot,
+      canUndo: undoStack.length > 0,
+      canRedo: redoStack.length > 0,
+      morphX,
+      morphY,
+      locks: Array.from(lockedParams),
+    };
+  };
   const resetWebDefaults = () => {
     for (const id of values.keys()) {
       if (toggleStates[id]) toggleStates[id].setValue(toggleDefault(id));
-      else if (comboStates[id]) comboStates[id].setChoiceIndex(0);
+      else if (comboStates[id]) comboStates[id].setChoiceIndex((suffixOf(id) === 'spectraldensity' || id === 'quality') ? 1 : 0);
       else if (sliderStates[id]) sliderStates[id].setNormalisedValue(sliderDefault(id));
       else {
         const suf = suffixOf(id);
-        if (CHOICES[suf]) values.set(id, 0);
+        if (CHOICES[suf]) values.set(id, comboDefault(id));
         else if (RANGES[suf]) values.set(id, sliderDefault(id));
         else values.set(id, toggleDefault(id));
         fire(id);
       }
     }
   };
+
+  // ------------------------------------------------ Slots & Presets (memory)
+  const FACTORY_PRESET_ORDER = [
+    'Init / Flat',
+    'Vocal Presence',
+    'Master Air & Sub Trim',
+    'Acoustic De-Box',
+    'Dynamic De-Harsh',
+    'Bass Tightener',
+  ];
+  const FACTORY_PRESET_OVERRIDES = {
+    'Init / Flat': {},
+    'Vocal Presence': {
+      b1on: true, b1shape: 4, b1freq: 90, b1slope: 18, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 240, b2gain: -2.5, b2q: 1.4,
+      b3on: true, b3shape: 0, b3freq: 5500, b3gain: 0.0, b3q: 3.2,
+      b3mode: 4, b3dynon: true, b3dynrange: -4.5, b3dynratio: 4.0, b3dynknee: 6.0, b3dynauto: true, b3dynatk: 3.0, b3dynrel: 80.0,
+      b4on: true, b4shape: 2, b4freq: 10000, b4gain: 2.5, b4q: 0.71,
+    },
+    'Master Air & Sub Trim': {
+      b1on: true, b1shape: 4, b1freq: 28, b1slope: 24, b1q: 0.71,
+      b2on: true, b2shape: 4, b2freq: 110, b2slope: 12, b2q: 0.71, b2chan: 4,
+      b3on: true, b3shape: 0, b3freq: 120, b3gain: 0.8, b3q: 0.8,
+      b4on: true, b4shape: 2, b4freq: 12000, b4gain: 1.5, b4q: 0.71,
+    },
+    'Acoustic De-Box': {
+      b1on: true, b1shape: 4, b1freq: 75, b1slope: 12, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 220, b2gain: -1.5, b2q: 2.0,
+      b2mode: 4, b2dynon: true, b2dynrange: -3.5, b2dynratio: 3.5, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 15.0, b2dynrel: 160.0,
+      b3on: true, b3shape: 0, b3freq: 480, b3gain: -2.0, b3q: 2.4,
+      b4on: true, b4shape: 2, b4freq: 8000, b4gain: 2.0, b4q: 0.71,
+    },
+    'Dynamic De-Harsh': {
+      b1on: true, b1shape: 0, b1freq: 2800, b1gain: 0.0, b1q: 2.6,
+      b1mode: 4, b1dynon: true, b1dynrange: -5.0, b1dynratio: 5.0, b1dynknee: 6.0, b1dynauto: true, b1dynatk: 4.0, b1dynrel: 90.0,
+      b2on: true, b2shape: 0, b2freq: 4600, b2gain: 0.0, b2q: 3.2,
+      b2mode: 4, b2dynon: true, b2dynrange: -5.5, b2dynratio: 5.0, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 3.0, b2dynrel: 80.0,
+      b3on: true, b3shape: 0, b3freq: 7200, b3gain: 0.0, b3q: 3.5,
+      b3mode: 4, b3dynon: true, b3dynrange: -4.5, b3dynratio: 4.5, b3dynknee: 6.0, b3dynauto: true, b3dynatk: 2.0, b3dynrel: 70.0,
+    },
+    'Bass Tightener': {
+      b1on: true, b1shape: 4, b1freq: 32, b1slope: 24, b1q: 0.71,
+      b2on: true, b2shape: 0, b2freq: 85, b2gain: 0.0, b2q: 1.8,
+      b2mode: 4, b2dynon: true, b2dynrange: -4.0, b2dynratio: 4.0, b2dynknee: 6.0, b2dynauto: true, b2dynatk: 12.0, b2dynrel: 140.0,
+      b3on: true, b3shape: 0, b3freq: 280, b3gain: -2.5, b3q: 1.6,
+      b4on: true, b4shape: 0, b4freq: 900, b4gain: 2.0, b4q: 1.4,
+    },
+  };
+  const isExcludedParam = id =>
+    id === 'power' || id === 'matchcapturemode' || id === 'matchapply';
+  const defaultValueFor = id => {
+    const suf = suffixOf(id);
+    if (toggleStates[id] || suf === 'on' || suf === 'mute' || suf === 'dynon' || suf === 'dynauto'
+        || suf === 'dynscfreqtrack' || suf === 'saton' || suf === 'spectralon'
+        || id === 'autogain' || id === 'delta' || id === 'power')
+      return toggleDefault(id);
+    if (comboStates[id] || CHOICES[suf]) return comboDefault(id);
+    return sliderDefault(id);
+  };
+  const isDiscreteParam = id => {
+    const suf = suffixOf(id);
+    return !!toggleStates[id] || !!comboStates[id] || !!CHOICES[suf]
+      || suf === 'on' || suf === 'mute' || suf === 'dynon' || suf === 'dynauto'
+      || suf === 'dynscfreqtrack' || suf === 'saton' || suf === 'spectralon'
+      || id === 'autogain' || id === 'delta' || id === 'power' || id === 'matchapply';
+  };
+  const captureValues = () => {
+    const snap = new Map();
+    for (const [k, v] of values.entries()) {
+      if (!isExcludedParam(k)) snap.set(k, v);
+    }
+    return snap;
+  };
+  const snapsDiffer = (a, b) => {
+    if (!a || !b) return true;
+    const keys = new Set([...a.keys(), ...b.keys()]);
+    for (const k of keys) {
+      if (isExcludedParam(k)) continue;
+      const va = a.has(k) ? a.get(k) : defaultValueFor(k);
+      const vb = b.has(k) ? b.get(k) : defaultValueFor(k);
+      if (typeof va === 'boolean' || typeof vb === 'boolean') {
+        if (!!va !== !!vb) return true;
+      } else if (Math.abs((Number(va) || 0) - (Number(vb) || 0)) > 1e-5) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const pushUndo = snap => {
+    if (!snap) return;
+    if (undoStack.length && !snapsDiffer(undoStack[undoStack.length - 1], snap)) return;
+    undoStack.push(snap);
+    if (undoStack.length > 50) undoStack.shift();
+    redoStack.length = 0;
+  };
+  const applyValuesMap = (snap, respectLocks = false) => {
+    for (const k of Array.from(values.keys())) {
+      if (isExcludedParam(k)) continue;
+      if (respectLocks && lockedParams.has(k)) continue;
+      values.set(k, defaultValueFor(k));
+    }
+    if (snap) {
+      for (const [k, v] of snap.entries()) {
+        if (isExcludedParam(k)) continue;
+        if (respectLocks && lockedParams.has(k)) continue;
+        values.set(k, v);
+      }
+    }
+    for (const id of listeners.keys()) {
+      if (!isExcludedParam(id)) fire(id);
+    }
+    scheduleSync();
+    responseDirty = true;
+  };
+  const applyFactoryPreset = name => {
+    const overrides = FACTORY_PRESET_OVERRIDES[name];
+    if (!overrides) return false;
+    for (const k of Array.from(values.keys())) {
+      if (!isExcludedParam(k)) values.set(k, defaultValueFor(k));
+    }
+    for (const [k, raw] of Object.entries(overrides)) {
+      if (isExcludedParam(k)) continue;
+      const suf = suffixOf(k);
+      if (typeof raw === 'boolean') {
+        values.set(k, raw);
+      } else if (CHOICES[suf]) {
+        const n = CHOICES[suf];
+        values.set(k, n > 1 ? Math.min(1, Math.max(0, raw / (n - 1))) : 0);
+      } else if (RANGES[suf]) {
+        values.set(k, toNorm(RANGES[suf], raw));
+      } else {
+        values.set(k, raw);
+      }
+    }
+    for (const id of listeners.keys()) {
+      if (!isExcludedParam(id)) fire(id);
+    }
+    scheduleSync();
+    responseDirty = true;
+    return true;
+  };
+  const isFactoryName = raw => {
+    const clean = String(raw || '').trim().toLowerCase();
+    return clean === 'init' || clean === 'default'
+      || (clean !== '' && FACTORY_PRESET_ORDER.some(f => f.toLowerCase() === clean));
+  };
+  const findFactoryName = raw => {
+    const clean = String(raw || '').trim().toLowerCase();
+    return FACTORY_PRESET_ORDER.find(f => f.toLowerCase() === clean) || null;
+  };
+  const isSafePresetName = raw => {
+    const name = String(raw || '').trim();
+    if (!name || name === '.' || name === '..' || name.indexOf('..') >= 0) return false;
+    if (/[\/\\:<>\"|?*]/.test(name) || name.charAt(name.length - 1) === '.') return false;
+    for (let i = 0; i < name.length; ++i) {
+      const code = name.charCodeAt(i);
+      if (code < 0x20 || code === 0x7f) return false;
+    }
+    if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)/i.test(name)) return false;
+    return true;
+  };
+
+  const slots = [new Map(), new Map(), new Map(), new Map()];
+  let activeSlot = 0;
+  const slotPopulated = [true, false, false, false];
+  const userPresets = new Map();
 
   const host = {
     sliderState(id) {
@@ -163,10 +401,29 @@
           setNormalisedValue: v => {
             v = Math.min(1, Math.max(0, v));
             if (values.get(id) === v) return;
-            values.set(id, v); fire(id); scheduleSync();
+            if (!suppressUndo && !morphGestureActive && gestureDepth === 0) {
+              pushUndo(captureValues());
+            }
+            values.set(id, v);
+            slots[activeSlot] = captureValues();
+            slotPopulated[activeSlot] = true;
+            fire(id);
+            scheduleSync();
           },
-          sliderDragStarted: () => {},
-          sliderDragEnded: () => {},
+          sliderDragStarted: () => {
+            if (gestureDepth++ === 0) gestureStart = captureValues();
+          },
+          sliderDragEnded: () => {
+            if (gestureDepth > 0 && --gestureDepth === 0) {
+              const nowSnap = captureValues();
+              if (!suppressUndo && !morphGestureActive && gestureStart && snapsDiffer(gestureStart, nowSnap)) {
+                pushUndo(gestureStart);
+              }
+              gestureStart = null;
+              slots[activeSlot] = nowSnap;
+              slotPopulated[activeSlot] = true;
+            }
+          },
           valueChangedEvent: {
             addListener: cb => listen(id, cb),
             removeListener: tok => unlisten(id, tok),
@@ -177,14 +434,21 @@
     },
     comboState(id) {
       if (!comboStates[id]) {
-        if (!values.has(id)) values.set(id, 0);
+        if (!values.has(id)) values.set(id, comboDefault(id));
         const n = CHOICES[suffixOf(id)] || 2;
         comboStates[id] = {
           get value() { return values.get(id); },
           setChoiceIndex: i => {
             const v = n > 1 ? Math.min(1, Math.max(0, i / (n - 1))) : 0;
             if (values.get(id) === v) return;
-            values.set(id, v); fire(id); scheduleSync();
+            if (!suppressUndo && !morphGestureActive && gestureDepth === 0) {
+              pushUndo(captureValues());
+            }
+            values.set(id, v);
+            slots[activeSlot] = captureValues();
+            slotPopulated[activeSlot] = true;
+            fire(id);
+            scheduleSync();
           },
           valueChangedEvent: {
             addListener: cb => listen(id, cb),
@@ -201,7 +465,14 @@
           getValue: () => !!values.get(id),
           setValue: v => {
             if (!!values.get(id) === !!v) return;
-            values.set(id, !!v); fire(id); scheduleSync();
+            if (!suppressUndo && !morphGestureActive && gestureDepth === 0) {
+              pushUndo(captureValues());
+            }
+            values.set(id, !!v);
+            slots[activeSlot] = captureValues();
+            slotPopulated[activeSlot] = true;
+            fire(id);
+            scheduleSync();
           },
           valueChangedEvent: {
             addListener: cb => listen(id, cb),
@@ -216,7 +487,65 @@
       if (name === 'getUiState') return async () => ({
         build: 'web demo · wasm core',
         sampleRate: audio.ctx ? audio.ctx.sampleRate : 48000,
+        activeSlot,
+        slotPopulated: slotPopulated.slice(),
+        factoryPresets: FACTORY_PRESET_ORDER.slice(),
       });
+      if (name === 'listPresets') return async () => {
+        const userList = Array.from(userPresets.keys()).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+        return FACTORY_PRESET_ORDER.concat(userList);
+      };
+      if (name === 'savePreset') return async rawName => {
+        const clean = String(rawName || '').trim();
+        if (!isSafePresetName(clean) || isFactoryName(clean)) return false;
+        userPresets.set(clean, captureValues());
+        return true;
+      };
+      if (name === 'loadPreset') return async rawName => {
+        const clean = String(rawName || '').trim();
+        const factoryMatch = findFactoryName(clean);
+        if (factoryMatch) return applyFactoryPreset(factoryMatch);
+        for (const [k, snap] of userPresets.entries()) {
+          if (k.toLowerCase() === clean.toLowerCase()) {
+            applyValuesMap(snap);
+            return true;
+          }
+        }
+        return false;
+      };
+      if (name === 'deletePreset') return async rawName => {
+        const clean = String(rawName || '').trim();
+        if (!clean || isFactoryName(clean)) return false;
+        return userPresets.delete(clean);
+      };
+      if (name === 'selectSlot') return async idx => {
+        const next = Number(idx);
+        if (!Number.isInteger(next) || next < 0 || next >= 4)
+          return { ok: false, activeSlot, slotPopulated: slotPopulated.slice() };
+        slots[activeSlot] = captureValues();
+        slotPopulated[activeSlot] = true;
+        if (next !== activeSlot) {
+          activeSlot = next;
+          if (slots[next]) applyValuesMap(slots[next]);
+          else {
+            slots[next] = captureValues();
+            slotPopulated[next] = true;
+          }
+        }
+        return { ok: true, activeSlot, slotPopulated: slotPopulated.slice() };
+      };
+      if (name === 'copySlot') return async (srcIdx, dstIdx) => {
+        const s = Number(srcIdx), d = Number(dstIdx);
+        if (!Number.isInteger(s) || !Number.isInteger(d) || s < 0 || s >= 4 || d < 0 || d >= 4)
+          return { ok: false, activeSlot, slotPopulated: slotPopulated.slice() };
+        slots[activeSlot] = captureValues();
+        slotPopulated[activeSlot] = true;
+        if (!slots[s]) return { ok: false, activeSlot, slotPopulated: slotPopulated.slice() };
+        slots[d] = new Map(slots[s]);
+        slotPopulated[d] = true;
+        if (d === activeSlot) applyValuesMap(slots[d]);
+        return { ok: true, activeSlot, slotPopulated: slotPopulated.slice() };
+      };
       if (name === 'wdGetGlobalSettings') return async () => ({ ...webSettings });
       if (name === 'wdSetGlobalSetting') return async (key, val) => {
         if (key === 'theme' || key === 'uiScale' || key === 'tooltips') webSettings[key] = val;
@@ -225,40 +554,182 @@
       if (name === 'wdGetPresetState') return async () => buildWebPresetState();
       if (name === 'wdLoadPreset') return async (presetName) => {
         const req = typeof presetName === 'string' ? presetName.trim() : '';
-        if (req === 'Init' || req === 'Default') {
-          resetWebDefaults();
+        const reqLower = req.toLowerCase();
+        if (reqLower === 'init' || reqLower === 'init / flat' || reqLower === 'default') {
+          pushUndo(captureValues());
+          suppressUndo = true;
+          try { applyValuesMap(new Map(), true); } finally { suppressUndo = false; }
+          slots[activeSlot] = captureValues();
+          slotPopulated[activeSlot] = true;
           activePresetName = 'Init';
-          scheduleSync();
           return { ok: true, state: buildWebPresetState() };
         }
-        const spec = Object.prototype.hasOwnProperty.call(WEB_FACTORY_PRESETS, req)
-          ? WEB_FACTORY_PRESETS[req] : null;
-        if (!spec) {
-          return { ok: false, state: buildWebPresetState() };
+        const facKey = Object.keys(WEB_FACTORY_PRESETS).find(k => k.toLowerCase() === reqLower) || null;
+        if (facKey) {
+          const spec = WEB_FACTORY_PRESETS[facKey];
+          const target = new Map();
+          for (const [pid, pval] of Object.entries(spec)) {
+            if (isExcludedParam(pid)) continue;
+            const suf = suffixOf(pid);
+            if (typeof pval === 'boolean' || toggleStates[pid]) {
+              target.set(pid, !!pval);
+            } else if (CHOICES[suf] || comboStates[pid]) {
+              const n = CHOICES[suf] || 2;
+              target.set(pid, n > 1 ? Math.min(1, Math.max(0, Math.round(pval) / (n - 1))) : 0);
+            } else {
+              const r = RANGES[suf] || { min: 0, max: 1 };
+              target.set(pid, toNorm(r, pval));
+            }
+          }
+          pushUndo(captureValues());
+          suppressUndo = true;
+          try { applyValuesMap(target, true); } finally { suppressUndo = false; }
+          slots[activeSlot] = captureValues();
+          slotPopulated[activeSlot] = true;
+          activePresetName = facKey;
+          return { ok: true, state: buildWebPresetState() };
         }
-        resetWebDefaults();
-        for (const [pid, pval] of Object.entries(spec)) {
-          const suf = suffixOf(pid);
-          if (typeof pval === 'boolean' || toggleStates[pid]) {
-            host.toggleState(pid).setValue(!!pval);
-          } else if (CHOICES[suf] || comboStates[pid]) {
-            host.comboState(pid).setChoiceIndex(Math.round(pval));
-          } else {
-            const r = RANGES[suf] || { min: 0, max: 1 };
-            host.sliderState(pid).setNormalisedValue(toNorm(r, pval));
+        for (const [k, snap] of userPresets.entries()) {
+          if (k.toLowerCase() === reqLower) {
+            pushUndo(captureValues());
+            suppressUndo = true;
+            try { applyValuesMap(snap, true); } finally { suppressUndo = false; }
+            slots[activeSlot] = captureValues();
+            slotPopulated[activeSlot] = true;
+            activePresetName = k;
+            return { ok: true, state: buildWebPresetState() };
           }
         }
-        activePresetName = req;
-        scheduleSync();
+        return { ok: false, state: buildWebPresetState() };
+      };
+      if (name === 'wdSavePreset') return async rawName => {
+        const clean = String(rawName || '').trim();
+        if (!isSafePresetName(clean) || isFactoryName(clean))
+          return { ok: false, state: buildWebPresetState() };
+        userPresets.set(clean, captureValues());
+        activePresetName = clean;
         return { ok: true, state: buildWebPresetState() };
       };
-      if (name === 'wdSavePreset' || name === 'wdDeletePreset'
-          || name === 'wdSelectSlot' || name === 'wdCopySlot'
-          || name === 'wdSetMorphXY' || name === 'wdEndMorphXY'
-          || name === 'wdSetParamLock' || name === 'wdClearLocks'
-          || name === 'wdUndo' || name === 'wdRedo') {
-        return async () => ({ ok: false, state: buildWebPresetState() });
-      }
+      if (name === 'wdDeletePreset') return async rawName => {
+        const clean = String(rawName || '').trim();
+        if (!clean || isFactoryName(clean))
+          return { ok: false, state: buildWebPresetState() };
+        const cleanLower = clean.toLowerCase();
+        for (const k of Array.from(userPresets.keys())) {
+          if (k.toLowerCase() === cleanLower) {
+            userPresets.delete(k);
+            if (activePresetName.toLowerCase() === cleanLower) activePresetName = 'Init';
+            return { ok: true, state: buildWebPresetState() };
+          }
+        }
+        return { ok: false, state: buildWebPresetState() };
+      };
+      if (name === 'wdSelectSlot') return async idx => {
+        const next = Number(idx);
+        if (!Number.isInteger(next) || next < 0 || next >= 4)
+          return { ok: false, state: buildWebPresetState() };
+        const live = captureValues();
+        slots[activeSlot] = live;
+        slotPopulated[activeSlot] = true;
+        if (next !== activeSlot) {
+          pushUndo(live);
+          activeSlot = next;
+          morphX = (activeSlot === 1 || activeSlot === 3) ? 1 : 0;
+          morphY = (activeSlot >= 2) ? 1 : 0;
+          suppressUndo = true;
+          try { applyValuesMap(slots[activeSlot] || new Map(), false); } finally { suppressUndo = false; }
+          slotPopulated[activeSlot] = true;
+        }
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdCopySlot') return async dstIdx => {
+        const d = Number(dstIdx);
+        if (!Number.isInteger(d) || d < 0 || d >= 4)
+          return { ok: false, state: buildWebPresetState() };
+        slots[d] = captureValues();
+        slotPopulated[d] = true;
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdSetMorphXY') return async (x, y, hold) => {
+        const nx = Number(x), ny = Number(y);
+        const cx = Number.isFinite(nx) ? Math.min(1, Math.max(0, nx)) : 0;
+        const cy = Number.isFinite(ny) ? Math.min(1, Math.max(0, ny)) : 0;
+        const holdGesture = !!hold;
+        morphX = cx;
+        morphY = cy;
+        if (holdGesture && !morphGestureActive) {
+          morphGestureActive = true;
+          pushUndo(captureValues());
+        } else if (!holdGesture && !morphGestureActive) {
+          pushUndo(captureValues());
+        }
+        const wA = (1 - cx) * (1 - cy);
+        const wB = cx * (1 - cy);
+        const wC = (1 - cx) * cy;
+        const wD = cx * cy;
+        const weights = [wA, wB, wC, wD];
+        const domCorner = weights.indexOf(Math.max(...weights));
+        const allKeys = new Set([
+          ...values.keys(),
+          ...(slots[0] ? slots[0].keys() : []),
+          ...(slots[1] ? slots[1].keys() : []),
+          ...(slots[2] ? slots[2].keys() : []),
+          ...(slots[3] ? slots[3].keys() : []),
+        ]);
+        const morphed = new Map();
+        for (const k of allKeys) {
+          if (isExcludedParam(k) || lockedParams.has(k)) continue;
+          const getC = c => (slots[c] && slots[c].has(k)) ? slots[c].get(k) : defaultValueFor(k);
+          if (isDiscreteParam(k)) {
+            morphed.set(k, getC(domCorner));
+          } else {
+            const interp = wA * getC(0) + wB * getC(1) + wC * getC(2) + wD * getC(3);
+            morphed.set(k, Math.min(1, Math.max(0, interp)));
+          }
+        }
+        suppressUndo = true;
+        try { applyValuesMap(morphed, true); } finally { suppressUndo = false; }
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdEndMorphXY') return async () => {
+        morphGestureActive = false;
+        slots[activeSlot] = captureValues();
+        slotPopulated[activeSlot] = true;
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdSetParamLock') return async (paramId, locked) => {
+        const pid = String(paramId || '').trim();
+        if (!pid) return { ok: false, state: buildWebPresetState() };
+        if (locked) lockedParams.add(pid);
+        else lockedParams.delete(pid);
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdClearLocks') return async () => {
+        lockedParams.clear();
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdUndo') return async () => {
+        if (!undoStack.length) return { ok: false, state: buildWebPresetState() };
+        redoStack.push(captureValues());
+        if (redoStack.length > 50) redoStack.shift();
+        const target = undoStack.pop();
+        suppressUndo = true;
+        try { applyValuesMap(target, false); } finally { suppressUndo = false; }
+        slots[activeSlot] = captureValues();
+        slotPopulated[activeSlot] = true;
+        return { ok: true, state: buildWebPresetState() };
+      };
+      if (name === 'wdRedo') return async () => {
+        if (!redoStack.length) return { ok: false, state: buildWebPresetState() };
+        undoStack.push(captureValues());
+        if (undoStack.length > 50) undoStack.shift();
+        const target = redoStack.pop();
+        suppressUndo = true;
+        try { applyValuesMap(target, false); } finally { suppressUndo = false; }
+        slots[activeSlot] = captureValues();
+        slotPopulated[activeSlot] = true;
+        return { ok: true, state: buildWebPresetState() };
+      };
       return async () => {};
     },
   };
@@ -279,11 +750,11 @@
 
   // ----------------------------------------------------- controls snapshot
   const real = (id, range) => fromNorm(range, values.get(id) ?? sliderDefault(id));
-  const comboIdx = (id, n) => Math.round((values.get(id) ?? 0) * (n - 1));
+  const comboIdx = (id, n) => Math.round((values.get(id) ?? comboDefault(id)) * (n - 1));
   const boolVal = id => (values.get(id) ?? toggleDefault(id)) ? 1 : 0;
   const bandId = (i, s) => 'b' + (i + 1) + s;
 
-  const BAND_STRIDE = 24;
+  const BAND_STRIDE = 39;
   function snapshot() {
     const globals = new Float64Array([
       real('input', RANGES.input),
@@ -297,10 +768,13 @@
       comboIdx('lookahead', 4),
       real('gainscale', RANGES.gainscale),
     ]);
+    const listenBand = Math.round(globals[5]);
     const bands = new Float64Array(24 * BAND_STRIDE);
     for (let i = 0; i < 24; i++) {
       const o = i * BAND_STRIDE;
-      bands[o]     = boolVal(bandId(i, 'on'));
+      const rawOn = boolVal(bandId(i, 'on'));
+      const muted = boolVal(bandId(i, 'mute'));
+      bands[o]     = (rawOn && (!muted || listenBand === i + 1)) ? 1 : 0;
       bands[o + 1] = comboIdx(bandId(i, 'shape'), 11);
       bands[o + 2] = comboIdx(bandId(i, 'chan'), 5);
       bands[o + 3] = real(bandId(i, 'freq'), RANGES.freq);
@@ -323,7 +797,22 @@
       bands[o + 20] = comboIdx(bandId(i, 'satmodel'), 3);
       bands[o + 21] = comboIdx(bandId(i, 'tsmode'), 3);
       bands[o + 22] = real(bandId(i, 'tsamount'), RANGES.tsamount);
-      bands[o + 23] = boolVal(bandId(i, 'mute'));
+      bands[o + 23] = boolVal(bandId(i, 'spectralon'));
+      bands[o + 24] = comboIdx(bandId(i, 'spectraldensity'), 3);
+      bands[o + 25] = real(bandId(i, 'spectralrange'), RANGES.spectralrange);
+      bands[o + 26] = real(bandId(i, 'spectralthreshold'), RANGES.spectralthreshold);
+      bands[o + 27] = real(bandId(i, 'spectralattack'), RANGES.spectralattack);
+      bands[o + 28] = real(bandId(i, 'spectralrelease'), RANGES.spectralrelease);
+      bands[o + 29] = real(bandId(i, 'spectraltilt'), RANGES.spectraltilt);
+      bands[o + 30] = real(bandId(i, 'spectralcoupling'), RANGES.spectralcoupling);
+      bands[o + 31] = comboIdx(bandId(i, 'spectralmode'), 3);
+      bands[o + 32] = real(bandId(i, 'spectralsense'), RANGES.spectralsense);
+      bands[o + 33] = comboIdx(bandId(i, 'mode'), 6);
+      bands[o + 34] = real(bandId(i, 'splitamount'), RANGES.splitamount);
+      bands[o + 35] = real(bandId(i, 'splitbias'), RANGES.splitbias);
+      bands[o + 36] = real(bandId(i, 'splittilt'), RANGES.splittilt);
+      bands[o + 37] = real(bandId(i, 'liftthresh'), RANGES.liftthresh);
+      bands[o + 38] = boolVal(bandId(i, 'mute'));
     }
     return { globals, bands };
   }
@@ -362,6 +851,7 @@
     .then(m => WebAssembly.instantiate(m, stubImports(m)))
     .then(instance => {
       resp.wasm = instance.exports;
+      resp.wasm.prism_set_response_only(1);
       resp.wasm.prism_init(resp.fs);
       applyToResponse(snapshot());
       responseDirty = true;
@@ -380,7 +870,11 @@
                                b[o + 11], b[o + 12], b[o + 13], b[o + 14],
                                b[o + 15], b[o + 16], b[o + 17], b[o + 18],
                                b[o + 19], b[o + 20], b[o + 21], b[o + 22],
-                               b[o + 23]);
+                               b[o + 38]);
+      resp.wasm.prism_set_band_spectral(i, b[o + 23], b[o + 24], b[o + 25],
+                                        b[o + 26], b[o + 27], b[o + 28], b[o + 29],
+                                        b[o + 30], b[o + 31], b[o + 32]);
+      resp.wasm.prism_set_band_mode(i, b[o + 33], b[o + 34], b[o + 35], b[o + 36], b[o + 37]);
     }
     resp.wasm.prism_apply();
   }
@@ -403,7 +897,7 @@
     const enabled = [];
     for (let i = 0; i < 24; i++) {
       const o = i * BAND_STRIDE;
-      if (!snap.bands[o] || snap.bands[o + 23]) continue;
+      if (!snap.bands[o]) continue;
       enabled.push(i);
       const centre = snap.bands[o + 3];
       const q = Math.max(0.025, snap.bands[o + 5]);
@@ -426,20 +920,26 @@
     const bands = [];
     for (let i = 0; i < 24; i++) {
       const o = i * BAND_STRIDE;
+      const m = snap.bands[o + 33] | 0;
+      const rawOn = !!boolVal(bandId(i, 'on'));
+      const muted = !!boolVal(bandId(i, 'mute'));
       const band = {
         i,
-        on: !!snap.bands[o],
-        muted: !!snap.bands[o + 23],
+        on: rawOn,
+        muted,
         shape: snap.bands[o + 1],
         freq: snap.bands[o + 3],
         gain: snap.bands[o + 4],
         q: snap.bands[o + 5],
         slope: snap.bands[o + 6],
         chan: snap.bands[o + 2],
-        dyn: !!(values.get(bandId(i, 'dynon'))),
+        dyn: (m === 4) || (m === 0 && !!(values.get(bandId(i, 'dynon')))),
+        spectral: !!snap.bands[o + 23],
+        mode: m,
+        splitAmount: snap.bands[o + 34],
       };
-      if (band.on && !band.muted)
-        band.curve = freqs.map(f => resp.wasm.prism_band_response_db(i, f));
+      if (snap.bands[o])
+        band.curve = freqs.map(f => resp.wasm.prism_band_display_response_db(i, f));
       bands.push(band);
     }
     emit('response', { sampleRate: fs, freqs, total, bands });
@@ -461,6 +961,7 @@
     audio.ctx = ctx;
     resp.fs = ctx.sampleRate;
     if (resp.wasm) {
+      resp.wasm.prism_set_response_only(1);
       resp.wasm.prism_init(resp.fs);
       applyToResponse(snapshot());
       responseDirty = true;
@@ -475,7 +976,16 @@
     });
     node.port.onmessage = e => {
       const m = e.data;
-      if (m.type === 'meters') emit('meters', m); // in/out/ag/rides/dets/thrs
+      if (m.type === 'meters') {
+        emit('meters', m); // in/out/ag/rides/dets/thrs/spectralBandGr
+        if (m.spectralGr !== undefined || m.spectralActive !== undefined) {
+          emit('spectralGr', {
+            active: !!m.spectralActive,
+            bins: m.spectralGr || null,
+            bands: m.spectralBandGr || null,
+          });
+        }
+      }
       if (m.type === 'ready') node.port.postMessage({ type: 'controls', ...snapshot() });
     };
     audio.node = node;

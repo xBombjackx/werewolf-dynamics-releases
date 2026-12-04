@@ -11,8 +11,8 @@
      machined 3-tier rotary hierarchy, and direct canvas manipulation.
      ════════════════════════════════════════════════════════════════════ */
 
-  /* 1. Studio Obsidian (Default) */
-  :root, :root[data-theme="studio"] {
+  /* 1. Dark (Default) */
+  :root, :root[data-theme="dark"] {
     --bg:           #0b0d12;
     --bg-elev:      #11141c;
     --panel:        #151922;
@@ -51,44 +51,8 @@
     --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
   }
 
-  /* 2. Dark Japandi: Sumi & Hinoki */
-  :root[data-theme="japandi-dark"] {
-    --bg:           #121417;
-    --bg-elev:      #171a1e;
-    --panel:        #1b1e23;
-    --panel-hi:     #22262d;
-    --panel-border: rgba(242, 237, 228, 0.07);
-    --line:         rgba(242, 237, 228, 0.08);
-    --line-strong:  rgba(242, 237, 228, 0.15);
-    --track:        #101215;
-    --well:         #090b0d;
-
-    --text:         #f2ede4;
-    --label:        #a09a8e;
-    --muted:        #5e5b54;
-    --cream:        #f7f3eb;
-
-    --accent:       #d49b6a;   /* Hinoki Cypress */
-    --accent-lit:   #e8b88a;
-    --accent-deep:  #96663c;
-    --accent-glow:  rgba(212, 155, 106, 0.32);
-
-    --cyan:         #7fa99b;   /* Celadon river stone */
-    --cyan-glow:    rgba(127, 169, 155, 0.25);
-    --amber:        #d9824c;   /* Persimmon lacquer */
-    --amber-glow:   rgba(217, 130, 76, 0.25);
-    --emerald:      #84a577;   /* Matcha moss */
-
-    --knob-outer:   #101215;
-    --knob-cap-top: #262a31;
-    --knob-cap-bot: #181b20;
-    --knob-rim:     rgba(212, 155, 106, 0.25);
-    --knob-needle:  #f2ede4;
-    --knob-tick:    rgba(242, 237, 228, 0.18);
-  }
-
-  /* 3. Light Japandi: Washi & White Oak */
-  :root[data-theme="japandi-light"] {
+  /* 2. Light */
+  :root[data-theme="light"] {
     --bg:           #e5e0d5;
     --bg-elev:      #ece8df;
     --panel:        #ded8cb;
@@ -101,7 +65,7 @@
 
     --text:         #18191c;
     --label:        #68635a;
-    --muted:        #948e82;
+    --muted:        #565149;
     --cream:        #faf7f0;
 
     --accent:       #b86b2e;   /* Warm Copper Persimmon */
@@ -878,8 +842,8 @@
     color: #06090e;
     box-shadow: 0 2px 10px var(--amber-glow);
   }
-  :root[data-theme="japandi-light"] .mode-switcher button.on,
-  :root[data-theme="japandi-light"] .mode-switcher button.plus.on {
+  :root[data-theme="light"] .mode-switcher button.on,
+  :root[data-theme="light"] .mode-switcher button.plus.on {
     color: #ffffff;
   }
 
@@ -915,7 +879,7 @@
     transition: background 0.12s ease;
   }
   .knob:hover { background: rgba(255, 255, 255, 0.035); }
-  :root[data-theme="japandi-light"] .knob:hover { background: rgba(0, 0, 0, 0.045); }
+  :root[data-theme="light"] .knob:hover { background: rgba(0, 0, 0, 0.045); }
 
   .knob .klabel {
     font: 800 9.5px/1 var(--font);
@@ -1119,10 +1083,9 @@
 
     <div class="headsep"></div>
 
-    <div class="theme-picker" id="themeSwitcher" title="Switch instrument finish">
-      <button class="theme-btn active" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+    <div class="theme-picker" id="themeSwitcher" title="Switch theme: Dark or Light">
+      <button class="theme-btn active" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
 
     <div class="meta-tags">
@@ -1590,7 +1553,7 @@
         if (apply) {
           const raw = input.value.trim();
           const parsed = window.WDKit
-            ? window.WDKit.parseMusicalValue(raw)
+            ? window.WDKit.parseMusicalValue(raw, { unit: /release/i.test(id) ? 'ms' : '' })
             : (parseFloat(raw.replace(/k(?:hz)?\s*$/i, '').replace(/[^0-9.+\-eE]/g, '')) * (/k(?:hz)?\s*$/i.test(raw) ? 1000 : 1));
           if (isFinite(parsed)) {
             const p = slider.properties || { start: 0, end: 1 };
@@ -2513,11 +2476,13 @@
 
     // Theme Switcher
     function updateTheme(themeName) {
-      document.documentElement.dataset.theme = themeName;
+      const t = (themeName === 'light' || themeName === 'japandi-light') ? 'light' : 'dark';
+      if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', 'light');
       document.querySelectorAll('.theme-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.theme === themeName);
+        b.classList.toggle('active', b.dataset.theme === t);
       });
-      try { localStorage.setItem('wd_theme', themeName); } catch (e) {}
+      try { localStorage.setItem('wd_theme', t); } catch (e) {}
 
       COL.accent     = cssVar('--accent')      || '#ff2e5f';
       COL.accentLit  = cssVar('--accent-lit')  || '#ff5c82';
@@ -2534,9 +2499,9 @@
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => updateTheme(btn.dataset.theme));
     });
-    let savedTheme = 'studio';
-    try { savedTheme = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
-    if (savedTheme && savedTheme !== 'studio') updateTheme(savedTheme);
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
+    updateTheme(savedTheme);
 
     snapViewRange(readMarks());
   }

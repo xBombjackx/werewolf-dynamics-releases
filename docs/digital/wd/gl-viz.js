@@ -839,7 +839,7 @@
           compositeToScreen(tex[pingIdx]);
       },
 
-      isWebGL2() { return true; },
+      isWebGL2() { return !!(gl && glReady); },
 
       destroy() {
         if (destroyed) return;
@@ -1211,7 +1211,7 @@
         if (isFinite(nextMax)) dbMax = nextMax;
       },
 
-      isWebGL2() { return true; },
+      isWebGL2() { return !!(gl && glReady); },
 
       destroy() {
         if (destroyed) return;

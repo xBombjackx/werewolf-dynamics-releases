@@ -44,25 +44,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#2d6e4e;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -72,7 +54,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#245b41;
@@ -224,13 +206,13 @@
   .spec-legend .lg-item.key[hidden] { display: none; }
   .spec-legend .sw.key { background: #38bdf8; }
   .spec-legend .lg-item.key span { overflow: hidden; text-overflow: ellipsis; }
-  :root[data-theme="japandi-light"] .spec-legend .lg-item.key {
+  :root[data-theme="light"] .spec-legend .lg-item.key {
     color: #0284c7;
     background: rgba(2, 132, 199, 0.12);
     border-color: rgba(2, 132, 199, 0.28);
   }
-  :root[data-theme="japandi-light"] .spec-legend .sw.key { background: #0284c7; }
-  :root[data-theme="japandi-light"] .spec-legend .sw.in { background: rgba(24, 25, 28, 0.45); }
+  :root[data-theme="light"] .spec-legend .sw.key { background: #0284c7; }
+  :root[data-theme="light"] .spec-legend .sw.in { background: rgba(24, 25, 28, 0.45); }
 
   /* ---------- frame ---------- */
   .body {
@@ -514,7 +496,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -555,9 +537,8 @@
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="headsep sep-stat"></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep sep-build"></div>
     <div id="buildTag">—</div>
@@ -631,10 +612,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease1" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease1" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward1" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey1" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo1" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute1" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass1" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -651,10 +633,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease2" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease2" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward2" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey2" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo2" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute2" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass2" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -671,10 +654,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease3" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease3" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward3" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey3" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo3" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute3" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass3" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -691,10 +675,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease4" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease4" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward4" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey4" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo4" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute4" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass4" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -711,10 +696,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease5" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease5" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward5" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey5" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo5" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute5" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass5" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -731,10 +717,11 @@
             </div>
             <div class="vsep"></div>
             <div class="bandacts">
-              <button class="pill" id="param_autoRelease6" title="Release follows the programme instead of the knob.">Auto release</button>
+              <button class="pill" id="param_autoRelease6" title="Release follows the program instead of the knob.">Auto release</button>
               <button class="pill" id="param_upward6" title="Raise quiet signal toward the threshold instead of reducing loud signal.">Upward</button>
               <button class="pill" id="param_extKey6" title="Key this band from the sidechain input.">Ext key</button>
               <button class="pill" id="param_solo6" title="Hear this band on its own.">Solo</button>
+              <button class="pill" id="param_mute6" title="Mute this band in the output.">Mute</button>
               <button class="pill" id="param_bypass6" title="Leave this band uncompressed.">Bypass</button>
             </div>
           </div>
@@ -789,9 +776,9 @@
     cream:     cssVar('--cream')      || '#f2f5fa',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -805,8 +792,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -863,7 +850,7 @@
   let scActive = false;
   let lastBeaconSig = '';
 
-  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'japandi-light';
+  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'light';
   const keyCyan = () => (isLightTheme() ? '#0284c7' : '#38bdf8');
   const isBandExtKeyOn = b => {
     const t = tg('extKey' + b);
@@ -1388,12 +1375,17 @@
     const edges = bandEdges();
     const isLight = isLightTheme();
 
-    // Band block backgrounds: subtle alternating band lanes + selected band highlight
+    const isBandMuted = b => { const t = tg('mute' + (b + 1)); return !!(t && t.getValue()); };
+
+    // Band block backgrounds: subtle alternating band lanes + selected band highlight (dimmed when muted)
     for (let b = 0; b < bandCount; ++b) {
+      const muted = isBandMuted(b);
       const active = (b === selectedBand - 1);
-      splitCtx.fillStyle = active
-        ? (isLight ? 'rgba(79, 144, 112, 0.10)' : 'rgba(130, 194, 161, 0.065)')
-        : ink(b % 2 === 0 ? 0.032 : 0.015);
+      splitCtx.fillStyle = muted
+        ? ink(0.015)
+        : (active
+          ? (isLight ? 'rgba(79, 144, 112, 0.10)' : 'rgba(130, 194, 161, 0.065)')
+          : ink(b % 2 === 0 ? 0.032 : 0.015));
       splitCtx.fillRect(edges[b], 0, edges[b + 1] - edges[b], plotH);
     }
 
@@ -1456,14 +1448,15 @@
       const rangeDb = Math.max(0.0, bandParamVal('range', idx, 24.0));
       const upward = isBandUpwardOn(idx);
       const bypassed = isBandBypassed(idx);
+      const muted = isBandMuted(b);
       const solo = isBandSoloOn(idx);
-      const rawGr = bypassed ? 0.0 : (bandGrDbs[b] || 0.0);
+      const rawGr = (bypassed || muted) ? 0.0 : (bandGrDbs[b] || 0.0);
 
       const yStatic = gainToY(lvlDb);
       const yRangeLim = gainToY(lvlDb + (upward ? Math.min(24, rangeDb) : -Math.min(24, rangeDb)));
       const yLive = gainToY(lvlDb + rawGr);
 
-      if (!bypassed && rangeDb > 0.1) {
+      if (!bypassed && !muted && rangeDb > 0.1) {
         const ry0 = Math.min(yStatic, yRangeLim);
         const rh = Math.abs(yRangeLim - yStatic);
         splitCtx.fillStyle = upward
@@ -1473,7 +1466,7 @@
       }
 
       // Active dynamic excursion ribbon between static band Level and live dynamic shelf
-      if (!bypassed && Math.abs(rawGr) > 0.04) {
+      if (!bypassed && !muted && Math.abs(rawGr) > 0.04) {
         const isUp = rawGr > 0;
         const ry0 = Math.min(yStatic, yLive);
         const rh = Math.max(1.5, Math.abs(yLive - yStatic));
@@ -1484,7 +1477,7 @@
       }
 
       // Static band level shelf (dashed)
-      splitCtx.strokeStyle = bypassed ? ink(0.22) : ink(b === selectedBand - 1 ? 0.55 : 0.32);
+      splitCtx.strokeStyle = (bypassed || muted) ? ink(0.22) : ink(b === selectedBand - 1 ? 0.55 : 0.32);
       splitCtx.lineWidth = 1.2;
       splitCtx.setLineDash([4, 3]);
       splitCtx.beginPath();
@@ -1494,7 +1487,7 @@
       splitCtx.setLineDash([]);
 
       // Live dynamic shelf curve segment
-      splitCtx.strokeStyle = bypassed
+      splitCtx.strokeStyle = (bypassed || muted)
         ? ink(0.28)
         : (rawGr > 0.05 ? boostCol : COL.accentLit);
       splitCtx.lineWidth = (b === selectedBand - 1) ? 2.6 : 2.0;
@@ -1510,23 +1503,23 @@
 
       // Band plate + mode/delta readouts
       const cx = x0 + w / 2;
-      const modeSuffix = bypassed ? ' · BYP' : (solo ? ' · SOLO' : (upward ? ' · UP' : ''));
+      const modeSuffix = muted ? ' · MUTED' : (bypassed ? ' · BYP' : (solo ? ' · SOLO' : (upward ? ' · UP' : '')));
       const label = 'B' + idx + modeSuffix;
       splitCtx.font = '700 9.5px ' + cssVar('--font');
       const tw = splitCtx.measureText(label).width;
       if (w > tw + 16) {
-        splitCtx.fillStyle = 'rgba(12, 15, 22, 0.82)';
+        splitCtx.fillStyle = muted ? 'rgba(68, 36, 32, 0.88)' : 'rgba(12, 15, 22, 0.82)';
         splitCtx.beginPath();
         if (splitCtx.roundRect) splitCtx.roundRect(cx - tw / 2 - 6, plotH - 23, tw + 12, 15, 7);
         else splitCtx.rect(cx - tw / 2 - 6, plotH - 23, tw + 12, 15);
         splitCtx.fill();
-        splitCtx.fillStyle = upward && !bypassed ? boostCol : ink(b === selectedBand - 1 ? 0.90 : 0.55);
+        splitCtx.fillStyle = muted ? 'rgba(255, 220, 210, 0.92)' : (upward && !bypassed ? boostCol : ink(b === selectedBand - 1 ? 0.90 : 0.55));
         splitCtx.textBaseline = 'middle';
         splitCtx.fillText(label, cx, plotH - 15);
         splitCtx.textBaseline = 'alphabetic';
       }
 
-      if (!bypassed && w > 38 && Math.abs(rawGr) > 0.05) {
+      if (!bypassed && !muted && w > 38 && Math.abs(rawGr) > 0.05) {
         const txt = (rawGr > 0 ? '+' : '') + rawGr.toFixed(1) + ' dB';
         splitCtx.font = '700 10.5px ' + cssVar('--font-mono');
         splitCtx.fillStyle = rawGr > 0 ? boostCol : COL.accentLit;
@@ -1826,6 +1819,7 @@
         drawCurve();
       });
       bindToggle($('param_solo' + b), 'solo' + b, () => drawSplits());
+      bindToggle($('param_mute' + b), 'mute' + b, () => drawSplits());
       bindToggle($('param_bypass' + b), 'bypass' + b, () => {
         if (host && b === selectedBand) host.call('requestStaticCurve').catch(() => {});
         drawSplits();

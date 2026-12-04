@@ -49,25 +49,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#9a3570;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -77,7 +59,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#832a5e;
@@ -415,7 +397,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -454,9 +436,8 @@
     <button class="pill sm header-audition-pill" id="param_delta" title="Listen to ONLY the correction — output minus the latency-aligned input.">Delta</button>
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep build-sep"></div>
     <div id="buildTag">—</div>
@@ -561,7 +542,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
 
-  // Canvas 2D silently rejects 'var(--x)' colour strings, so the theme is
+  // Canvas 2D silently rejects 'var(--x)' color strings, so the theme is
   // resolved to literals once and the wells draw from these.
   const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const COL = {
@@ -571,9 +552,9 @@
     cream:     cssVar('--cream')      || '#f2f5fa',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -587,8 +568,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -1067,12 +1048,16 @@
     pDpr = window.devicePixelRatio || 1;
     const r = pitchCanvas.getBoundingClientRect();
     pW = r.width; pH = r.height;
-    pitchCanvas.width = Math.round(pW * pDpr);
-    pitchCanvas.height = Math.round(pH * pDpr);
+    const cw = Math.round(pW * pDpr);
+    const ch = Math.round(pH * pDpr);
+    if (pitchCanvas.width !== cw || pitchCanvas.height !== ch) {
+      pitchCanvas.width = cw;
+      pitchCanvas.height = ch;
+    }
     pitchCtx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
     drawPitch();
   }
-  new ResizeObserver(fitPitchCanvas).observe(pitchCanvas);
+  new ResizeObserver(fitPitchCanvas).observe(pitchCanvas.parentElement);
 
   // Three octaves, E2 to E5: bass to soprano, with the tracker's 60 Hz floor
   // just off the left edge.
@@ -1296,12 +1281,16 @@
     fDpr = window.devicePixelRatio || 1;
     const r = formantCanvas.getBoundingClientRect();
     fW = r.width; fH = r.height;
-    formantCanvas.width = Math.round(fW * fDpr);
-    formantCanvas.height = Math.round(fH * fDpr);
+    const cw = Math.round(fW * fDpr);
+    const ch = Math.round(fH * fDpr);
+    if (formantCanvas.width !== cw || formantCanvas.height !== ch) {
+      formantCanvas.width = cw;
+      formantCanvas.height = ch;
+    }
     formantCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
     drawFormant();
   }
-  new ResizeObserver(fitFormantCanvas).observe(formantCanvas);
+  new ResizeObserver(fitFormantCanvas).observe(formantCanvas.parentElement);
 
   const FMIN = 80.0, FMAX = 8000.0;
   const hzToX = hz => clamp((Math.log(hz / FMIN) / Math.log(FMAX / FMIN)), 0, 1) * fW;

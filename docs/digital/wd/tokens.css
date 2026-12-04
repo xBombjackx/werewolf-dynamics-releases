@@ -47,8 +47,8 @@ header .brand {
 
 /* ── Upper Stage Row + Slim Integrated Vertical Meter Bridge ── */
 .stage-row {
-  flex: 1 1 44%;
-  min-height: 124px;
+  flex: 1 1 0%;
+  min-height: 132px;
   min-width: 0;
   display: flex;
   align-items: stretch;
@@ -63,6 +63,7 @@ header .brand {
 
 .meter-bridge {
   flex: 0 0 auto;
+  contain: layout style;
   min-width: 54px;
   padding: 6px 8px;
   background: var(--panel);
@@ -86,9 +87,12 @@ header .brand {
 }
 
 .meter-bridge .vmeter-wrap {
-  flex: 0 0 auto;
-  min-width: 24px;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
   min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -126,13 +130,22 @@ header .brand {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--label);
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 .meter-bridge .vmeter-wrap .v {
   font: 700 9.5px/1 var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--text);
+  width: 100%;
+  text-align: center;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 /* ── Integrated Deck Output / Blend Bay (replaces 132px aside.master) ── */
@@ -150,8 +163,9 @@ header .brand {
   flex-shrink: 0;
   height: 28px !important;
   padding: 0 10px !important;
-  width: auto !important;
-  min-width: 86px;
+  width: 92px !important;
+  min-width: 92px !important;
+  justify-content: center;
   border-radius: 5px !important;
   font: 700 10.5px/1 var(--font) !important;
   letter-spacing: 0.05em;
@@ -289,7 +303,7 @@ header #presetSelect {
   header > .stat { display: none !important; }
   .header-power-btn,
   header #param_power,
-  header #param_enable { min-width: 0 !important; padding: 0 7px !important; font-size: 9.5px !important; }
+  header #param_enable { width: auto !important; min-width: 0 !important; padding: 0 7px !important; font-size: 9.5px !important; }
   .header-audition-pill,
   header #param_delta,
   header #param_autogain,
@@ -385,7 +399,7 @@ header #presetSelect {
   border-radius: 4px;
   border: 1px solid var(--line-hi, rgba(255, 255, 255, 0.18));
   background: var(--well, #06070a);
-  color: var(--text);
+  color: var(--cream, #f2f5fa);
   font: 600 11px/1 var(--font);
 }
 
@@ -415,6 +429,23 @@ header #presetSelect {
 .knob .v {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.knob:not(.sm) .v {
+  min-width: 54px;
+  text-align: center;
+}
+
+.knob.sm {
+  flex-shrink: 0;
+}
+
+.knob.sm .kstack {
+  min-width: 56px;
+}
+
+.well-readout {
+  min-width: 76px;
 }
 
 .knob .kmod-arc {

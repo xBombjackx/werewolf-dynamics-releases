@@ -203,7 +203,7 @@ export function mountLiveDemo(cfg) {
     <div class="keys">Space = play/pause &middot; drag &amp; drop your own clip anywhere &middot; real circuit engine compiled to WebAssembly, not a recording</div>
     <nav class="nav" aria-label="Live engines">
       ${navLinks}
-      <a href="../demos/">17 A/B Demos</a>
+      <a href="../player/">17 A/B Demos</a>
       <a href="../">Home</a>
     </nav>
     <section class="demo">

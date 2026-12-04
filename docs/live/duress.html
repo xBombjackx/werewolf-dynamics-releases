@@ -138,7 +138,7 @@
   <a href="annihilator.html">WD Annihilator</a>
   <a href="damper.html">WD Damper</a>
   <a href="outboard.html">WD Outboard</a>
-  <a href="../demos/">17 A/B Demos</a>
+  <a href="../player/">17 A/B Demos</a>
   <a href="../">Home</a>
 </nav>
 
@@ -330,7 +330,7 @@ volEl.addEventListener('input', () => {
 async function ensureEngine () {
   if (node) return true;
   try {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     status('fetching engine…');
     const resp = await fetch('wd-duress.wasm');
     if (!resp.ok) throw new Error(`Could not load wd-duress.wasm (HTTP ${resp.status})`);
@@ -516,7 +516,12 @@ barEl.addEventListener('pointerdown', e => {
 });
 addEventListener('keydown', e => {
   if (e.repeat) return;
-  if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); toggle(); }
+  const tag = document.activeElement ? document.activeElement.tagName : '';
+  if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON', 'SELECT'].includes(tag)
+      && !['INPUT', 'TEXTAREA', 'BUTTON', 'SELECT'].includes(e.target.tagName)) {
+    e.preventDefault();
+    toggle();
+  }
 });
 
 // ---- stems (built-in cuts + the visitor's own clips) ---------------------
@@ -659,8 +664,21 @@ const p61Btn = document.getElementById('p61');
 const pnukeBtn = document.getElementById('pnuke');
 function applyPreset (ratio, input) {
   setRatio(ratio);
-  knobs[0].set(input); // input (fires setParam)
-  knobs[3].set(0);     // output (renders used -6 for WAV headroom; live A/B wants unity)
+  knobs[0].set(input);               // input (fires setParam)
+  knobs[1].set(DEFAULTS[P.attack]);  // attack
+  knobs[2].set(DEFAULTS[P.release]); // release
+  knobs[3].set(0);                   // output (renders used -6 for WAV headroom; live A/B wants unity)
+  setParam(P.brit, 0);
+  britBtn.classList.remove('on');
+  setParam(P.audiomode, 0);
+  audioModeBtn.textContent = AUDIO_MODES[0];
+  audioModeBtn.classList.remove('on');
+  setParam(P.detmode, 0);
+  detModeBtn.textContent = DET_MODES[0];
+  detModeBtn.classList.remove('on');
+  setParam(P.autogain, 1);
+  setParam(P.power, 1);
+  powerBtn.classList.add('on');
   syncPresetLights();
 }
 p11Btn.addEventListener('click', () => applyPreset(0, 0));

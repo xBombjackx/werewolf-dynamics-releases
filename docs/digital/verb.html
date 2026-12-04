@@ -44,25 +44,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Figtree", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#63489e;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -72,7 +54,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#513a86;
@@ -144,7 +126,7 @@
   .well-title { font: 700 11px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
   .well-hint { font: 500 11.5px/1 var(--font); color: var(--muted); white-space: nowrap; }
   .well-hint.accent { color: var(--accent-lit); font-weight: 600; }
-  :root[data-theme="japandi-light"] .well-hint.accent { color: var(--accent-deep); }
+  :root[data-theme="light"] .well-hint.accent { color: var(--accent-deep); }
   .well {
     flex: 1;
     min-height: 0;
@@ -363,7 +345,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -455,7 +437,7 @@
   .duck-key-hint { font: 600 10px/1 var(--font); color: var(--muted); white-space: nowrap; }
   .duck-key-hint[hidden] { display: none; }
   .duck-key-hint.warn { color: #f59e0b; }
-  :root[data-theme="japandi-light"] .duck-key-hint.warn { color: #b45309; }
+  :root[data-theme="light"] .duck-key-hint.warn { color: #b45309; }
 
   .duck-status { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .duck-badge {
@@ -472,7 +454,7 @@
     border: 1px solid rgba(56, 189, 248, 0.34);
   }
   .duck-badge.idle { opacity: 0.68; }
-  :root[data-theme="japandi-light"] .duck-badge {
+  :root[data-theme="light"] .duck-badge {
     color: #0284c7;
     background: rgba(2, 132, 199, 0.12);
     border-color: rgba(2, 132, 199, 0.32);
@@ -568,9 +550,8 @@
     <button class="pill sm header-audition-pill" id="param_delta" title="Monitor only what the reverb is adding — the tail on its own.">Delta</button>
     <div class="stat narrow-hide"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep narrow-hide"></div>
     <div id="buildTag" class="narrow-hide">—</div>
@@ -760,15 +741,15 @@
     accentLit: cssVar('--accent-lit') || '#b8a0ef',
     well:      cssVar('--well')       || '#06070a',
     cream:     cssVar('--cream')      || '#f2f5fa',
-    theme:     'studio',
+    theme:     'dark',
   };
   let drawDecayFn = null;
   let drawTailFn = null;
   function applyTheme(theme) {
-    const t = theme || 'studio';
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
     COL.theme = t;
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -784,8 +765,8 @@
     if (drawTailFn) drawTailFn();
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {

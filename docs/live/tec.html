@@ -16,8 +16,8 @@ mountLiveDemo({
   wasm: 'wd-tec.wasm',
   defaultStem: 4,
   blurb: 'Dual passive RLC program and midrange equalizer compiled to WebAssembly using full nodal analysis. Boost and attenuate low frequencies simultaneously for the classic bass weight-and-dip curve, push DRIVE through the iron line stage, and blend transformer saturation.',
-  defaults: { [P.power]: 1, [P.eqpin]: 1, [P.loB]: 3.5, [P.loA]: 2.0, [P.loF]: 60, [P.hiB]: 2.5, [P.hiBw]: 5, [P.hiF]: 8000, [P.hiA]: 0, [P.hiAF]: 10000, [P.meqin]: 1, [P.mLo]: 0, [P.mLoF]: 300, [P.mDip]: 1.5, [P.mDipF]: 500, [P.mHi]: 0, [P.mHiF]: 3000, [P.drive]: 4, [P.core]: 0.5, [P.color]: 1, [P.input]: 0, [P.output]: 0, [P.denorm]: 1 },
-  modes: { param: P.loF, values: [20, 30, 60, 100], labels: ['Low 20 Hz', 'Low 30 Hz', 'Low 60 Hz', 'Low 100 Hz'] },
+  defaults: { [P.power]: 1, [P.eqpin]: 1, [P.loB]: 3.5, [P.loA]: 2.0, [P.loF]: 2, [P.hiB]: 2.5, [P.hiBw]: 5, [P.hiF]: 3, [P.hiA]: 0, [P.hiAF]: 1, [P.meqin]: 1, [P.mLo]: 0, [P.mLoF]: 1, [P.mDip]: 1.5, [P.mDipF]: 2, [P.mHi]: 0, [P.mHiF]: 2, [P.drive]: 4, [P.core]: 1.0, [P.color]: 1, [P.input]: 0, [P.output]: 0, [P.denorm]: 1 },
+  modes: { param: P.loF, values: [0, 1, 2, 3], labels: ['Low 20 Hz', 'Low 30 Hz', 'Low 60 Hz', 'Low 100 Hz'] },
   knobs: [
     { id: P.loB,    name: 'Lo Boost', min: 0,   max: 10,    def: 3.5, fmt: v => v.toFixed(1) },
     { id: P.loA,    name: 'Lo Atten', min: 0,   max: 10,    def: 2.0, fmt: v => v.toFixed(1) },
@@ -34,9 +34,9 @@ mountLiveDemo({
     { param: P.power, label: 'POWER', power: true },
   ],
   presets: [
-    { label: 'Low-End Trick', vals: { [P.loF]: 60, [P.loB]: 4.5, [P.loA]: 4.0, [P.hiB]: 3.0, [P.mDip]: 1.5 } },
-    { label: 'Deep Sub Lift', vals: { [P.loF]: 30, [P.loB]: 6.0, [P.loA]: 1.5, [P.hiB]: 4.0, [P.drive]: 8 } },
-    { label: 'Hot Iron Polish', vals: { [P.drive]: 18, [P.core]: 0.85, [P.hiB]: 3.5, [P.loB]: 2.5 } },
+    { label: 'Low-End Trick', vals: { [P.loF]: 2, [P.loB]: 4.5, [P.loA]: 4.0, [P.hiB]: 3.0, [P.mDip]: 1.5 } },
+    { label: 'Deep Sub Lift', vals: { [P.loF]: 1, [P.loB]: 6.0, [P.loA]: 1.5, [P.hiB]: 4.0, [P.drive]: 8 } },
+    { label: 'Hot Iron Polish', vals: { [P.drive]: 18, [P.core]: 0.5, [P.hiB]: 3.5, [P.loB]: 2.5 } },
   ],
   meter: {
     ticks: ['FLUX 0.00', '0.25', '0.50', '0.75', '1.00'],

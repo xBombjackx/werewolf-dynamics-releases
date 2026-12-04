@@ -132,7 +132,7 @@
   <a href="annihilator.html">WD Annihilator</a>
   <a href="damper.html">WD Damper</a>
   <a href="outboard.html">WD Outboard</a>
-  <a href="../demos/">17 A/B Demos</a>
+  <a href="../player/">17 A/B Demos</a>
   <a href="../">Home</a>
 </nav>
 
@@ -222,7 +222,7 @@ const KNOBS = [
   { id: P.decay,      name: 'Decay',      min: 0.25, max: 6.0, def: 2.3, fmt: v => v.toFixed(2) + ' s' },
   { id: P.dispersion, name: 'Dispersion', min: 0,    max: 100, def: 70,  fmt: v => v.toFixed(0) + ' %' },
   { id: P.tension,    name: 'Tension',    min: 0,    max: 100, def: 15,  fmt: v => v.toFixed(0) + ' %' },
-  { id: P.drive,      name: 'Drive',      min: 0,    max: 12,  def: 1.5, fmt: v => '+' + v.toFixed(1) + ' dB' },
+  { id: P.drive,      name: 'Drive',      min: 0,    max: 12,  def: 1.5, fmt: v => 'x' + v.toFixed(2) },
 ];
 
 const statusEl = document.getElementById('status');

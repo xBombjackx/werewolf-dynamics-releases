@@ -130,6 +130,10 @@
     { id: 'sclisten', kind: 'toggle', def: false },
   );
 
+  for (let b = 1; b <= 6; b++) {
+    params.push({ id: 'mute' + String(b), kind: 'toggle', def: false });
+  }
+
   window.__WD_PLUGIN_SPEC__ = {
     slug: 'multi',
     title: 'Werewolf Digital Multiband',

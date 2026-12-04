@@ -21,6 +21,21 @@
     }
     list.push({ id: 'delta', kind: 'toggle', def: false });
     list.push({ id: 'power', kind: 'toggle', def: true });
+    list.push({ id: 'sync', kind: 'toggle', def: false });
+    list.push({
+      id: 'syncdiv',
+      kind: 'combo',
+      choices: [
+        '1/64', '1/64t', '1/64d',
+        '1/32', '1/32t', '1/32d',
+        '1/16', '1/16t', '1/16d',
+        '1/8', '1/8t', '1/8d',
+        '1/4', '1/4t', '1/4d',
+        '1/2', '1/2t', '1/2d',
+        '1/1', '1/1t', '1/1d',
+      ],
+      def: 12,
+    });
     return list;
   }
 
@@ -32,15 +47,31 @@
     presets: [
       {
         name: 'Lush Dimension Chorus',
-        values: { mode: 0, mix: 0.42 },
+        values: { mode: 0, rate: 0.65, depth: 0.55, feedback: 0.15, mix: 0.42, stereowidth: 180.0 },
       },
       {
         name: 'Jet Through-Zero',
-        values: { mode: 1, mix: 0.55 },
+        values: { mode: 1, rate: 0.35, depth: 0.80, feedback: -0.65, mix: 0.55, stereowidth: 160.0 },
       },
       {
         name: 'Warm Swirl Phaser',
-        values: { mode: 2, mix: 0.50 },
+        values: { mode: 2, rate: 0.45, depth: 0.72, feedback: 0.55, mix: 0.50, stereowidth: 140.0 },
+      },
+      {
+        name: 'Triple String Ensemble',
+        values: { mode: 3, rate: 0.50, depth: 0.62, feedback: 0.20, mix: 0.48, stereowidth: 200.0 },
+      },
+      {
+        name: 'Classic Rotary Cab',
+        values: { mode: 4, rate: 1.20, depth: 0.75, feedback: 0.25, mix: 0.60, stereowidth: 180.0 },
+      },
+      {
+        name: 'Optical Pulse Tremolo',
+        values: { mode: 5, rate: 3.20, depth: 0.65, feedback: 0.00, mix: 0.70, stereowidth: 90.0 },
+      },
+      {
+        name: 'Tape Pitch Vibrato',
+        values: { mode: 6, rate: 4.20, depth: 0.35, feedback: 0.00, mix: 0.85, stereowidth: 60.0 },
       },
     ],
     params: buildModParams(),

@@ -44,25 +44,7 @@
     --font: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --font-display: "Caprasimo", "Segoe UI Variable Display", "Segoe UI Semibold", system-ui, sans-serif;
   }
-  :root[data-theme="japandi-dark"] {
-    --bg:      #121316;
-    --panel:   #1b1d21;
-    --panel-hi:#24272d;
-    --track:   #0d0e10;
-    --line:    rgba(242, 237, 228, 0.08);
-    --line-hi: rgba(242, 237, 228, 0.15);
-    --hover-bg:rgba(242, 237, 228, 0.06);
-    --text:    #f2ede4;
-    --label:   #9e978c;
-    --muted:   #666057;
-    --well:    #090a0c;
-    --cream:   #f2ede4;
-    --accent-deep:#4d5a37;
-    --sage:      #7a9171;
-    --sage-tint: rgba(122, 145, 113, 0.18);
-    --sage-deep: #b8cfb0;
-  }
-  :root[data-theme="japandi-light"] {
+  :root[data-theme="light"] {
     --bg:      #e6e1d8;
     --panel:   #dbd5c9;
     --panel-hi:#e4dfd5;
@@ -72,7 +54,7 @@
     --hover-bg:rgba(24, 25, 28, 0.06);
     --text:    #18191c;
     --label:   #635f58;
-    --muted:   #8c867c;
+    --muted:   #565149;
     --well:    #17181b;
     --cream:   #f2ede4;
     --accent-deep:#3d472b;
@@ -192,9 +174,9 @@
     outline: none;
   }
   .well-hint.key-active { color: #38bdf8; font-weight: 600; }
-  :root[data-theme="japandi-light"] .well-hint.key-active { color: #0284c7; }
+  :root[data-theme="light"] .well-hint.key-active { color: #0284c7; }
   .mod-title .s.sc-ready { color: #f59e0b; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-  :root[data-theme="japandi-light"] .mod-title .s.sc-ready { color: #b45309; }
+  :root[data-theme="light"] .mod-title .s.sc-ready { color: #b45309; }
 
   /* ---------- frame ---------- */
   .body {
@@ -472,7 +454,7 @@
   .knob input.v {
     width: 58px;
     background: var(--well);
-    color: var(--text);
+    color: var(--cream);
     border: 1px solid var(--accent);
     border-radius: 4px;
     font: 700 12px/1 var(--font);
@@ -511,9 +493,8 @@
     <div class="spacer"></div>
     <div class="stat"><div class="k">Sample rate</div><div class="v" id="srTag">—</div></div>
     <div class="theme-strip" id="themeSwitcher" title="Switch instrument chassis finish">
-      <button class="theme-btn on" data-theme="studio">Studio</button>
-      <button class="theme-btn" data-theme="japandi-dark">Sumi</button>
-      <button class="theme-btn" data-theme="japandi-light">Washi</button>
+      <button class="theme-btn on" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="light">Light</button>
     </div>
     <div class="headsep sep-build"></div>
     <div id="buildTag">—</div>
@@ -644,9 +625,9 @@
     cream:     cssVar('--cream')      || '#f2f5fa',
   };
   function applyTheme(theme) {
-    const t = theme || 'studio';
-    if (t === 'studio') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', t);
+    const t = (theme === 'light' || theme === 'japandi-light') ? 'light' : 'dark';
+    if (t === 'dark') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     COL.accent = cssVar('--accent') || COL.accent;
     COL.accentLit = cssVar('--accent-lit') || COL.accentLit;
     COL.well = cssVar('--well') || '#06070a';
@@ -660,8 +641,8 @@
     try { localStorage.setItem('wd_theme', t); } catch (e) {}
   }
   {
-    let saved = 'studio';
-    try { saved = localStorage.getItem('wd_theme') || 'studio'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('wd_theme') || 'dark'; } catch (e) {}
     applyTheme(saved);
     const sw = document.getElementById('themeSwitcher');
     if (sw) {
@@ -1039,7 +1020,7 @@
   let beaconMetersSeen = false;
   let lastBeaconSig = '';
 
-  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'japandi-light';
+  const isLightTheme = () => document.documentElement.getAttribute('data-theme') === 'light';
   const keyCyan = () => (isLightTheme() ? '#0284c7' : '#38bdf8');
 
   // ------------------------------------------------------------- readouts
