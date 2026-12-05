@@ -3,372 +3,336 @@
      Images are jsDelivr CDN links pinned to releases-repo commit f3464b8 —
      after a capture refresh, republish assets and update the pin. -->
 
-<p><strong>Analog gear, simulated from the circuit up. Thirty plugins, free.</strong></p>
+<p><strong>Thirty free circuit-modeled analog plugins for mixing and mastering.</strong></p>
 
-<p>Most "analog modeled" plugins are a snapshot: measure the hardware, fit some
-curves, ship the curves. These solve the actual circuit while your audio runs
-through it. The tube bias shifts when you hit it hard. The transformer core
-saturates from flux, so it cares about frequency, not just level. The opto
-cell remembers what you played ten seconds ago. Nothing is drawn on; if a
-meter moves or a curve bends, something in the circuit did it.</p>
+<p>Each plugin solves the underlying analog circuit while your audio runs through
+it. Tube bias shifts when you hit the input hard, transformer cores saturate
+from magnetic flux so low frequencies break up before highs, and the optical
+cell holds onto program memory across phrases. Every meter and transfer curve
+reads directly from the live circuit.</p>
 
-<p>And since the whole circuit is in there, you get the screwdriver too. Every
-module has a rear panel with the service trims the hardware kept locked
-inside: supply draw, bias, transformer headroom, tube swaps. Set them to
-factory and it behaves like a well-kept unit. Or don't.</p>
+<p>Flip any module around and you get the rear service panel: supply draw, tube
+bias, transformer headroom, and tube swaps. Leave them at factory settings for a
+calibrated unit, or open them up when you want an older or rougher box.</p>
 
 <p>VST3 and CLAP on Windows and Linux (beta), Universal VST3 and AU on macOS.
-No DRM, no account, no nag screens — grab the
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/download/v0.9.2/WerewolfDynamics-v0.9.2-Windows-Installer.exe">Windows installer</a>
-or the zip archives below.</p>
+No DRM, no account, and no nag screens. Grab the
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/download/v0.9.2/WerewolfDynamics-v0.9.2-Windows-Installer.exe" target="_blank" rel="noopener noreferrer">Windows installer</a>
+or the archives below.</p>
 
 <h2>Hear it first</h2>
 
-<p>Twenty-two of the plugins run live in your browser (the real C++ DSP compiled to
-WebAssembly — play the built-in stems or drop in your own WAV file):
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/opto.html">WD Opto</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/mu.html">WD Mu</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/1b.html">WD 1B</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tbar.html">WD T-Bar</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/fet.html">WD FET</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/vca.html">WD VCA</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/duress.html">WD Duress</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tec.html">WD Tec</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/xq.html">WD XQ</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/pre.html">WD Pre</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tape.html">WD Tape</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/echo.html">WD Echo</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/brigade.html">WD Brigade</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/spring.html">WD Spring</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/ax.html">WD AX</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/361.html">WD 361</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/span.html">WD Span</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/sumch.html">WD Summer Channel</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/summer.html">WD Summer</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/annihilator.html">WD Annihilator</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/damper.html">WD Damper</a> ·
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/outboard.html">WD Outboard</a>.</p>
+<p>Twenty-two of the plugins run live in your browser using the C++ DSP compiled
+to WebAssembly. Play the built-in stems or drop in your own WAV file:
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/opto.html" target="_blank" rel="noopener noreferrer">WD Opto</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/mu.html" target="_blank" rel="noopener noreferrer">WD Mu</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/1b.html" target="_blank" rel="noopener noreferrer">WD 1B</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tbar.html" target="_blank" rel="noopener noreferrer">WD T-Bar</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/fet.html" target="_blank" rel="noopener noreferrer">WD FET</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/vca.html" target="_blank" rel="noopener noreferrer">WD VCA</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/duress.html" target="_blank" rel="noopener noreferrer">WD Duress</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tec.html" target="_blank" rel="noopener noreferrer">WD Tec</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/xq.html" target="_blank" rel="noopener noreferrer">WD XQ</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/pre.html" target="_blank" rel="noopener noreferrer">WD Pre</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/tape.html" target="_blank" rel="noopener noreferrer">WD Tape</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/echo.html" target="_blank" rel="noopener noreferrer">WD Echo</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/brigade.html" target="_blank" rel="noopener noreferrer">WD Brigade</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/spring.html" target="_blank" rel="noopener noreferrer">WD Spring</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/ax.html" target="_blank" rel="noopener noreferrer">WD AX</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/361.html" target="_blank" rel="noopener noreferrer">WD 361</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/span.html" target="_blank" rel="noopener noreferrer">WD Span</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/sumch.html" target="_blank" rel="noopener noreferrer">WD Summer Channel</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/summer.html" target="_blank" rel="noopener noreferrer">WD Summer</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/annihilator.html" target="_blank" rel="noopener noreferrer">WD Annihilator</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/damper.html" target="_blank" rel="noopener noreferrer">WD Damper</a> ·
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/live/outboard.html" target="_blank" rel="noopener noreferrer">WD Outboard</a>.</p>
 
-<p>Or listen through the
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/demos/">17 A/B audio demos</a>
-and the
-<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/">full suite overview</a>.
-Every variant of an A/B demo is the same performance, sample-locked — switching
-circuits mid-playback is a 12&nbsp;ms crossfade, so what changes is only the
-circuit. Loudness-matched, no mastering, no cheating.</p>
+<p>You can also compare the
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/demos/" target="_blank" rel="noopener noreferrer">17 A/B audio demos</a>
+or browse the
+<a href="https://xbombjackx.github.io/werewolf-dynamics-releases/" target="_blank" rel="noopener noreferrer">full suite overview</a>.
+Every demo variant uses the same sample-locked performance with a 12&nbsp;ms
+crossfade between circuits, loudness-matched with no extra mastering.</p>
 
 <h2>New in v0.9.2</h2>
 
-<p><strong>WD&nbsp;Summer &amp; WD&nbsp;Summer Channel 3-Pillar Overhaul:</strong>
-sample-accurate phase-aligned <code>&Delta;</code> / <code>Grp&nbsp;&Delta;</code>
-auditioning and restored <code>-78&nbsp;dBFS</code> <strong>Floor</strong>
-bleed modeling; AC-referenced <strong>Iron</strong> lamp plus dynamic PSU
-sag, current draw, and channel crowd coupling across all 5 console desk
-voicings; and full-travel <strong>Edge</strong> (with exact-inverse 5.2&nbsp;kHz
-pre/de-emphasis), intuitive <strong>LPF</strong> travel, and new
-<code>G&nbsp;BCAST</code> broadcast presets.</p>
+<p><strong>WD&nbsp;Summer and WD&nbsp;Summer Channel updates:</strong>
+phase-aligned <code>&Delta;</code> and <code>Grp&nbsp;&Delta;</code> auditioning,
+restored <code>-78&nbsp;dBFS</code> console <strong>Floor</strong> bleed,
+AC-referenced <strong>Iron</strong> lamp metering with dynamic power-supply sag
+and channel crowd coupling across all five console voicings, full-travel
+<strong>Edge</strong> saturation (with matched 5.2&nbsp;kHz pre/de-emphasis),
+smoother <strong>LPF</strong> control travel, and new <code>G&nbsp;BCAST</code>
+presets.</p>
 
-<p>Also in v0.9.2: <strong>WD&nbsp;XQ</strong> faceplate label cleanup, all
-Round 8 &amp; Round 9 DSP/state/UI/Wasm defect fixes, and a full sync across all
-30 plugins onto shared <code>wd-foundation v0.2.0</code> (High-DPI monitor-fit
-clamping, CLAP rejected-resize snapping, dropdown popup protection, and
-bubble-phase DAW keystroke forwarding;
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2">full v0.9.2 release notes</a>).</p>
+<p><strong>Suite-wide fixes:</strong> cleaned up <strong>WD&nbsp;XQ</strong>
+faceplate labels, scaled plugin windows to fit smaller High-DPI screens, fixed
+CLAP window resizing, kept open dropdown menus from closing early, and passed
+DAW shortcuts like Spacebar through whenever you are not typing in a value box.
+Native Linux x86_64 VST3 and CLAP builds are now included
+(<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">full v0.9.2 release notes</a>).</p>
 
 <h2>New in v0.9.1</h2>
 
-<p><strong>Four new Preview Mode plugins</strong> expand the suite from 26 to 30:
-<strong>WD&nbsp;1B</strong> (all-tube optical compressor), <strong>WD&nbsp;T-Bar</strong>
-(mastering variable-mu compressor with 1&nbsp;ms lookahead), <strong>WD&nbsp;Berth</strong>
-(zero-latency, FFT-free 24-band dynamic spectral spacer), and
-<strong>WD&nbsp;Outboard</strong> (mastering converter simulator and lock-free
-Beacon sidechain broadcaster).</p>
+<p><strong>Four new Preview plugins</strong> brought the suite from 26 to 30:
+<strong>WD&nbsp;1B</strong> (all-tube optical compressor),
+<strong>WD&nbsp;T-Bar</strong> (mastering variable-mu compressor with 1&nbsp;ms
+lookahead), <strong>WD&nbsp;Berth</strong> (zero-latency 24-band dynamic
+spectral spacer), and <strong>WD&nbsp;Outboard</strong> (mastering converter
+simulator and cross-track Beacon sidechain broadcaster).</p>
 
-<p>Settings-based <strong>Auto</strong> autogain (defaulted ON) across all nine
-compressors and <strong>WD Pre</strong> evaluates each circuit at fixed
-reference levels when you move a control — no pumping on sustained notes, no
-swelling across silence, and manual master <strong>Output</strong> faders
-stay audible for fine-tuning. All compressor numeric GR readouts also now
-smooth across a short window so numbers stay legible while VU needles and peak
-holds still catch every transient
-(<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.1">full v0.9.1 release notes</a>).</p>
+<p>Settings-based <strong>Auto</strong> makeup gain (on by default) across all
+nine compressors and <strong>WD&nbsp;Pre</strong> calculates gain from your knob
+positions rather than chasing live output level, so sustained notes stay steady
+and master <strong>Output</strong> faders stay audible for fine-tuning. Numeric
+GR readouts also average over a short window for readability while VU needles
+and peak holds still catch fast transients
+(<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.1" target="_blank" rel="noopener noreferrer">full v0.9.1 release notes</a>).</p>
 
-<p>Also new in this update: external DAW sidechain inputs plus
-<strong>Host Bus / WD Beacon</strong> key routing and <strong>D/A Iron</strong>
-key conditioning on <strong>WD VCA</strong> and <strong>WD Duress</strong>
-(with <strong>Key Trim</strong> on Duress); per-slot <code>-10/-20&nbsp;dB</code>
-input pads and full-chain <code>&plusmn;48&nbsp;dB</code> Auto staging on
-<strong>WD Clamp</strong>; new <strong>WD-1B</strong>, <strong>T-Bar Master</strong>,
-and <strong>Thrust Bus</strong> slot models on <strong>WD Clamp</strong> and
-<strong>WD Strip</strong>; <strong>WD FET</strong> restored to the flat suite
-faceplate with balanced knob proportions and the bottom autogain grid; Light and
-Dark faceplate modes across all 30 plugins; hold-for-fine-tuning and single-click numeric value entry on knobs; and cross-ISA
-<code>SSE2</code> / <code>AVX2</code> / Apple Silicon <code>NEON</code> /
-<code>WebAssembly SIMD128</code> acceleration.</p>
+<p>Other additions from v0.9.1: external DAW sidechain inputs,
+<strong>Host Bus / WD Beacon</strong> key routing, and <strong>D/A Iron</strong>
+key conditioning on <strong>WD&nbsp;VCA</strong> and
+<strong>WD&nbsp;Duress</strong> (plus <strong>Key Trim</strong> on Duress);
+per-slot <code>-10/-20&nbsp;dB</code> input pads and <code>&plusmn;48&nbsp;dB</code>
+Auto staging on <strong>WD&nbsp;Clamp</strong>; <strong>WD-1B</strong>,
+<strong>T-Bar Master</strong>, and <strong>Thrust Bus</strong> slot models on
+<strong>WD&nbsp;Clamp</strong> and <strong>WD&nbsp;Strip</strong>; Light and
+Dark faceplates across all 30 plugins; click-to-type knob entry; and SIMD
+optimizations for lower CPU use on Intel, AMD, Apple Silicon, and WebAssembly.</p>
 
 <h2>The lineup</h2>
 
-<p><strong>WD Opto</strong> — optical tube leveling compressor. The photocell
-is the real thing: two time constants, program-dependent memory, that slow
-settling tail. Two voicings (tube WD-2A, solid-state WD-3A) plus drive and
-iron controls the original hardware never gave you.</p>
+<p><strong>WD Opto:</strong> optical tube leveling compressor with a two-stage
+photocell release and program-dependent memory. Includes tube (WD-2A) and
+solid-state (WD-3A) voicings plus front-panel drive and iron controls.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-opto-front.png" width="300" height="605" alt="WD Opto faceplate"></p>
 
-<p><strong>WD Mu</strong> — variable-mu compressor built around a simulated remote-cutoff dual-triode push-pull
-stage and the classic six-position time-constant bank. No threshold knob,
-because the circuit doesn't have one; you drive it and it leans back. Bias
-knob on the front, mismatched tube pairs on the back.</p>
+<p><strong>WD Mu:</strong> variable-mu compressor built around a remote-cutoff
+dual-triode push-pull stage and the classic six-position time-constant bank.
+Drive the input to lean into compression, shape the knee with the front Bias
+control, and mismatch tube pairs on the rear panel.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-mu-front.png" width="300" height="536" alt="WD Mu faceplate"></p>
 
-<p><strong>WD Tec</strong> — passive tube EQ, program and midrange sections in one wide
-module. The boost you can't get wrong, with a twist: the filter inductors
-have live magnetic cores, and a Core knob sets how hard you push them.</p>
+<p><strong>WD Tec:</strong> passive tube EQ combining program and midrange
+sections in one module. The filter inductors include live magnetic cores, with a
+Core knob to control how hard they saturate.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-tec-front.png" width="600" height="391" alt="WD Tec faceplate"></p>
 
-<p><strong>WD Tape</strong> — a full tape machine. Record head, bias oscillator, reproduce
-head, all of it, aligned by the same procedure a tech would use on the
-hardware. Four speeds from 30 down to 3.75&nbsp;ips, three stock formulations,
-and every unit number ships with its own transport quirks.</p>
+<p><strong>WD Tape:</strong> full tape machine covering record head, bias
+oscillator, and reproduce head, aligned to standard calibration procedure. Four
+speeds from 30 down to 3.75&nbsp;ips, three tape formulations, and per-unit
+transport variation.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-tape-front.png" width="600" height="511" alt="WD Tape faceplate"></p>
 
-<p><strong>WD XQ</strong> — one parametric EQ, five circuits. Precision digital, two console
-flavors, a stepped American classic, and an inductor design from 1973. The
-knobs stay put while the circuit underneath changes what they're allowed to
-do. Dynamic bands on all five, plus a Match tool that learns the tonal balance
-of a reference track.</p>
+<p><strong>WD XQ:</strong> parametric EQ with five selectable circuits:
+precision digital, two console flavors, a stepped American classic, and a 1973
+inductor design. Switching circuits changes the filter topology and saturation
+under the same controls. Includes dynamic bands on all five modes and a Match
+tool for learning the tonal curve of a reference track.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-xq-front.png" width="600" height="510" alt="WD XQ faceplate"></p>
 
-<p><strong>WD FET</strong> — FET compressor with four circuit laws in one box: the classic
-76 shunt-FET limiter, a stepped limiter-gate sibling, a germanium path, and a clean
-precision law. The ratio network is solved from the schematic, so all-buttons
-works because the circuit does it, not because we faked the curve. Attack is
-measured in microseconds.</p>
+<p><strong>WD FET:</strong> FET compressor with four circuit laws: a shunt-FET
+limiter, a stepped limiter-gate, a germanium path, and a clean precision law.
+The ratio network is solved directly from the schematic, including all-buttons
+behavior and microsecond attack times.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-fet-front.png" width="600" height="510" alt="WD FET faceplate"></p>
 
-<p><strong>WD VCA</strong> — stereo bus compressor built around one current-controlled
-VCA gain cell. Three detector brains: Console Bus leans the whole mix back the
-way a classic British desk compressor does, RMS Punch targets the drum bus, and
-Thrust Bus adds tilted sidechain weighting with switchable feed-forward or
-feedback sensing. Auto release, soft knee, and the RMS detector's attack table
-falls out of one capacitor, same as the hardware.</p>
+<p><strong>WD VCA:</strong> stereo bus compressor built around a single
+current-controlled VCA gain cell with three detector modes: Console Bus for
+British-desk mix glue, RMS Punch for drums, and Thrust Bus with tilted sidechain
+weighting and switchable feed-forward or feedback sensing. Includes auto
+release, soft knee, and external DAW or Beacon sidechain input.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-vca-front.png" width="600" height="510" alt="WD VCA faceplate"></p>
 
-<p><strong>WD Duress</strong> — an eight-curve compressor built for abuse. Every
-ratio position is its own distinct circuit curve: 1:1 is warm-up distortion with
-no compression at all, 10:1 borrows an opto release with a twenty-second
-tail, and Nuke is a log-release brickwall. Three distortion modes, two
-stereo link laws taken from the block diagram, and a British Mode switch
-that overrides the envelope the way all-buttons abuse does.</p>
+<p><strong>WD Duress:</strong> eight-curve compressor where each ratio position
+loads its own circuit behavior: 1:1 adds harmonic warmth with zero compression,
+10:1 uses an opto-style slow release, and Nuke runs a brickwall log release.
+Includes three distortion modes, two stereo link laws, British Mode, and
+external DAW or Beacon sidechain with Key Trim.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-duress-front.png" width="600" height="468" alt="WD Duress faceplate"></p>
 
-<p><strong>WD Clamp</strong> — three compressors, one power supply. Load an Opto, Mu, FET,
-or VCA engine into each of three slots, chain them in any order, and let
-them share a rail like hardware in a rack does. Drive one slot hard and
-its neighbors feel it. Switchable -10/-20&nbsp;dB pad at the input for hot
-buses, and the transfer screens are measured curves, not drawings, with a dot
-riding each one at the slot's live input level.</p>
+<p><strong>WD Clamp:</strong> three-slot rack compressor sharing one power
+supply. Load Opto (including WD-1B), Mu (including T-Bar Master), FET, or VCA
+(including Thrust Bus) engines in any order, with master and per-slot
+<code>0/-10/-20&nbsp;dB</code> input pads. Pushing one slot hard sags the rail
+for its neighbors, and each slot plots its live transfer curve with a moving
+level dot.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-clamp-front.png" width="600" height="401" alt="WD Clamp faceplate"></p>
 
-<p><strong>WD Pre</strong> — seven preamps behind one gain knob: precision digital wire, a
-Class A British console with its iron, an American op-amp console, a German
-broadcast tube amp, a cassette 4-track desk channel, a clean British channel,
-and a warm triode stage. Gain redistributes the circuit — and keeps pushing
-into stem overdrive at the top of the dial — while output is only a fader
-after the iron.</p>
+<p><strong>WD Pre:</strong> seven preamps behind one gain knob: clean wire,
+British Class-A console with iron, American op-amp console, German broadcast
+tube amp, cassette 4-track desk channel, clean British channel, and a warm
+triode stage. Higher gain pushes into stem overdrive while Output acts as a
+clean post-transformer trim.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-pre-front.png" width="300" height="511" alt="WD Pre faceplate"></p>
 
-<p><strong>WD Echo</strong> — tape loop echo where the loop is real enough to have a splice.
-Motor-driven transport, three repro heads, spring tank, optional BPM sync.
-Repeat rate is a motor, not a delay dial: turn it and everything already on
-the loop bends with the transport. The time arrow reads the tape forward,
-palindrome, or straight-up backward.</p>
+<p><strong>WD Echo:</strong> tape loop echo with a physical splice, motor-driven
+transport, three reproduce heads, a spring tank, and optional BPM sync. Turning
+Repeat Rate speeds up or slows down the motor so audio already on the loop
+pitches with the transport. The tape can play forward, palindrome, or reverse.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-echo-front.png" width="600" height="510" alt="WD Echo faceplate"></p>
 
-<p><strong>WD AX</strong> — the exciter, built from the patents instead of around them. It
-adds a generated sideband rather than boosting EQ, so the fundamental never
-moves. The dynamic low-band (Girth) section lifts the decay of a note instead of its hit:
-sustain without the overload penalty.</p>
+<p><strong>WD AX:</strong> harmonic exciter that generates an upper sideband
+without moving the fundamental. Its dynamic low-band (Girth) section lifts the
+decay tail of low notes for extra sustain without overloading the initial hit.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-ax-front.png" width="300" height="511" alt="WD AX faceplate"></p>
 
-<p><strong>WD Rack</strong> — the chassis. Put it on your master bus, give your modules the
-same frame number, and suddenly they're screwed into the same box: shared
-power supply that sags when a neighbor works hard, adjacent-slot bleed, a
-slot map you can reorder, and master power and delta switches that flip the
-whole rack at once. Crank the crosstalk and the rack becomes an effect of its
-own. Skip it entirely and every module runs clean standalone.</p>
+<p><strong>WD Rack:</strong> master-bus chassis controller. Assign modules to
+the same frame number to link them to a shared power supply with rail sag and
+adjacent-slot crosstalk, reorder slots from one screen, and flip power or delta
+across the whole rack at once. Leave it out of a session and every plugin runs
+clean standalone.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-rack-front.png" width="300" height="686" alt="WD Rack faceplate"></p>
 
-<p><strong>WD Strip</strong> — a console channel in one window: preamp into EQ into
-compressor, a model selector on each stage. Any of the seven Pre laws, either
-EQ, any of the four compressors. All three stages hang off one power rail
-inside the same process, so the compressor's knee moves when the preamp
-leans on the supply. The response curve and compressor transfer on the face
-are measured live from the running engines, not drawn. No rack required.</p>
+<p><strong>WD Strip:</strong> complete console channel strip in one window:
+input gate/expander, seven preamps, XQ / WD Tec / five console desk EQs,
+Opto / Mu / FET / VCA compressors (including WD-1B, T-Bar Master, and Thrust
+Bus), tilt and clipper stages, and an optional five-desk console output stage.
+Every stage shares one internal power rail, and the EQ curve and transfer graph
+read live from the running engines.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-strip-front.png" width="600" height="433" alt="WD Strip channel strip"></p>
 
-<p><strong>WD Summer Channel</strong> — the desk channel, one per track. Five consoles on
-one selector: the British desk with its transformer lows, the big clean inline
-desk, the discrete-op-amp desk with steel-core lows and a hard fast corner,
-the EF86 tube console, and a German broadcast amp that stays invisible until
-you lean on it. Every instance drifts slightly from every other one, keyed to
-the track name, the way forty channel strips built in 1972 drift from each
-other.</p>
+<p><strong>WD Summer Channel:</strong> per-track console channel with five desk
+voicings: British transformer desk, clean inline desk, American steel-core
+op-amp desk, EF86 tube console, and German broadcast amp. Each instance carries
+subtle component drift keyed to its track name, plus Edge saturation and
+<code>-78&nbsp;dBFS</code> console Floor bleed.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-sumch-front.png" width="300" height="511" alt="WD Summer Channel faceplate"></p>
 
-<p><strong>WD Summer</strong> — the bus those channels sum into, and it behaves like one.
-The more channels you load onto a group, the more the shared supply sags, so a
-busy mix grabs sooner than a sparse one. That is a mechanism rather than a knob:
-you cannot turn it up, you can only put more channels on the desk. The same
-five desks as the channel, bus-sized — with group-wide bypass and delta
-switches, and loudness-neutralized drive when you push hot stems into the
-rails.</p>
+<p><strong>WD Summer:</strong> bus summing module paired with WD Summer Channel.
+Adding more channels to a group increases shared power-supply sag so a dense
+mix compresses earlier than a sparse one. Includes all five desk voicings,
+group-wide bypass and phase-aligned delta switches, AC-referenced Iron lamp
+metering, and loudness-compensated bus drive.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-summer-front.png" width="600" height="511" alt="WD Summer faceplate"></p>
 
-<p><strong>WD Span</strong> — a stereo widener that works with a transformer instead of
-phase. Everything happens to the difference signal, so a mono fold stays exact
-no matter how hard you drive it — the thing Haas and allpass wideners cannot
-claim, because they buy width by spending mono compatibility. Push the iron and
-the bottom pulls toward the center on its own, because a core saturates on the
-lows first. No crossover anywhere in it.</p>
+<p><strong>WD Span:</strong> transformer-based stereo widener operating strictly
+on the Side signal, so mono folds stay exact at any drive level. Pushing the
+iron core saturates low frequencies first, naturally tightening bass toward the
+center without a crossover.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-span-front.png" width="300" height="511" alt="WD Span faceplate"></p>
 
-<p><strong>WD Spring</strong> — a real spring tank, not a spring-flavored algorithm. A
-steel spring carries high frequencies faster than low ones, so every reflection
-comes back smeared into a descending chirp. That is the boing, and it is a
-mechanism rather than a filter, which is why plate algorithms cannot fake it.
-Three tanks: the short bright pan out of a guitar amp, the studio rack unit, and
-the long dark console tank.</p>
+<p><strong>WD Spring:</strong> dispersive steel spring tank where high
+frequencies travel faster than lows, creating the descending chirp on sharp
+transients. Includes three tanks: short guitar-amp pan, studio rack unit, and
+long dark console tank.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-spring-front.png" width="300" height="511" alt="WD Spring faceplate"></p>
 
-<p><strong>WD 361</strong> — the tape-side half of a noise reduction unit, used the way
-engineers misused it. Run the encoder and never decode: quiet material comes
-up, loud material stays put, and the top comes up hardest — air and density a
-compressor cannot give you, because a compressor only works on the loud end.
-ENCODE is the famous trick, DECODE is the opposite tool, and three TYPE
-families are genuinely different machines. It does not claim to be noise
-reduction, because the four-band round trip on real program never nulled on
-the hardware either.</p>
+<p><strong>WD 361:</strong> four-band compander built for the classic
+encode-only vocal and drum air trick. In ENCODE mode, quiet high-frequency
+detail comes up while loud peaks stay put. Includes DECODE mode and three
+distinct machine types.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-361-front.png" width="300" height="511" alt="WD 361 faceplate"></p>
 
-<p><strong>WD Brigade</strong> — a bucket-brigade delay, dark for the same reason the
-originals were. The delay time IS the clock, and a slower clock forces the
-filters to close down with it: a long BBD delay is necessarily dark, a bright
-one is necessarily short. Everything people love about these boxes falls out
-of that one fact — repeats that dissolve into mush, the pitch glide when you
-grab TIME, the compander hiding the chain's hiss, plus optional BPM sync when
-you want repeats on the grid. Want the self-oscillation howl? There is a
-switch on the rear panel, and it ships off.</p>
+<p><strong>WD Brigade:</strong> clocked bucket-brigade delay where longer delay
+times lower the clock rate and close down the anti-aliasing filters, darkening
+repeats naturally. Includes compander noise reduction, pitch glide on TIME
+moves, optional BPM sync, and a rear-panel self-oscillation switch (off by
+default).</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-brigade-front.png" width="300" height="511" alt="WD Brigade faceplate"></p>
 
-<p><strong>WD Delta Send</strong> &amp; <strong>WD Delta Return</strong> — a send/return pair that
-lets you hear what your whole chain is doing: any plugins, anyone's.
-<strong>WD Delta Send</strong> taps the untouched signal at the top;
-<strong>WD Delta Return</strong> sits at the end, measures the chain's real
-latency by correlation, and monitors the difference — raw, or level-matched so
-louder never reads as better. DRY gives you instant whole-chain bypass with no
-latency jump, WET MATCHED plays the chain at its input's loudness, and LOOK
-adds lookahead so gain matching stays steady on sudden hits.</p>
+<p><strong>WD Delta Send &amp; WD Delta Return:</strong> chain-wide delta and
+level-matched bypass pair that works around any plugins. Put
+<strong>WD Delta Send</strong> at the top of a chain and
+<strong>WD Delta Return</strong> at the end to measure exact chain latency by
+correlation, audition the raw or level-matched difference, switch to DRY without
+a latency jump, or use WET MATCHED with optional LOOK ahead to judge processing
+at equal loudness.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-delta-send-front.png" width="242" height="186" alt="WD Delta Send faceplate">
 <img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-delta-return-front.png" width="250" height="429" alt="WD Delta Return faceplate"></p>
 
 <h2>Preview Mode (8 plugins)</h2>
 
-<p>All eight ship in the main installer and zips and are ready to mix with —
-four introduced in v0.9.0 (<strong>WD&nbsp;Horse Girl</strong>,
-<strong>WD&nbsp;Damper</strong>, <strong>WD&nbsp;Annihilator</strong>, and
+<p>All eight Preview plugins ship in the main installer and archives and are
+ready for real mixes: four added in v0.9.0 (<strong>WD&nbsp;Horse Girl</strong>,
+<strong>WD&nbsp;Damper</strong>, <strong>WD&nbsp;Annihilator</strong>,
 <strong>WD&nbsp;VU</strong>) and four added in v0.9.1 (<strong>WD&nbsp;1B</strong>,
-<strong>WD&nbsp;T-Bar</strong>, <strong>WD&nbsp;Berth</strong>, and
-<strong>WD&nbsp;Outboard</strong>). They are marked Preview while we keep
-dialing in their displays and edge cases toward 1.0.</p>
+<strong>WD&nbsp;T-Bar</strong>, <strong>WD&nbsp;Berth</strong>,
+<strong>WD&nbsp;Outboard</strong>). They remain labeled Preview while their
+displays and edge cases finish settling ahead of 1.0.</p>
 
-<p><strong>WD Horse Girl</strong> — two-track collision control. Drop one on the bass
-and one on the kick (or run Mid/Side or Left/Right on one bus), link them on a
-pair bus, and pick whether they glue together or get out of each other's way
-across four frequency zones around a movable pivot. Four listener meters above
-the graph show where the two signals are actually fighting and what the EQ and
-saturation curves are doing in response.</p>
+<p><strong>WD Horse Girl:</strong> two-track frequency collision controller.
+Drop instances on kick and bass (or run Mid/Side or Left/Right on a bus), link
+them on a pair bus, and either glue them together or clear space across four
+zones around a movable pivot. Four meters above the graph show where the two
+signals clash and how the EQ and saturation respond.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-horsegirl-front.png" width="600" height="410" alt="WD Horse Girl faceplate"></p>
 
-<p><strong>WD Damper</strong> — a resonance suppressor that tells a narrow whistle apart
-from a wide body boost. Most dynamic notchers eat anything that pokes up; this
-one measures peak width first so harsh ringing gets pulled down while
-intentional tone stays put. Runs as smooth time-domain filters or spectral
-processing.</p>
+<p><strong>WD Damper:</strong> resonance suppressor that measures peak width
+before cutting, pulling down narrow whistles and ringing while leaving wide
+musical body intact. Runs in smooth time-domain or spectral mode.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-damper-front.png" width="600" height="410" alt="WD Damper faceplate"></p>
 
-<p><strong>WD Annihilator</strong> — three-band distortion box where Low, Mid, and High
-each get their own circuit (starved or overfed triodes, sagged diode clippers,
-negative-feedback iron, calibrated tape hysteresis from clean 0% headroom up to +24&nbsp;dB ruin, class A, op-amp, or quantum rail) plus <strong>Match Bypass</strong> autogain. All three bands pull from one
-shared power supply, so a heavy low end sags the rails for the mids and highs
-too.</p>
+<p><strong>WD Annihilator:</strong> three-band distortion box where Low, Mid,
+and High each get their own circuit (starved or overfed triodes, sagged diodes,
+negative-feedback iron, calibrated tape hysteresis from clean 0% up to
++24&nbsp;dB overdrive, Class-A, op-amp, or quantum rail) plus
+<strong>Match Bypass</strong> autogain. All three bands share one power rail so
+heavy lows sag the mids and highs too.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-annihilator-front.png" width="600" height="525" alt="WD Annihilator faceplate"></p>
 
-<p><strong>WD VU</strong> — ballistic stereo VU and peak meter bridge. Real needle rise
-and fall times, selectable studio reference levels, and peak hold.</p>
+<p><strong>WD VU:</strong> ballistic stereo VU and peak meter bridge with real
+needle rise/fall timing, selectable studio reference levels, and peak hold.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-vu-front.png" width="300" height="511" alt="WD VU faceplate"></p>
 
-<p><strong>WD 1B</strong> — all-tube optical compressor built around a smooth
-12&nbsp;dB soft-knee LED/LDR divider, a push-pull twin-triode gain stage, and
-a wideband transformer. More open and controllable than fixed-knob opto boxes,
-with switchable Fixed, Fix/Man, and Manual attack/release timing, continuous
-2:1 to 10:1 ratio, sidechain HPF, THD and Iron trims, and WD&nbsp;Rack chassis
-coupling.</p>
+<p><strong>WD 1B:</strong> all-tube optical compressor using a 12&nbsp;dB
+soft-knee LED/LDR divider, push-pull twin-triode gain stage, and wideband
+transformer. Offers Fixed, Fix/Man, and Manual attack/release timing, continuous
+2:1 to 10:1 ratio, sidechain HPF, THD and Iron trims, and WD&nbsp;Rack coupling.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-1b-front.png" width="600" height="511" alt="WD 1B faceplate"></p>
 
-<p><strong>WD T-Bar</strong> — mastering variable-mu compressor using matched
-local-negative-feedback dual-triode stages and wideband iron for low distortion
-(~0.035% THD) and steady stereo glue. Offers stepped 1.5:1 to 10:1 ratio knees,
-continuous attack and release (plus dual-stage Auto release), 0–1&nbsp;ms
-lookahead inside a fixed 192-sample window, swept sidechain HPF and Tilt,
-Mid-Side routing, and WD&nbsp;Rack coupling.</p>
+<p><strong>WD T-Bar:</strong> mastering variable-mu compressor built around
+matched local-negative-feedback dual-triode stages and wideband iron (~0.035%
+THD). Features stepped 1.5:1 to 10:1 knees, continuous attack and release (plus
+dual-stage Auto release), 0–1&nbsp;ms lookahead inside a fixed 192-sample
+window, swept sidechain HPF and Tilt, Mid/Side routing, and WD&nbsp;Rack
+coupling.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-tbar-front.png" width="600" height="511" alt="WD T-Bar faceplate"></p>
 
-<p><strong>WD Berth</strong> — zero-latency, FFT-free 24-band dynamic spectral
-spacer that carves room for a lead vocal, kick, or solo instrument inside a
-competing bed without FFT pre-ringing. Runs as a <strong>Carve</strong>
-receiver or bit-exact <strong>Send Key</strong> broadcaster over DAW external
-sidechain, eight internal shared buses (Bus&nbsp;A–H), or
-<strong>WD&nbsp;Outboard</strong>'s Beacon feed, with Stereo/Mid/Side
-targeting, Q selectivity, boundary curtains, and <strong>SC&nbsp;Iron</strong>
-key conditioning.</p>
+<p><strong>WD Berth:</strong> zero-latency 24-band dynamic spectral spacer that
+carves space for a vocal, kick, or lead inside a busy bed without FFT
+pre-ringing. Works as a <strong>Carve</strong> receiver or
+<strong>Send Key</strong> broadcaster via DAW external sidechain, eight shared
+buses (Bus&nbsp;A–H), or <strong>WD&nbsp;Outboard</strong>'s Beacon feed, with
+Stereo/Mid/Side targeting, Q selectivity, frequency curtains, and
+<strong>SC&nbsp;Iron</strong> key conditioning.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-berth-front.png" width="600" height="511" alt="WD Berth faceplate"></p>
 
-<p><strong>WD Outboard</strong> — zero-latency mastering converter and analog
-line-stage simulator paired with a lock-free shared-memory Beacon key
-broadcaster feeding <strong>WD&nbsp;VCA</strong>, <strong>WD&nbsp;Duress</strong>,
-and <strong>WD&nbsp;Berth</strong>. Four flavors — <strong>Reference Clean</strong>
-(bit-exact digital passthrough at unity), <strong>Nickel / Iron</strong>
-(coupled hysteresis and headroom knee), <strong>90s R-2R</strong> (ladder
-nonlinearity and op-amp clipping), and <strong>Soft-Clip AD</strong> — plus
-Pre-FX or Post-AD Beacon key tapping and WD&nbsp;Rack coupling.</p>
+<p><strong>WD Outboard:</strong> zero-latency mastering converter and line-stage
+simulator with a built-in Beacon sidechain broadcaster feeding
+<strong>WD&nbsp;VCA</strong>, <strong>WD&nbsp;Duress</strong>,
+<strong>WD&nbsp;Berth</strong>, and the Werewolf Digital suite. Includes four
+flavors (<strong>Reference Clean</strong>, <strong>Nickel / Iron</strong>,
+<strong>90s R-2R</strong>, and <strong>Soft-Clip AD</strong>), Pre-FX or Post-AD
+key tapping, and WD&nbsp;Rack coupling.</p>
 
 <p><img src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@f3464b8/assets/wd-outboard-front.png" width="600" height="511" alt="WD Outboard faceplate"></p>
 
@@ -376,53 +340,60 @@ Pre-FX or Post-AD Beacon key tapping and WD&nbsp;Rack coupling.</p>
 
 <p>Windows 10 or 11 (64-bit, VST3 or CLAP), macOS 10.15 Catalina and newer on
 Intel or Apple Silicon (Universal VST3 or AU), or Linux x86_64 (VST3 or CLAP
-beta; requires <code>libwebkit2gtk-4.1-0</code> for the UI).</p>
+beta; requires <code>glibc 2.35+</code> and <code>libwebkit2gtk-4.1-0</code> for
+the UI).</p>
 
 <h2>Install</h2>
 
 <p><strong>Windows:</strong> run
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/download/v0.9.2/WerewolfDynamics-v0.9.2-Windows-Installer.exe">WerewolfDynamics-v0.9.2-Windows-Installer.exe</a>,
-or unzip <code>WerewolfDynamics-v0.9.2-Windows-VST3-CLAP.zip</code> below and copy the
-<code>.vst3</code> folders into <code>C:\Program Files\Common Files\VST3</code> or the
-<code>.clap</code> files into <code>C:\Program Files\Common Files\CLAP</code> (per-user
-alternative: <code>%LOCALAPPDATA%\Programs\Common\CLAP</code>). Pick one format per
-plugin, then rescan in your DAW — everything shows up under Werewolf Dynamics.</p>
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/download/v0.9.2/WerewolfDynamics-v0.9.2-Windows-Installer.exe" target="_blank" rel="noopener noreferrer">WerewolfDynamics-v0.9.2-Windows-Installer.exe</a>,
+or unzip <code>analog-collection-windows.zip</code> below (or
+<code>WerewolfDynamics-v0.9.2-Windows-VST3-CLAP.zip</code> from
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">GitHub Releases</a>)
+and copy the <code>.vst3</code> folders into
+<code>C:&#92;Program Files&#92;Common Files&#92;VST3</code> or the
+<code>.clap</code> files into
+<code>C:&#92;Program Files&#92;Common Files&#92;CLAP</code> (per-user
+alternative: <code>%LOCALAPPDATA%&#92;Programs&#92;Common&#92;CLAP</code>). Pick one
+format per plugin, then rescan in your DAW. Everything appears under Werewolf
+Dynamics.</p>
 
-<p><strong>macOS:</strong> unzip <code>WerewolfDynamics-v0.9.2-macOS-VST3-AU.zip</code> below
-(or from <a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2">GitHub Releases</a>)
-and copy the <code>.vst3</code> bundles into <code>/Library/Audio/Plug-Ins/VST3</code> or
-the <code>.component</code> bundles into <code>/Library/Audio/Plug-Ins/Components</code>.
-The builds are not notarized by Apple yet, so macOS will quarantine them on
-first run — <code>INSTALL.txt</code> inside the zip walks through clearing it in one
-command.</p>
+<p><strong>macOS:</strong> unzip <code>analog-collection-mac.zip</code> below
+(or <code>WerewolfDynamics-v0.9.2-macOS-VST3-AU.zip</code> from
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">GitHub Releases</a>)
+and copy the <code>.vst3</code> bundles into
+<code>/Library/Audio/Plug-Ins/VST3</code> or the <code>.component</code> bundles
+into <code>/Library/Audio/Plug-Ins/Components</code>. Builds are not notarized
+by Apple yet, so <code>INSTALL.txt</code> inside the zip includes the one-line
+command to clear quarantine on first run.</p>
 
-<p><strong>Linux (beta):</strong> download the Linux tarball below or from
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases">GitHub Releases</a>
-and extract into <code>~/.vst3</code> or <code>~/.clap</code>.</p>
+<p><strong>Linux (beta):</strong> extract
+<code>WerewolfDynamics-v0.9.2-Linux-x86_64-VST3-CLAP.tar.gz</code> below (or from
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/releases/tag/v0.9.2" target="_blank" rel="noopener noreferrer">GitHub Releases</a>)
+and copy the <code>.vst3</code> bundles into <code>~/.vst3</code> or the
+<code>.clap</code> files into <code>~/.clap</code>.</p>
 
 <p>Windows and macOS builds are not code-signed yet, so SmartScreen or
-Gatekeeper may grumble on first run. Rescan once after updating so your DAW
-picks up the updated sidechain routing and parameters.</p>
+Gatekeeper may warn on first run. Rescan once after updating so your DAW picks
+up updated sidechain routing and parameters.</p>
 
 <h2>Accuracy</h2>
 
-<p>How do we know the modules are accurate?
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/docs/ACCURACY.md">ACCURACY.md</a>
-explains the whole method: the published numbers we calibrate against, the
-automated bench that measures every build, and the audit that checked every
-plugin against its hardware's spec sheets.</p>
+<p><a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/docs/ACCURACY.md" target="_blank" rel="noopener noreferrer">ACCURACY.md</a>
+documents the published hardware figures we calibrate against, the automated
+test bench run on every build, and the spec-sheet audit across the suite.</p>
 
 <h2>Bugs</h2>
 
-<p>Betas move fast — check you're on the latest release, then report with your
-DAW, sample rate, and the plugin version on the
-<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/issues">issue tracker</a>.</p>
+<p>Check that you are on the latest release, then report issues with your DAW,
+sample rate, and plugin version on the
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/issues" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p>
 
 <h2>License</h2>
 
-<p>Free to use on anything you make, commercial included
-(<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/LICENSE.txt">LICENSE.txt</a>).
-Not open source, and please don't re-host the files — send people here or to
-the <a href="https://github.com/xBombjackx/werewolf-dynamics-releases">releases repo</a>
-instead. Built with JUCE and the Steinberg VST&nbsp;3 SDK. VST is a registered
-trademark of Steinberg Media Technologies GmbH.</p>
+<p>Free for personal and commercial use
+(<a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/LICENSE.txt" target="_blank" rel="noopener noreferrer">LICENSE.txt</a>).
+Not open source, and please link here or to the
+<a href="https://github.com/xBombjackx/werewolf-dynamics-releases" target="_blank" rel="noopener noreferrer">releases repo</a>
+instead of re-hosting the files. Built with JUCE and the Steinberg VST&nbsp;3
+SDK. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
