@@ -144,6 +144,8 @@ A module dialed to a frame with no rack in it simply runs standalone.
 
 ## 7. Chaining order: using the modules in series
 
+*For a full start-to-finish studio template — gain staging, 8-bus desk layout, virtual-synth front ends, guitar/drum/vocal bus recipes, and 2-bus routing — see [docs/CONSOLE_WORKFLOW_GUIDE.md](CONSOLE_WORKFLOW_GUIDE.md).*
+
 This is the other "order" — normal insert order on a track — and it is where
 taste lives. There are no wrong answers, but there are hardware-honest
 starting points. The suite's own fixed-topology products encode the classic

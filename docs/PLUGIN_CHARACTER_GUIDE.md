@@ -1,18 +1,18 @@
 # Werewolf Dynamics — Plugin Character Guide
 
-**Real-time circuit, magnetic, optical, and mechanical models across all 30 Werewolf Dynamics plugins.**
+**Real-time circuit, magnetic, optical, and mechanical models across all 38 Werewolf Dynamics plugins.**
 
-Every module in the Werewolf Dynamics suite solves its underlying electrical, magnetic, optical, or mechanical circuit as audio passes through it. Triode bias shifts under transient load, transformer cores saturate from low-frequency magnetic flux rather than raw amplitude alone, optical cells hold multi-stage carrier memory across phrases, and passive equalizers compute exact nodal impedances. Flip any faceplate around to reach the rear service panel for factory calibration trims, component tolerances, supply draw, and shared chassis settings.
+Every module in the Werewolf Dynamics suite solves its underlying electrical, magnetic, optical, or mechanical circuit as audio passes through it. Triode bias shifts under transient load, transformer cores saturate from low-frequency magnetic flux rather than raw amplitude alone, optical cells hold multi-stage carrier memory across phrases, and passive equalizers compute real nodal impedances. Flip any faceplate around to reach the rear service panel for factory calibration trims, component tolerances, supply draw, and shared chassis settings.
 
-All 30 modules can work together in three ways:
+All 38 modules can work together in three ways:
 - **`WD Rack` Chassis Coupling:** Assign compatible modules to the same `Chassis` frame (`1`–`4`) alongside `WD Rack` on your master or submix bus to share a physical power-supply rail (causing realistic voltage sag when a neighboring unit hits hard) and adjacent-slot crosstalk. Skip `WD Rack`, and every module runs as an isolated standalone unit.
 - **`WD Delta Send` & `WD Delta Return` Verification:** Bracket any plugin chain—Werewolf Dynamics or third-party—to measure exact chain latency automatically and audition loudness-matched wet, latency-aligned dry, or residual delta differences without level bias.
-- **`'WBCN' v2` Beacon & Shared Sidechain Buses:** Route zero-latency cross-track key feeds between `WD Outboard`, `WD VCA`, `WD Duress`, and `WD Berth` without setting up complex DAW sidechain sends.
+- **`'WBCN' v3` Beacon & Shared Sidechain Buses:** Route zero-latency cross-track key feeds between `WD Outboard`, `WD VCA`, `WD Duress`, and `WD Berth` without setting up complex DAW sidechain sends.
 
-The 30-plugin suite is organized into three tiers (all 30 ship in v0.9.1):
+The 38-plugin suite is organized into three tiers (all 38 ship in the main suite):
 1. **Core Suite (22 Plugins):** Full-release processors covering dynamics, equalizers, preamps, consoles, tape, spatial hardware, and utility routing.
 2. **Preview Mode (4 Plugins):** Complete, calibrated processors included in the main distribution while visual displays and edge-case tuning continue toward 1.0.
-3. **Lab / Preview (4 Plugins):** Four v0.9.1 additions that ship alongside the main distribution while final refinements wrap up.
+3. **Lab / Preview (12 Plugins):** Twelve v0.9.1+ additions that ship alongside the main distribution while final refinements wrap up.
 
 ---
 
@@ -27,7 +27,7 @@ Derived from classic magnetic-tape noise-reduction hardware, `WD 361` is a zero-
 - **`Mode` (`Encode` / `Decode` / `Both`):** `Encode` delivers upward low-level compression for air, breath, and presence; `Decode` applies the complementary downward expansion to push noise floors back or tighten ambience; `Both` runs an encode-into-decode round trip that preserves subtle multi-band phase and transient texture without claiming sterile null cancellation.
 - **`Type` (`A` / `Broadband` / `B`):** `A` runs the full four-band peak-detected `2:1` compander; `Broadband` switches to a full-range RMS `2:1` stage (`5 ms` attack, `320 ms` release) for cohesive whole-signal density; `B` engages a sliding high-frequency pair at `1.6:1` (`90 ms` release) focused strictly on upper-mid sheen and air.
 - **`Bands` (`All four` / `Low pair` / `High pair`):** Active in `Type A` (dimmed in `Broadband` and `B`) to isolate companding to the low/mid crossover pair, the upper-mid/treble pair, or all four bands together.
-- **Tonal & Gain Controls:** `Drive` (`-12` to `+24 dB`) shifts how deeply the thresholds lift into quiet program material; `Tilt` (`±6 dB`) trims Band 4 high-frequency brightness; `Amount` (`0–100%`) and `Mix` blend the compander depth; `Match` autogain keeps auditioning level-neutral alongside `Delta` monitoring and rear `Supply Draw` / `Output Guard` trims.
+- **Tonal & Gain Controls:** `Drive` (`-12` to `+24 dB`) shifts how deeply the thresholds lift into quiet program material; `Tilt` (`±6 dB`) trims Band 4 high-frequency brightness; `Amount` (`0–100%`) and `Mix` blend the compander depth; `Match` autogain keeps auditioning level-neutral alongside `Delta` monitoring and rear `Chassis Frame` (`OFF`, `1–4`), `Supply Draw`, and `Output Guard` trims.
 
 **Studio Use Cases**
 - **Lead & Backing Vocals:** `Type A` (`Encode`, `High pair`) or `Type B` lifts breathy presence, diction, and shimmer without harsh sibilance spikes.
@@ -42,9 +42,9 @@ Derived from classic magnetic-tape noise-reduction hardware, `WD 361` is a zero-
 An equalizer boosts whatever noise or room resonance already sits in a track; `WD AX` instead synthesizes new harmonic energy and sub-bass sustain at a fixed `49`-sample latency (`2x` oversampled below `88.2 kHz`). Its high band passes a `12 dB/oct` Butterworth high-pass signal into a bias-walking, single-ended asymmetric harmonic generator led by warm second-order harmonics, then blends that sideband back with the dry audio. The low band isolates sub energy and lifts note sustain rather than the initial transient hit, adding low-end weight without tripping bus limiters.
 
 **Modes, Models & Controls**
-- **High-Band Exciter (`HF Tune` / `Harmonics` / `Mix` / `Color`):** `HF Tune` (`700–7000 Hz`) sets the corner frequency feeding the sideband generator; `Harmonics` (`0–100%`) drives the asymmetric saturation depth; `Mix` (`0–100%`) dials the synthesized sparkle into the dry signal. Toggling `Color` off switches the generator to a clean gain-matched high-pass sideband so you can hear what the harmonic circuit itself contributes.
-- **Low-Band Dynamic Sub (`LF Tune` / `Overhang` / `Girth`):** A low-pass filter (`50–150 Hz`, `Q = 0.60`) feeds a feed-forward `12:1` soft-knee limiter with `+8 dB` fixed makeup and adjustable `Overhang` release (`60–400 ms`), blended via `Girth` (`0–100%`). Because the limiter clamps the initial transient and releases into the note tail, sub-bass bloom stays full while peak headroom stays controlled.
-- **Staging & Calibration:** `Match` static autogain, `Unit` (`1–8`), `Pair` drift, `Drive Cal`, `Delta` monitor, and `WD Rack` chassis coupling.
+- **High-Band Exciter (`HF Tune` / `Harmonics` / `Mix` / `Color`):** `HF Tune` (`700–7000 Hz`) sets the corner frequency feeding the sideband generator; `Harmonics` (`0–100%`) drives the single-sided asymmetric saturation depth with bias-walk transient bloom and dynamic saturation-loss recovery (zero linear shelf boost on quiet tails); `Mix` (`0–100%`, `-34 dB` to `-4.8 dB` concave taper) dials the synthesized sparkle into the dry signal. Toggling `Color` off switches the generator to a clean gain-matched high-pass sideband so you can hear what the harmonic circuit itself contributes.
+- **Low-Band Dynamic Sub (`LF Tune` / `Overhang` / `Girth`):** A low-pass filter (`50–150 Hz`, `Q = 0.60`) feeds an instant-attack, feed-forward `20:1` soft-knee limiter (`6 dB` knee, `+15 dB` capped makeup) with adjustable `Overhang` release (`60–400 ms`), blended via `Girth` (`0–100%`). Because the limiter clamps the initial transient and releases into the note tail, sub-bass bloom stays full while peak headroom stays controlled.
+- **Staging & Calibration:** `Match` static autogain, `Unit` (`1–8`), `Pair` drift, `Drive Cal`, `Delta` monitor, `Output Guard`, and `WD Rack` chassis coupling.
 
 **Studio Use Cases**
 - **Dull Vocals, Acoustic Guitars & Synth Leads:** Synthesizing upper-harmonic sheen above `3–5 kHz` where standard shelving EQ sounds brittle or hissy.
@@ -62,7 +62,7 @@ A zero-latency, dual-chip asynchronous bucket-brigade delay (`BBD`), `WD Brigade
 - **`Stages` (`1024` / `2048` / `4096`):** Sets the physical BBD capacitor chain length. Shorter chains require lower clock rates for a given delay time—darkening and coarsening repeats earlier—while `4096` retains noticeably more high-frequency bandwidth at medium and long delay times.
 - **`Compander` (`On` / `Off`):** Engages the classic `2:1` pre-emphasis/de-emphasis compander around a `-70 dB` chain noise floor, suppressing BBD clock hiss while adding subtle transient pumping on hot repeats.
 - **`Self-Osc` (Rear Panel Toggle):** Extends `Repeats` past its safe `95%` performance ceiling up to `110%`, enabling runaway analog dub feedback and pitched self-oscillation sweeps.
-- **Modulation & Tone:** `Time` (`20–600 ms`, plus UI tempo snap), `Spread` (`0–100%` L/R clock offset for wide stereo Haas bounce), `Mod Depth` & `Mod Rate` (`0.05–8 Hz` analog chorus/vibrato drift), `Noise`, `Send HPF` (`20–2000 Hz`), `Send LPF` (`800–20000 Hz`), `Mix`, `Delta`, and `Output Guard`.
+- **Modulation & Tone:** `Time` (`20–600 ms`, plus UI tempo snap), `Spread` (`0–100%` L/R clock offset for wide stereo Haas bounce), `Mod Depth` & `Mod Rate` (`0.05–8 Hz` analog chorus/vibrato drift), `Noise`, `Send HPF` (`20–2000 Hz`), `Send LPF` (`800–20000 Hz`), `Mix`, `Delta`, rear `Chassis Frame` (`OFF`, `1–4`), `Supply Draw`, and `Output Guard`.
 
 **Studio Use Cases**
 - **Rockabilly & Indie Vocal Slapback:** Short `80–130 ms` delays with `Spread` for wide, dark depth that tucks naturally behind a lead vocal.
@@ -77,15 +77,15 @@ A zero-latency, dual-chip asynchronous bucket-brigade delay (`BBD`), `WD Brigade
 `WD Clamp` is a three-slot modular compressor rack running at a fixed `147`-sample latency across every engine, routing order, and quality setting. Load any combination of `Opto`, `Mu`, `FET`, or `VCA` dynamics processors into slots `A`, `B`, and `C`, reorder them on the fly over a clickless `30 ms` crossfade, and let all three modules pull current from one shared power supply (`Sag`) with optional inter-slot `Bleed`. When slot `A` slams a drum transient, the shared rail dips for slots `B` and `C`, producing cohesive multi-stage compression behavior impossible with three independent plugins.
 
 **Modes, Models & Controls**
-- **Routing & Shared Hardware (`Order` / `Sag` / `Bleed` / `In Pad`):** Six chain orders (`A-B-C`, `A-C-B`, `B-A-C`, `B-C-A`, `C-A-B`, `C-B-A`), shared rail `Sag` (`x0` to `x32`), adjacent-slot `Bleed` (`x0` to `x4`), master `IN PAD` (`0 / -10 / -20 dB`) plus per-slot pads, `ECO`/`HQ` quality, `Auto` / `Auto (Legacy)` autogain, and live measured transfer-curve displays.
+- **Routing & Shared Hardware (`Order` / `Sag` / `Bleed` / `In Pad` / `Ext SC` / `Key Trim`):** Six chain orders (`A-B-C`, `A-C-B`, `B-A-C`, `B-C-A`, `C-A-B`, `C-B-A`), shared rail `Sag` (`x0` to `x32`), adjacent-slot `Bleed` (`x0` to `x4`), master `IN PAD` (`0 / -10 / -20 dB`) plus per-slot pads, per-slot `EXT SC` switches with shared `±24 dB` `KEY TRIM` (preserved across presets) for combining internal leveling and external sidechain keying in one serial rack, `ECO`/`HQ` quality, `Auto` / `Auto (Legacy)` autogain, and live measured transfer-curve displays.
 - **`Opto` Sub-Models:** `WD-2A` (warm tube electro-optical leveling), `WD-3A` (punchier solid-state electro-optical leveling), and `WD-1B` (all-tube optical cell with `Threshold`, `2–10:1` `Ratio`, `Fixed` / `Fix / Man` / `Manual` timing, `Attack`, `Release`, `SC HPF`, `THD`, and `Iron`).
 - **`Mu` Sub-Models:** `Iron Mu` (heavy dual-triode transformer-coupled variable-mu with 6-position `Time Constant`, `Mastering`/`Broadcast` switch, `SC HPF`, `Bias`, `Iron`) and `T-Bar Master` (wideband local-feedback dual-triode vari-mu with `Threshold`, stepped `1.5/2/4/10:1` `Ratio`, continuous `Attack`/`Release`, `Auto` release, `SC HPF`, `SC Tilt`, `THD`, and `Iron`).
-- **`FET` Sub-Models:** `Shunt-FET Limiter` (input-driven feedback FET with chordable `4/8/12/20` ratio buttons, `Black` low-noise vs. `Blue` hotter revisions, `Class A`/`Push-Pull`/`Triode` output stages, `Attack Off`, `Bias`, `Drive`), `Stepped Limiter-Gate` (`1–20:1` stepped ratio, `Threshold`, 3-step `Attack`, 8-step or dual-stage `Auto` release, stackable `100:1` peak limiter with `De-Ess` emphasis, and pre-cell `1:2` expander / `1:20` gate), `Germanium` (JFET cell into Class-A germanium/iron output with 6 diode curves `RS`–`ZH`, `Dirty` mode, stepped `SC HPF`), and `Precision` (clean double-precision feed-forward log-domain compressor).
+- **`FET` Sub-Models:** `Shunt-FET Limiter` (input-driven feedback FET with chordable `4/8/12/20` ratio buttons, `Black` low-noise vs. `Blue` hotter revisions, `Class A`/`Push-Pull`/`Triode` output stages, `Attack Off`, `Bias`, `Drive`), `Stepped Limiter-Gate (Crush)` (`1–20:1` stepped ratio, `Threshold`, 3-step `Attack`, 8-step or dual-stage `Auto` release, stackable `100:1` peak limiter with `De-Ess` emphasis, and pre-cell `1:2` expander / `1:20` gate), `Germanium` (JFET cell into Class-A germanium/iron output with 6 diode curves `RS`–`ZH`, `Dirty` mode, stepped `SC HPF`), and `Precision` (clean linear feed-forward compressor).
 - **`VCA` Sub-Models:** `Console Bus` (stepped `2/4/10:1` ratio, stepped `Attack`/`Release`/`Auto`, `SC HPF`), `RMS Punch` (true-RMS detector, `Hard` or `Soft Knee`, continuous `Ratio`, `SC HPF`), and `Thrust Bus` (`Norm`/`Med`/`Loud` sidechain weighting, `New (FF)`/`Old (FB)` topology, `Hard`/`Med`/`Soft` knee, 7-step `Attack`, continuous `Release`, stepped `Link`, `SC HPF`).
 
 **Studio Use Cases**
 - **Serial Vocal Chain:** `Shunt-FET Limiter` catching fast consonants into `WD-2A` or `WD-1B` optical leveling into `Iron Mu` harmonic weight—all reacting on one shared rail.
-- **Drum Bus & Room Glue:** `RMS Punch` or `Stepped Limiter-Gate` into `Thrust Bus` (`Loud` weighting) for punchy kick sustain and controlled cymbal splash.
+- **Drum Bus & Room Glue:** `RMS Punch` or `Stepped Limiter-Gate (Crush)` into `Thrust Bus` (`Loud` weighting) for punchy kick sustain and controlled cymbal splash.
 - **Mastering & Stem Shaping:** `T-Bar Master` into `Console Bus` or `WD-1B` with `Bleed` and subtle `Sag` to bind submixes together.
 
 ---
@@ -93,11 +93,11 @@ A zero-latency, dual-chip asynchronous bucket-brigade delay (`BBD`), `WD Brigade
 ### WD Delta Return
 
 **Sonic Character & Archetype**
-`WD Delta Return` is the analytical end-of-chain partner to `WD Delta Send`, eliminating loudness bias and timing offsets when evaluating any processing chain. Sitting after your plugins, it pairs with its matching `WD Delta Send` instance over shared memory (`Pair A`–`H`) and runs a `32,768`-sample normalized FFT cross-correlation across up to `131,072` samples of lag to lock onto the exact sample latency of everything between Send and Return.
+`WD Delta Return` is an auto-aligning chain monitor paired with `WD Delta Send`, eliminating loudness bias and timing offsets when evaluating any processing chain. Sitting after your plugins, it connects with its matching `WD Delta Send` instance over link bus `Pair A`–`H` and automatically measures the exact sample latency of everything between Send and Return across up to `131,072` samples of lag.
 
 **Modes, Models & Controls**
-- **`Mode` (`Wet` / `Wet Match` / `Dry` / `Delta` / `Delta Match`):** `Wet` passes the processed chain unaltered; `Wet Match` applies continuous `±24 dB` loudness compensation so processed audio matches input loudness; `Dry` plays the latency-aligned pre-chain tap for clickless A/B bypass without PDC jumps; `Delta` outputs `wet - dryAligned` to reveal pure harmonic distortion, compression gain riding, or EQ shape; `Delta Match` plays the gain-matched residual difference.
-- **Alignment & Gain-Matching Controls:** `Look` engages `0.85 s` of host-reported lookahead PDC so loudness matching stays steady across sudden transient hits and bypass switches; `Phase` (`Ø`) flips polarity; `Trim` offers `±24 dB` manual calibration; UI `ALIGN` and `±1`/`±10` sample nudges allow manual sub-sample verification.
+- **`Mode` (`Wet` / `Wet Match` / `Dry` / `Delta` / `Delta Match`):** `Wet` passes the processed chain unaltered; `Wet Match` applies continuous `±24 dB` loudness compensation so processed audio matches input loudness; `Dry` plays the latency-aligned pre-chain tap for clickless A/B bypass without latency jumps; `Delta` outputs `wet - dryAligned` to reveal pure harmonic distortion, compression gain riding, or EQ shape; `Delta Match` plays the gain-matched residual difference.
+- **Alignment & Gain-Matching Controls:** `Look` engages `0.85 s` of lookahead compensation so loudness matching stays steady across sudden transient hits and bypass switches; `Phase` (`Ø`) flips polarity; `Trim` offers `±24 dB` manual calibration; UI `ALIGN` and `±1`/`±10` sample nudges allow manual sub-sample verification.
 
 **Studio Use Cases**
 - **Honest Mastering & Mix-Bus A/B:** Checking whether a dense chain of EQs, tape, and limiters actually improved the mix once loudness differences are removed.
@@ -109,7 +109,7 @@ A zero-latency, dual-chip asynchronous bucket-brigade delay (`BBD`), `WD Brigade
 ### WD Delta Send
 
 **Sonic Character & Archetype**
-`WD Delta Send` is the zero-latency, bit-exact input tap placed at the front of an insert chain to feed a paired `WD Delta Return`. Audio passes straight through untouched down to the bit while a stereo reference stream is published continuously to the selected shared-memory slot.
+`WD Delta Send` is a zero-latency, uncolored reference chain tap placed at the front of an insert chain to feed a paired `WD Delta Return`. Audio passes straight through untouched while a stereo reference stream is sent continuously over the selected link bus (`A`–`H`).
 
 **Modes, Models & Controls**
 - **`Pair` (`A`–`H`):** Assigns the exclusive sender channel linking this `WD Delta Send` instance to one or more `WD Delta Return` receivers.
@@ -124,13 +124,13 @@ A zero-latency, dual-chip asynchronous bucket-brigade delay (`BBD`), `WD Brigade
 ### WD Duress
 
 **Sonic Character & Archetype**
-Built for aggressive tone shaping and heavy compression, `WD Duress` is a computed-curve VCA compressor running at a fixed `49`-sample latency (`2x` oversampled below `88.2 kHz`). Each ratio position loads its own transfer knee and detector circuit—ranging from distortion-only `1:1` saturation up to a twenty-second optical-style memory tail and a logarithmic brickwall limiter. Independent harmonic generators (`Dist 2`, `Dist 3`) and sidechain filters cover everything from punchy bus leveling to crushed room-mic grit.
+Built for aggressive tone shaping and heavy compression, `WD Duress` is a stressful multi-ratio VCA compressor running at a fixed `49`-sample latency (`2x` oversampled below `88.2 kHz`). Each ratio position loads its own transfer knee and detector circuit—ranging from distortion-only `1:1` saturation up to a twenty-second optical-style memory tail and a brickwall limiter. Independent harmonic generators (`Dist 2`, `Dist 3`) and sidechain filters cover everything from punchy bus leveling to crushed room-mic grit.
 
 **Modes, Models & Controls**
-- **8 `Ratio` Laws:** `1:1` (zero compression—pure saturation and circuit warmth), `2:1` (up to `30 dB` wide parabolic knee), `3:1`, `4:1`, `6:1`, `10:1 Opto` (two-stage optical-inspired memory tail extending up to `20 s`), `20:1` (hard limiting knee), and `Nuke` (brickwall limiting with an aggressive logarithmic pumping release).
+- **8 `Ratio` Laws:** `1:1` (zero compression—pure saturation and circuit warmth), `2:1` (up to `30 dB` wide parabolic knee), `3:1`, `4:1`, `6:1`, `10:1 Opto` (two-stage optical-inspired memory tail extending up to `20 s`), `20:1` (hard limiting knee), and `Nuke` (brickwall limiting with an aggressive pumping release).
 - **`British` (`British Mode`):** Overrides normal envelope behavior with all-buttons-style ballistics—loading a steep plateaued limiting curve on `1:1` and adding aggressive transient-lag grit on every other ratio.
-- **`Audio Mode` (`Clean` / `Dist 2` / `Dist 3`) & `HP 80`:** `Clean` stays pristine (`0.025–0.3%` THD); `Dist 2` injects warm Class-A second-harmonic saturation (`0.05–3%` THD); `Dist 3` drives heavier third-harmonic tape-style clipping (`0.1–20%` THD). `HP 80` engages an `80 Hz` 3-pole Bessel audio high-pass filter before the gain cell.
-- **Detector & Sidechain (`Detector` / `Link` / `Image` / `Ext SC` / `D/A Iron`):** Detector switches between `Flat`, `HP` (`~80 Hz`), `Band` (`6 kHz` mid/presence emphasis), and `HP+Band`. `Link` (`0–100%`) blends phase-sensitive audio sum while `Image` engages DC control-voltage locking. `Ext SC` accepts DAW sidechain audio or `'WBCN' v2` Beacon / `WD Outboard` feeds with `Key Trim` (`±24 dB`), `SC Listen`, and `D/A Iron` (`18.5 kHz` LPF + `18 Hz` HPF + Permalloy core conditioning). Includes `Auto` / `Auto (Legacy)` autogain, `Mix`, `Color`, `Dist` trim, and `Delta`.
+- **`Audio Mode` (`Clean` / `Dist 2` / `Dist 3`) & `HP 80`:** `Clean` stays pristine (`0.025–0.3%` THD); `Dist 2` injects warm Class-A second-harmonic saturation (`0.05–3%` THD); `Dist 3` drives heavier third-harmonic tape-style clipping (`0.1–20%` THD). `HP 80` engages an `80 Hz` audio high-pass filter before the gain cell.
+- **Detector & Sidechain (`Detector` / `Link` / `Image` / `Ext SC` / `D/A Iron`):** Detector switches between `Flat`, `HP` (`~80 Hz`), `Band` (`6 kHz` mid/presence emphasis), and `HP+Band`. `Link` (`0–100%`) blends phase-sensitive audio sum while `Image` engages DC control-voltage locking. `Ext SC` accepts DAW sidechain audio or `'WBCN' v3` Beacon / `WD Outboard` feeds with `Key Trim` (`±24 dB`), `SC Listen`, and `D/A Iron` (`18.5 kHz` LPF + `18 Hz` HPF + Permalloy core conditioning). Includes `Auto` / `Auto (Legacy)` autogain, `Mix`, `Color`, `Dist` trim, and `Delta`.
 
 **Studio Use Cases**
 - **Snare Crack & Parallel Drum Room Smash:** `Nuke` or `6:1` with `British Mode` and `Dist 3` on drum rooms or parallel drum buses for explosive sustain and transient snap.
@@ -164,13 +164,13 @@ Built for aggressive tone shaping and heavy compression, `WD Duress` is a comput
 **Modes, Models & Controls**
 - **4 `Model` Topologies (`30 ms` crossfade):**
   1. **`Shunt-FET Limiter` (First Voice):** Feedback JFET shunt divider with a fixed internal threshold driven by `Input`, chordable `4 / 8 / 12 / 20` ratio buttons (`4+20` engages the `ALL` plateau; unlatching all buttons leaves the line amp only), microsecond `Attack` (`20–800 µs`) plus an `Attack Off` detent for pure line-amp coloration, `Release` (`50–1100 ms`), `Rev` (`Black` low-noise linearized cell vs. hotter, grittier `Blue` pre-linearization cell), and selectable output `Stage` (`Class A` even-harmonic warmth, `Push-Pull` higher-headroom odd-led punch, or `Triode` twin-triode + iron coloration).
-  2. **`Stepped Limiter-Gate` (Second Voice):** Feedback FET with computed CV law, stepped `Ratio` (`1, 2, 3, 5, 10, 20:1`), stepped `Threshold` (`-24` to `-4 dBFS` in `2 dB` steps), 3-step `Attack` (`250 µs`, `2.5 ms`, `25 ms`), 8-step `Release` (`25 ms–3.2 s`) plus dual-stage `Auto` release, stackable `100:1` output peak `Limiter` (`250 µs` at `-4 dBFS`) with `De-Ess` (`50 µs`) pre-emphasis routed to the limiter sidechain, and a pre-cell `Gate` (`Expander 1:2` / `Gate 1:20` over `20 dB` range with `Fast 25 ms` / `Slow 5 s` release).
+  2. **`Crush` (`Stepped Limiter-Gate`, Second Voice):** Feedback FET with computed CV law, stepped `Ratio` (`1, 2, 3, 5, 10, 20:1`), stepped `Threshold` (`-24` to `-4 dBFS` in `2 dB` steps), 3-step `Attack` (`250 µs`, `2.5 ms`, `25 ms`), 8-step `Release` (`25 ms–3.2 s`) plus dual-stage `Auto` release, stackable `100:1` output peak `Limiter` (`250 µs` at `-4 dBFS`) with `De-Ess` (`50 µs`) pre-emphasis routed to the limiter sidechain, and a pre-cell `Gate` (`Expander 1:2` / `Gate 1:20` over `20 dB` range with `Fast 25 ms` / `Slow 5 s` release).
   3. **`Germanium` (Third Voice):** JFET gain cell driving a Class-A germanium and iron output stage (`1.5–10:1`, `0.5–30 ms` attack, `100–3000 ms` release), 6-step `Knee` diode curves (`RS`, `GS`, `GM`, `SM`, `SH`, `ZH` from `12 dB` soft to `0.3 dB` hard), `Dirty` switch (disconnects the cell linearization divider to jump THD from `0.2–0.5%` to `2–5%`), and stepped `SC HPF`.
-  4. **`Precision` (Fourth Voice):** Clean, double-precision feed-forward log-domain compressor (`1–20:1`, `0.02–30 ms` attack, `25–3200 ms` release, 6-step `0–18 dB` knee) that stays completely clean, ignores chassis rail sag, and nulls bit-identically at `1:1`.
-- **Shared Controls:** `Bias` (`-1` to `+1`, starving the gate for asymmetric distortion or raising conduction for cleaner headroom), `SC HPF`, `Emph` (detector emphasis on non-limiter-gate models), `SC Listen`, `Link` (`0–100%`), `Mix`, `Drive`, `Color`, `Auto` / `Auto (Legacy)` autogain, `Unit` (`1–8`), and `Delta`.
+  4. **`Precision` (Fourth Voice):** Clean, linear feed-forward compressor (`1–20:1`, `0.02–30 ms` attack, `25–3200 ms` release, 6-step `0–18 dB` knee) that stays completely clean, ignores chassis rail sag, and passes untouched at `1:1`.
+- **Shared Controls:** `Bias` (`-1` to `+1`, starving the gate for asymmetric distortion or raising conduction for cleaner headroom), `SC HPF`, `Emph` (detector emphasis on non-Crush models), `SC Listen`, `Link` (`0–100%`), `Mix`, `Drive`, `Color`, `Auto` / `Auto (Legacy)` autogain, `Unit` (`1–8`), and `Delta`.
 
 **Studio Use Cases**
-- **Snare Crack, Kick Attack & Parallel Crush:** `Shunt-FET Limiter` (`Blue` or `ALL` buttons) or `Stepped Limiter-Gate` with `Gate` active to explode drum room sustain and sharpen transient snap.
+- **Snare Crack, Kick Attack & Parallel Crush:** `Shunt-FET Limiter` (`Blue` or `ALL` buttons) or `Crush` with `Gate` active to explode drum room sustain and sharpen transient snap.
 - **Forward Pop/Rock Lead Vocals:** `Shunt-FET Limiter` (`Black`, `4:1` or `8:1`, `Class A` or `Triode`) keeping every syllable pinned right at the front of a dense arrangement.
 - **Bass Guitar & Vintage Grit:** `Germanium` (`Dirty` engaged, `GS`/`GM` knee) for thick low-mid harmonic density and chewy dynamic weight.
 
@@ -219,14 +219,14 @@ Built around a physical electroluminescent (`EL`) panel and cadmium-sulfide (`Cd
 
 **Modes, Models & Controls**
 - **7 `Law` Topologies (`30 ms` dual-path crossfade):**
-  1. **`Precision`:** 64-bit linear digital wire (`-25` to `+80 dB`) with zero distortion (`Z`, `Color`, `Flux`, and `Toast` inactive).
+  1. **`Precision`:** Clean linear digital wire (`-25` to `+80 dB`) with zero distortion (`Z`, `Color`, `Flux`, and `Toast` inactive).
   2. **`Class-A British Console`:** Three-stage discrete Class-A preamp with `5 dB` stepped gain (`Mic +20..+80 dB`, `Line -25..+20 dB` plus crank overdrive), three transformers including gapped output iron (`Z` and `Flux` active) for thick low-mid weight and singing treble saturation.
   3. **`American Discrete Op-Amp`:** Continuous potentiometer gain (`Mic 34..69 dB`, `Line 14..45 dB` plus crank), `1:8` input step-up (`Z` active), high-slew discrete op-amp, and `1:3` ungapped output iron (`Flux` active) delivering punchy, forward midrange bark.
   4. **`German Broadcast Pentode`:** Broadcast pentode cascade with `6 dB` stepped attenuation/feedback ladder (`10 dB` to `76 dB` plus crank), fixed `40 Hz` / `15 kHz` band edges, `Z` impedance switching, and a heavy `9:1` output transformer (`Flux` active) for rich odd/even tube sheen.
   5. **`4-Track Cassette Channel`:** Transformerless dual op-amp (`0..50 dB` plus crank; shared jack ignores `Source`, `Z`, and `Flux`) driving an integrated `3.75 ips` high-output cassette `TapeCore` stage controlled by `Toast` (`0–100%`) for lo-fi crunch and squashed midrange character.
   6. **`Clean E`:** Transformerless electronically balanced silicon console head amp (`Mic 20..70 dB`, `Line -20..+20 dB` plus crank) with flat frequency response and a sudden, sharp third-harmonic rail knee at `+24/+26 dBu` (`Z`, `Flux`, `Toast` inactive).
   7. **`Tube Tone`:** Classic British tube console (`16..64 dB` in `6 dB` steps plus crank) placing a pentode front end ahead of the gain trim, a feedback output pair, and dual `200:200` transformers (`Flux` active) for creamy vintage saturation.
-- **Input, Filter & Gain Controls:** `Source` (`Mic` `-50 dB` referral vs. `Line`), `Z` (`Hi 1.2k` vs. `Lo 300`, adding `+6 dB` and shifting HF winding resonance on the first three iron laws), `-20 dB Pad`, `Phase` (`Ø`), `Toast` (`0–100%`, cassette law only), post-autogain `HPF` (`0–400 Hz`, `<20 Hz` bit-exact off) & `LPF` (`0–20 kHz`, `<3 kHz` bit-exact off), `Auto` autogain with `→ LEVEL` bake button, passive `Level` (`±24 dB`), `Color`, `Iron`, `Unit` (`1–8`), and `Delta`.
+- **Input, Filter & Gain Controls:** `Source` (`Mic` `-50 dB` referral vs. `Line`), `Z` (`Hi 1.2k` vs. `Lo 300`, adding `+6 dB` and shifting HF winding resonance on the first three iron laws), `-20 dB Pad`, `Phase` (`Ø`), `Toast` (`0–100%`, cassette law only), post-autogain `HPF` (`0–400 Hz`, `<20 Hz` off) & `LPF` (`0–20 kHz`, `<3 kHz` off), `Auto` autogain with `→ LEVEL` bake button, passive `Level` (`±24 dB`), `Color`, `Iron`, `Unit` (`1–8`), and `Delta`.
 
 **Studio Use Cases**
 - **Snare, Kick & Bass Tracking Color:** `American Discrete Op-Amp` or `Class-A British Console` pushed into the top of the `Mic` scale for punchy transient edge and low-end transformer bloom.
@@ -238,7 +238,7 @@ Built around a physical electroluminescent (`EL`) panel and cadmium-sulfide (`Cd
 ### WD Rack
 
 **Sonic Character & Archetype**
-A zero-latency, bit-exact passthrough chassis controller, `WD Rack` links independent Werewolf Dynamics plugins onto one shared virtual hardware frame. Audio passing through `WD Rack` itself stays completely unaltered; its sole job is coordinating the shared-memory backplane for any module set to the same `Chassis` frame (`1`–`4`). When one plugin draws heavy transient current, neighboring slots experience voltage sag and adjacent-slot crosstalk according to slot order.
+A zero-latency, transparent passthrough power rack controller, `WD Rack` links independent Werewolf Dynamics plugins onto one shared virtual power rail. Audio passing through `WD Rack` itself stays completely unaltered; its sole job is coordinating the shared backplane for any module set to the same `Chassis` frame (`1`–`4`). When one plugin draws heavy transient current, neighboring slots experience voltage sag and adjacent-slot crosstalk according to slot order.
 
 **Modes, Models & Controls**
 - **`Chassis` (`1`–`4`):** Selects which of four independent virtual hardware frames this rack coordinates.
@@ -262,7 +262,7 @@ Using Mid-Side transformer physics instead of phase delays or all-pass networks,
 - **`Width` (`0–200%`):** Scales Side-channel gain smoothly from pure mono (`0%`) through unity (`100%`) to wide stereo spread (`200%`).
 - **`Iron` (`0–100%`) & `Drive` (`x0.25` to `x8`):** Drives a gapped Jiles-Atherton magnetic core and magnetizing shunt on the Side channel, warming stereo width and compressing wide low-end mud back toward center.
 - **`Shuffle` (`-6` to `+6 dB`):** Applies a `250 Hz` Mid-Side shuffler low shelf on the Side signal for classic wide-stereo low-end fullness or side tightening.
-- **Utility Controls:** `Output` (`-12` to `+12 dB`), `Color` toggle, `Delta` residual monitor, and rear `Supply Draw`.
+- **Utility Controls:** `Output` (`-12` to `+12 dB`), `Color` toggle, `Delta` residual monitor, and rear `Chassis Frame` (`OFF`, `1–4`) / `Supply Draw`.
 
 **Studio Use Cases**
 - **Mix Bus & Mastering Width:** Adding `105–125%` `Width` with gentle `Iron` and positive `Shuffle` to widen the stereo field while keeping kick and bass locked dead center.
@@ -281,7 +281,7 @@ Dual decorrelated three-spring tanks give `WD Spring` a zero-latency physical di
   1. **`Combo`:** Short, bright guitar-amp spring pan (`8.5 ms` onset, `1301 Hz` centroid, `0.92` dispersion) with snappy splash and pronounced metallic chirp.
   2. **`Outboard`:** Balanced rack-mount studio tank (`11.0 ms` onset, `651 Hz` centroid, `0.70` dispersion) voiced for general mixes, percussion, and vocals.
   3. **`Tall`:** Long, dark console reverb tank (`14.6 ms` onset, `390 Hz` centroid, `0.45` dispersion) with deep, moody low-mid bloom and restrained chirp.
-- **Tank Physics & Tone:** `Decay` (`0.25–6 s` T60-renormalized), `Tone` (`x0.25` to `x4` mode crossover—the primary brightness voice), `Damping` (`x0.25` to `x4` tail HF rolloff), `Dispersion` (`0–100%` chirp intensity), `Tension` (`0–100%` amplitude-dependent pitch glide), `Drive` (`0–12` ADAA1 transducer saturation), `Motion` (`0–100%` `±0.4 ms` mechanical wander), `Width` (`0–150%`), `Predelay` (`0–250 ms`), `Low Cut` (`20–500 Hz`, `<25 Hz` bypassed), `Mix`, `Output`, `Delta`, and rear `Supply Draw`.
+- **Tank Physics & Tone:** `Decay` (`0.25–6 s` T60-renormalized), `Tone` (`x0.25` to `x4` mode crossover—the primary brightness voice), `Damping` (`x0.25` to `x4` tail HF rolloff), `Dispersion` (`0–100%` chirp intensity), `Tension` (`0–100%` amplitude-dependent pitch glide), `Drive` (`0–12` ADAA1 transducer saturation), `Motion` (`0–100%` `±0.4 ms` mechanical wander), `Width` (`0–150%`), `Predelay` (`0–250 ms`), `Low Cut` (`20–500 Hz`, `<25 Hz` bypassed), `Mix`, `Output`, `Delta`, and rear `Chassis Frame` (`OFF`, `1–4`) / `Supply Draw`.
 
 **Studio Use Cases**
 - **Surf, Indie & Garage Guitars:** `Combo` tank with moderate `Dispersion` and `Tension` for drippy amp-style spring bounce.
@@ -296,16 +296,16 @@ Dual decorrelated three-spring tanks give `WD Spring` a zero-latency physical di
 `WD Strip` consolidates a complete Werewolf Dynamics console channel into one fixed `98`-sample latency window—routing input, expander/gate, preamp, swappable EQ and compressor bays, console output stage, and soft-to-hard clipper off a single internal power supply. When the preamp pushes hard into the rail, the downstream compressor and output stage feel that sag directly in real time, without needing `WD Rack` inserted.
 
 **Modes, Models & Controls**
-- **1. `Gate` Stage:** Switchable `Expander 1:2` (`-40 dB` floor) or `Gate 1:20` (`-80 dB` floor with `+2 dB` hysteresis), `Threshold` (`-80` to `-20 dB`), and `Release` (`25–5000 ms`).
+- **1. `Gate` Stage:** Switchable `Expander 1:2` (`-40 dB` floor) or `Gate 1:20` (`-80 dB` floor with `+2 dB` hysteresis), `Threshold` (`-80` to `-20 dB`), `Release` (`25–5000 ms`), and optional `Ext SC` external Sidechain bus keying.
 - **2. `Pre` Stage (7 Laws):** Offers `Precision`, `Class-A British Console`, `American Discrete Op-Amp`, `German Broadcast Pentode`, `4-Track Cassette Channel` (running the discrete low-rail desk op-amp stage *without* `WD Pre`'s `3.75 ips` cassette `TapeCore` / `Toast` stage so the strip stays locked at `98` samples), `Clean E`, and `Tube Tone`—complete with `Mic`/`Line`, `Hi 1200R`/`Lo 300R` impedance, `-20 dB` pad, `Ø` phase, `Iron`, `Drive`, and post-tap `Out`.
 - **3. Swappable `EQ` ↔ `COMP` Bay (`Pre Comp` / `Post Comp`, `30 ms` repatch crossfade; Linked stereo only):**
-  - **`EQ` (with shared `±6 dB @ 700 Hz` `Tilt`):** With `Desk EQ` set to `OFF`, choose `XQ` (all 5 families plus per-band `DYN` compression, omitting `Match EQ` and Band `Listen`) or `WDTec` (full passive `Program` and `Midrange` sections with `500 Hz Mod`, `Termination`, `NFB`, `Core`, and `Drive`). Engaging `Desk EQ` crossfades into 5 dedicated console networks: `British Inductor Console EQ` (18 dB/oct stepped HPF, shared-loop Baxandall shelves, tapped-inductor mid), `Clean E` (nodal state-space card with swept HPF/LPF, shelf/bell LF & HF toggles, dual-gang Q-coupled LMF/HMF), `American Proportional-Q Steel EQ` (3-band 2 dB stepped proportional-Q bells with Low/High shelf toggles), `Tube Tone` (MNA passive tone box in 2 dB detents with bass R-L boost/R-C cut and Classic 10 kHz treble shelf or switchable presence peaks), and `German Broadcast Console EQ` (2 dB stepped 60 Hz LS, 10 kHz HS, boost-only presence `700 Hz–4 kHz`).
-  - **`COMP`:** Toggle `CHANNEL COMP` (true-RMS console dynamics with `1:1–100:1` ratio, auto/manual release, and soft vs. hard knee) or load the full 4-engine Bay Compressor: `Opto` (`WD-2A` / `WD-3A` / `WD-1B`), `Mu` (`Iron Mu` / `T-Bar Master`), `FET` (`Shunt-FET Limiter` with chordable `4/8/12/20` + `Black`/`Blue` + `Class A`/`Push-Pull`/`Triode`, `Stepped Limiter-Gate` with pre-comp expander/gate, `Germanium`, `Precision`), or `VCA` (`Console Bus`, `RMS Punch` with `Hard`/`Soft Knee`, `Thrust Bus`).
+  - **`EQ` (with shared `±6 dB @ 700 Hz` `Tilt`):** With `Desk EQ` set to `OFF`, choose `XQ` (all 5 families plus per-band `DYN` compression, omitting `Match EQ` and Band `Listen`) or `WDTec` (full passive `Program` and `Midrange` sections with `500 Hz Mod`, `Termination`, `NFB`, `Core`, and `Drive`). Engaging `Desk EQ` crossfades into 5 dedicated console networks: `BRIT IND` (`British Inductor Console EQ` with 18 dB/oct stepped HPF, Baxandall shelves, and tapped-inductor mid), `CLEAN E` (swept HPF/LPF, shelf/bell LF & HF toggles, and dual-gang Q-coupled LMF/HMF), `US STEEL` (`American Proportional-Q Steel EQ` 3-band 2 dB stepped proportional-Q bells with Low/High shelf toggles), `TUBE TONE` (passive tone box in 2 dB detents with bass boost/cut and 10 kHz treble shelf or switchable presence peaks), and `BCAST EQ` (`German Broadcast Console EQ` with 2 dB stepped 60 Hz LS, 10 kHz HS, and boost-only presence `700 Hz–4 kHz`).
+  - **`COMP`:** Toggle `CHANNEL COMP` (true-RMS console dynamics with `1:1–100:1` ratio, auto/manual release, and soft vs. hard knee) or load the full 4-engine Bay Compressor: `Opto` (`WD-2A` / `WD-3A` / `WD-1B`), `Mu` (`Iron Mu` / `T-Bar Master`), `FET` (`Shunt-FET Limiter` with chordable `4/8/12/20` + `Black`/`Blue` + `Class A`/`Push-Pull`/`Triode`, `Crush` stepped limiter-gate with pre-comp expander/gate, `Germanium`, `Precision`), or `VCA` (`Console Bus`, `RMS Punch` with `Hard`/`Soft Knee`, `Thrust Bus`). Toggle `Ext SC` to key the active Bay Compressor or `CHANNEL COMP` from the optional stereo `Sidechain` bus, trimmed by the shared `Key Trim` (`-24` to `+24 dB`).
 - **4. `Console Out`, `Clip` & Channel Utilities:** Optional `Out` stage (`WD-N BRIT IRON`, `WD-S BIG CLEAN`, `WD-A US STEEL`, `WD-T TUBE CONSOLE`, `WD-G GERMAN BROADCAST`) with `Group` (`1–8`) and `Drive`; static `Auto` autogain; `Mix`; quadratic ADAA1 `Clip` (`Ceiling`, `Shape` Soft-to-Hard, even-order `Tube` bias); `Output`; channel utilities (`Ø` polarity, `L↔R` swap, `Mute L`, `Mute R`, `Mono`); and `ECO`/`HQ` (offline bounce forces `HQ`).
 
 **Studio Use Cases**
-- **All-in-One Lead Vocal Strip:** `Gate` (`Expander 1:2`) → `Class-A British Console` Pre → `British Inductor Console EQ` → `Opto` (`WD-2A` or `WD-1B`) → `Tube Console` out.
-- **Punchy Drum Track Shaping:** `American Discrete Op-Amp` Pre → `American Proportional-Q Steel EQ` → `FET` (`Shunt-FET Limiter`) or `CHANNEL COMP` → `Clip` shaving sharp snare peaks.
+- **All-in-One Lead Vocal Strip:** `Gate` (`Expander 1:2`) → `Class-A British Console` Pre → `BRIT IND` EQ → `Opto` (`WD-2A` or `WD-1B`) → `Tube Console` out.
+- **Punchy Drum Track Shaping:** `American Discrete Op-Amp` Pre → `US STEEL` EQ → `FET` (`Shunt-FET Limiter`) or `CHANNEL COMP` → `Clip` shaving sharp snare peaks.
 - **Fast Mix Templates Across Stems:** Loading consistent `WD Strip` instances across guitars, keys, and backing vocals with varied `Desk EQ` and `Console Out` banks per stem.
 
 ---
@@ -339,7 +339,7 @@ Designed to pair with `WD Summer Channel` instances across your tracks, `WD Summ
 **Modes, Models & Controls**
 - **5 `Desk` Banks:** Identical five console architectures (`WD-N BRIT IRON`, `WD-S BIG CLEAN`, `WD-A US STEEL`, `WD-T TUBE CONSOLE`, `WD-G GERMAN BROADCAST`) synchronized automatically to `WD Summer` when present on the same group, or selectable independently when used standalone.
 - **Drive & Knee Controls:** `Drive` (`x0.25` to `x8` paired with a loudness neutralizer so saturation thickens tone without jumping volume) and `Edge` (`0` gradual knee to `1` hard op-amp wall, default `0` for smooth analog rounding).
-- **Console Filters & Staging:** `HPF` (`0–400 Hz`, `<20 Hz` bit-exact off), `LPF` (`0–20 kHz`, `<3 kHz` bit-exact off), `Output` (`±12 dB`), `Group` (`1–8`), `Color`, `Delta`, and rear `Supply Draw`.
+- **Console Filters & Staging:** `HPF` (`0–400 Hz`, `<20 Hz` off), `LPF` (`0–20 kHz`, `<3 kHz` off), `Output` (`±12 dB`), `Group` (`1–8`), `Color`, `Delta`, and rear `Supply Draw`.
 
 **Studio Use Cases**
 - **Console Track Staging:** Inserting on every mix track prior to compression/EQ to establish cohesive analog headroom, high-pass cleanup, and track-to-track hardware variance.
@@ -368,7 +368,7 @@ At a fixed `4801`-sample latency across all sample rates up to `192 kHz`, `WD Ta
 ### WD Tec
 
 **Sonic Character & Archetype**
-`WD Tec` solves a Modified Nodal Analysis (`MNA`) passive equalizer at zero latency, combining a `Program EQ Section` (low-frequency boost/attenuate and high-frequency boost/attenuate) and a `Midrange EQ Section` (dual midrange peaks and single mid dip) into one dual-triode recovery amplifier. Because the passive RLC ladder is computed from real nodal impedances and Jiles-Atherton inductor cores, boosting and cutting the same low-frequency band creates the classic simultaneous resonant dip-and-lift curve, while pushing the inductors (`Core`) and tube recovery stage (`Drive`) adds harmonic density right inside the EQ shape.
+`WD Tec` is a zero-latency passive inductor-capacitor equalizer modeled from real nodal impedances, combining a `Program EQ Section` (low-frequency boost/attenuate and high-frequency boost/attenuate) and a `Midrange EQ Section` (dual midrange peaks and single mid dip) into one dual-triode recovery amplifier. Because the passive RLC ladder reacts dynamically across the bands, boosting and cutting the same low-frequency band creates the classic simultaneous resonant dip-and-lift curve, while pushing the inductors (`Core`) and tube recovery stage (`Drive`) adds harmonic density right inside the EQ shape.
 
 **Modes, Models & Controls**
 - **Passive EQ Sections (`Program` In / `Midrange` In):** Independent bypass switches for the Program section (`20/30/60/100 Hz` low boost/cut, `3/4/5/6/8/10/12/16 kHz` high boost with `Bandwidth` Q, `5/10/20 kHz` high attenuation) and Midrange section (`200/300/500/700/1000 Hz` low-mid peak, `200/300/500/700/1000/1500/2000/3000/4000/5000/7000 Hz` mid dip, `1.5/2/3/4/5 kHz` high-mid peak).
@@ -394,32 +394,33 @@ At a fixed `4801`-sample latency across all sample rates up to `192 kHz`, `WD Ta
   2. **`RMS Punch`:** True-RMS feed-forward VCA with program-dependent timing, continuous `Ratio` (`1:1` to `100:1`), and selectable `Hard` or `Soft Knee`—built for snappy percussive impact and steady level riding.
   3. **`Thrust Bus`:** Weighted-sidechain VCA bus compressor featuring `Thrust` sidechain tilt (`Norm` flat, `Med` balanced, `Loud` 3 dB/oct rolloff keeping sub-bass from choking the detector), switchable `New (FF)` feed-forward vs. `Old (FB)` feedback topology, `Hard` / `Med` / `Soft` knee, 7-step `Attack` (`0.03`–`30 ms`), continuous `Release` (`0.05`–`3 s`), and stepped stereo `Link` (`IND` to `100%`).
 - **`Cell` (`Early Can` vs. `Modern IC`):** Swaps the VCA gain core between vintage canned VCA tolerance/control-feedthrough warmth and cleaner modern integrated-circuit precision.
-- **Sidechain & Rear Trims:** `SC HPF` (`Off / 60 / 100 / 200 Hz`), `Ext SC` (DAW sidechain or `'WBCN' v2` Beacon / `WD Outboard` feeds), `D/A Iron` (`18.5 kHz` LPF + `18 Hz` HPF + Permalloy core on the key path), `SC Listen`, `Comp In`, `Auto` autogain, `Feedthrough`, `Symmetry`, `Unit` (`1–8`), and `Delta`.
+- **Sidechain & Rear Trims:** `SC HPF` (`Off / 60 / 100 / 200 Hz`), `Ext SC` (DAW sidechain or `'WBCN' v3` Beacon / `WD Outboard` feeds), `D/A Iron` (`18.5 kHz` LPF + `18 Hz` HPF + Permalloy core on the key path), `SC Listen`, `Comp In`, `Auto` autogain, `Feedthrough`, `Symmetry`, `Unit` (`1–8`), and `Delta`.
 
 **Studio Use Cases**
 - **Mix Bus & Mastering Glue:** `Console Bus` (`4:1`, `10` or `30 ms` attack, `Auto` release) or `Thrust Bus` (`Med`/`Loud`, `New (FF)`) to lock kick, snare, and vocal energy together.
 - **Drum Bus & Snare Punch:** `RMS Punch` (`Hard` knee) or `Thrust Bus` (`Old (FB)`, `Loud` weighting, `10–30 ms` attack) to let transient crack jump forward while squeezing sustain.
-- **External Key Ducking & Pumping:** Driving `Ext SC` from `WD Outboard` over `'WBCN' v2` Beacon with `D/A Iron` conditioning for smooth, musical bus movement.
+- **External Key Ducking & Pumping:** Driving `Ext SC` from `WD Outboard` over `'WBCN' v3` Beacon with `D/A Iron` conditioning for smooth, musical bus movement.
 
 ---
 
 ### WD XQ
 
 **Sonic Character & Archetype**
-`WD XQ` is a zero-latency, four-band parametric and shelving equalizer with selectable analog circuit brains under a single consistent control layout. As you switch between five distinct EQ families, the knobs remain right where you set them while the underlying filter Q scaling, proportional bandwidth laws, transformer headroom, and saturation staging transform beneath your hands. Every band also includes independent dynamic EQ compression, solo monitoring, Mid-Side routing, and a model-constrained `Match EQ` solver.
+`WD XQ` is a zero-latency, four-band parametric and shelving equalizer with selectable analog circuit brains under a single consistent control layout. As you switch between five distinct EQ families, the knobs remain right where you set them while the underlying filter Q scaling, proportional bandwidth laws, transformer headroom, and saturation staging transform beneath your hands. Every band also includes independent dynamic EQ compression (keyable per band from internal program or an external DAW sidechain), solo monitoring, Mid-Side routing, and a model-constrained `Match EQ` solver.
 
 **Modes, Models & Controls**
 - **5 `Family` Architectures:**
   1. **`Precision`:** Surgical, linear digital curves with clean proportional control and zero saturation.
   2. **`Console E`:** Classic musical console parametric curves with asymmetric Q behavior and crisp, forward high-mid bite.
   3. **`Console G`:** Tighter, narrower bell geometry at moderate gains that opens up smoothly for mix-bus polish and transparent surgical sweeps.
-  4. **`American Proportional-Q Discrete`:** Proportional-Q curve law that automatically narrows filter bandwidth as boost or cut deepens, paired with discrete op-amp and steel-core harmonic saturation.
-  5. **`British Inductor Console`:** Inductor-style shelving and resonant bell contours with rich low-end core bloom and smooth, forgiving upper-mid presence.
-- **Filters, Dynamic Bands & Match EQ:** Variable-slope `HPF` & `LPF` (`6 / 12 / 18 / 24 dB/oct`); 4 bands each switchable across `Off`, `Bell`, `Low Shelf`, `High Shelf`, and `Notch`; per-band `DYN` toggle + `Threshold` for frequency-selective dynamic control; per-band `Listen` solo; `Linked` / `Dual Mono` / `Mid-Side` channel modes; dual `A`/`B` comparison banks; and **`Match EQ`** (`Balanced`, `Warm Tape`, `Modern Punch`, `Vocal Air`, or `Captured Ref` via `REF` / `LEARN` / `FIT 0–150%` / `TILT ±6 dB`) solving tonal curves within the active analog family's real physical constraints. Includes `Drive` saturation, `Unit` (`1–8`), and `Delta`.
+  4. **`Discrete` (`American Proportional-Q`):** Proportional-Q curve law that automatically narrows filter bandwidth as boost or cut deepens, paired with discrete op-amp and steel-core harmonic saturation.
+  5. **`Inductor` (`British Inductor Console`):** Inductor-style shelving and resonant bell contours with rich low-end core bloom and smooth, forgiving upper-mid presence.
+- **Filters, Dynamic Bands & Match EQ:** Variable-slope `HPF` & `LPF` (`6 / 12 / 18 / 24 dB/oct`); 4 bands each switchable across `Off`, `Bell`, `Low Shelf`, `High Shelf`, and `Notch`; per-band `DYN` toggle + `Threshold` with `Ext SC`, `Key Trim` (`±24 dB`), per-band `EXT` toggles (`Bank A` & `Bank B`), and `SC Listen` auditioning for external-keyed dynamic ducking or boost; per-band `Listen` solo; `Linked` / `Dual Mono` / `Mid-Side` channel modes; dual `A`/`B` comparison banks; and **`Match EQ`** (`Balanced`, `Warm Tape`, `Modern Punch`, `Vocal Air`, or `Captured Ref` via `REF` / `LEARN` / `FIT 0–150%` / `TILT ±6 dB`) solving tonal curves within the active analog family's real physical constraints. Includes `Drive` saturation, `Unit` (`1–8`), and `Delta`.
 
 **Studio Use Cases**
-- **Vocal & Guitar Tone Shaping:** `British Inductor Console` for weighty lows and smooth air, or `Console E` with `DYN` engaged at `2.5–4 kHz` to tame harsh vocal grit only when pushed.
-- **Drums & Snare Bite:** `American Proportional-Q Discrete` boosting `60–100 Hz` punch and `3–5 kHz` crack with natural proportional tightening and steel-core saturation.
+- **Vocal & Guitar Tone Shaping:** `Inductor` for weighty lows and smooth air, or `Console E` with `DYN` engaged at `2.5–4 kHz` to tame harsh vocal grit only when pushed.
+- **Sidechain Dynamic De-Masking:** Route a vocal or kick track into the stereo `Sidechain` bus, switch `Ext SC` on, and set Band 2 or Band 3 `DYN` + `EXT` to carve frequency-selective space only when the external key hits.
+- **Drums & Snare Bite:** `Discrete` boosting `60–100 Hz` punch and `3–5 kHz` crack with natural proportional tightening and steel-core saturation.
 - **Mastering & Reference Matching:** `Console G` or `Precision` in `Mid-Side` mode with `Match EQ` (`FIT 25–45%`) to bring a mix's tonal tilt gently toward a reference curve without surgical over-EQ.
 
 ---
@@ -429,19 +430,22 @@ At a fixed `4801`-sample latency across all sample rates up to `192 kHz`, `WD Ta
 ### WD Annihilator
 
 **Sonic Character & Archetype**
-`WD Annihilator` is a zero-latency, three-band (or three-lane parallel) distortion processor where Low, Mid, and High bands each run a selectable analog or synthetic nonlinear circuit—while drawing current from one shared internal supply rail. Hit the low band with heavy bass, and the mids and highs sag dynamically from shared rail collapse, tying extreme distortion across the spectrum together into one reactive stage.
+`WD Annihilator` is a zero-latency, three-band (or three-lane parallel) distortion processor where Low, Mid, and High bands each run a selectable analog or synthetic nonlinear circuit—while drawing current from one shared internal supply rail. Hit the low band with heavy bass, and the mids and highs sag dynamically from shared rail collapse, tying extreme distortion across the spectrum together into one reactive stage. Pushing `Wreck` and band `Drive` progressively recruits RC-coupled pre/post gain stages around the active core for multi-stage saturation depth.
 
 **Modes, Models & Controls**
-- **8 Active Per-Band `Circuit` Laws (`Low` / `Mid` / `High`):**
-  1. **`TRIODE`:** Twin-triode stage with grid blocking (`Supply Voltage` scales plate headroom; `Current Feed` shifts cold-to-hot quiescent bias).
+- **11 Active Per-Band `Circuit` Laws (`Low` / `Mid` / `High` — 9 Analog + 2 Synthetic):**
+  1. **`TRIODE`:** Twin-triode stage with grid blocking and expanded high-drive headroom (`Supply Voltage` scales plate headroom; `Current Feed` shifts cold-to-hot quiescent bias).
   2. **`IRON`:** Jiles-Atherton hysteresis inside a magnetizing-shunt transformer loop (`Supply Voltage` scales flux headroom; `Current Feed` controls core source stiffness).
   3. **`TAPE`:** Record-path magnetic hysteresis (`Supply Voltage` scales record-amp headroom; `Current Feed` sweeps record bias from bright `0.607x` underbias `+2.50 dB` HF lift to dark `1.647x` overbias `-5.53 dB` rolloff; cubic octave `Drive` taper spans a clean `0.25x` (`<0.06%` THD) floor at `0%` through warm `+2.4 dB` push at noon up to `+24 dB` saturation at `100%`).
   4. **`CLASS A`:** Single-ended `tanh` saturation with even-order residual (`Supply Voltage` scales headroom; `Current Feed` shifts DC-blocked asymmetry).
   5. **`OP-AMP`:** High-slew discrete feedback op-amp stage with hard rail clipping (low `Current Feed` starves HF slew rate; high `Current Feed` introduces thermal gain droop).
-  6. **`DIODE`:** Anti-parallel diode clipper (`ADAA` + `2x` residual oversampling below `96 kHz`; `Supply Voltage` scales driver headroom; `Current Feed` tilts branch current and polarity asymmetry).
+  6. **`DIODE`:** Anti-parallel diode clipper (`2x` residual oversampling below `96 kHz`; `Supply Voltage` scales driver headroom; `Current Feed` tilts branch current and polarity asymmetry).
   7. **`NEGATIVE IRON` (Synthetic):** Sign-inverted magnetizing shunt past the core knee that dynamically blooms and expands low frequencies under drive.
   8. **`QUANTUM RAIL` (Synthetic):** Quantizes the supply rail into `2–16` discrete voltage terraces (`Steps` per band) with `0.5 ms` slew while keeping the audio path continuous for stepped, bit-like analog breakups.
-- **Routing & Global Macros:** `Band Routing` switches between `Multiband` (exact-residual 2-pole crossover at `60–800 Hz` / `800–8000 Hz`) and `Parallel` (all three full-range nonlinear residuals summed around one clean carrier). `Channel Mode` offers `Stereo`, `M-S` (`Mid-Side`), `Mid` (`Mid Only`), and `Side` (`Side Only`). Global `Wreck` (`0–100%` loudness-compensated macro drive), `Supply Voltage` (`x0.5–x2`), `Current Feed` (`x0.5–x2`), `Tone` (`±6 dB` post-sum tilt), `Match Bypass` autogain, `Color`, `Mix`, `Unit` (`1–8`), and `Delta`.
+  9. **`PENTODE`:** Screen-grid pentode saturation stage with a sharp plate knee, soft positive grid-current compression, and dynamic screen sag.
+  10. **`WAVEFOLDER`:** Multi-stage smooth trigonometric wavefolder with continuous fold depth and asymmetric bias warp.
+  11. **`BJT FUZZ`:** Cascaded two-stage discrete transistor fuzz with hard asymmetric collector clipping and starved-bias sputter at low `Current Feed`.
+- **Routing, Audition & Global Macros:** `Band Routing` switches between `Multiband` (zero-latency `12 dB/oct` phase-aligned crossover at `60–800 Hz` / `800–8000 Hz` with flat partial `Mix` summation) and `Parallel` (all three full-range nonlinear residuals summed around one clean carrier). Each band header provides quick `S` (`Solo`) and `B` (`Bypass`) audition buttons for isolating crossover zones or comparing raw signal against the active circuit without losing project automation. `Channel Mode` offers `Stereo`, `M-S` (`Mid-Side`), `Mid` (`Mid Only`), and `Side` (`Side Only`). Global `Wreck` (`0–100%` loudness-compensated macro drive with progressive cascade coupling), `Supply Voltage` (`x0.5–x2` plus reactive shared-rail PSU sag), `Current Feed` (`x0.5–x2`, scaling circuit bias and sag recovery speed), `Tone` (`±6 dB` post-sum tilt), `Match Bypass` autogain, `Color`, `Mix`, `Unit` (`1–8`), and `Delta`.
 
 **Studio Use Cases**
 - **Bass & Sub-Synth Destruction:** `IRON` or `NEGATIVE IRON` on Low, `TAPE` or `TRIODE` on Mid, and `DIODE` on High for sub weight that hits like a wall while upper-mid grit stays articulate.
@@ -453,16 +457,17 @@ At a fixed `4801`-sample latency across all sample rates up to `192 kHz`, `WD Ta
 ### WD Damper
 
 **Sonic Character & Archetype**
-Designed to separate harsh, narrow-band whistles and room rings from broad tonal balance, `WD Damper` measures `-3 dB` prominence width across peaks before applying cut depth—pulling down sharp metallic resonances and nasal hotspots while leaving wide vocal warmth or guitar body boosts intact. You can switch between time-domain Cytomic SVF notches and high-resolution FFT spectral suppression without host latency jumps.
+Designed to separate harsh, narrow-band whistles and room rings from broad tonal balance, `WD Damper` measures `-3 dB` prominence width across peaks before applying cut depth—pulling down sharp metallic resonances and nasal hotspots while leaving wide vocal warmth or guitar body boosts intact. You can switch between time-domain narrow notches, critical-band `DE-HARSH` dynamic bells, and high-resolution spectral suppression without host latency jumps.
 
 **Modes, Models & Controls**
-- **`Mode` (`FILTER` vs. `SPECTRAL`) & Constant Latency:** The plugin reports a fixed constant latency of `max(4095, 200 ms)` samples to the host (for example, `9600` samples at `48 kHz`), so switching between `FILTER` and `SPECTRAL` or sweeping `Lookahead` never triggers a DAW PDC jump:
-  - **`FILTER` (Default):** Drives up to `64` minimum-phase `1/24`-octave Cytomic state-variable notches (`Bands 4–64`) directly in the time domain without passing audio through the FFT, using per-sample coefficient interpolation across hops and optional `Lookahead` (`0–200 ms`).
-  - **`SPECTRAL`:** Uses a `75%`-overlapping `4096`-sample Hann FFT analyzer/resynthesizer with Lorentzian skirts and causal cepstral minimum-phase reconstruction to suppress pre-echo.
-- **Detection & Shaping Controls:** `Depth` (`0` = bit-exact wire to `1` maximum suppression), `Bias` (`0–8 dB`, default `2.5 dB` with adaptive spectral-density scaling), `Focus` (`0.05–0.75 oct`, default `0.33 oct`; above `1/2 oct` widens into broad low-mid bells across `150–550 Hz` for mud/boxiness), `Persist` (`0–8 s` stationary-resonance tracking), `Protect` (`0–1` harmonic pitch protection preserving musical fundamentals), `Attack` (`1–200 ms`), `Release` (`20–4000 ms`), `Low` (`20–2000 Hz`) & `High` (`2–20 kHz`) active frequency boundaries, `Delta` (solo the suppressed resonances), and `Output`.
+- **`Mode` (`SPECTRAL` / `FILTER` / `DE-HARSH`) & Constant Latency:** The plugin reports a fixed constant latency of `max(4095, 200 ms)` samples to the host (for example, `9600` samples at `48 kHz`), so switching modes or sweeping `Lookahead` never triggers a DAW latency jump:
+  - **`FILTER` (Default):** Drives up to `64` minimum-phase `1/24`-octave dynamic notches (`Bands 4–64`) directly in the time domain without passing audio through spectral frames, using smooth per-sample interpolation and optional `Lookahead` (`0–200 ms`).
+  - **`DE-HARSH`:** Time-domain ERB/Bark proportional-Q dynamic bells (`Q = 1.5–6.0`) weighted across the `2.2–6.5 kHz` ear-canal harshness region against a broad `1–2` octave reference envelope, using syllabic timings (`35 ms` integration, `5–30 ms` attack, `80–250 ms` release, `Persist` bypassed) and high-band crest protection so crisp drum attacks and wide tonal boosts pass un-dulled.
+  - **`SPECTRAL`:** Uses a high-resolution `75%`-overlapping spectral analyzer/resynthesizer with causal minimum-phase reconstruction to suppress pre-echo.
+- **Detection & Shaping Controls:** `Depth` (`0` = clean wire to `1` maximum suppression), `Bias` (`0–8 dB`, default `2.5 dB` with adaptive spectral-density scaling), `Focus` (`0.05–0.75 oct`, default `0.33 oct`; above `1/2 oct` widens into broad low-mid bells across `150–550 Hz` for mud/boxiness), `Persist` (`0–8 s` stationary-resonance tracking in `SPECTRAL`/`FILTER`, bypassed in `DE-HARSH`), `Protect` (`0–1` harmonic pitch protection preserving musical fundamentals), `Attack` (`1–200 ms`), `Release` (`20–4000 ms`), `Low` (`20–2000 Hz`) & `High` (`2–20 kHz`) active frequency boundaries, `Delta` (solo the suppressed resonances), and `Output`.
 
 **Studio Use Cases**
-- **Harsh Vocals & Sibilance Control:** `FILTER` mode (`Focus` narrow, `Protect` raised) taming shrill `3–6 kHz` vocal mic peaks without dulling air or flattening body.
+- **Harsh Vocals & Sibilance Control:** `DE-HARSH` (or `FILTER` for surgical whistles) taming shrill `2.2–6.5 kHz` vocal mic peaks and syllabic harshness without dulling air, body, or consonant snap.
 - **Cymbal Wash, Snare Ring & Acoustic Guitar Squeaks:** `FILTER` (`Lookahead 10–30 ms`) or `SPECTRAL` targeting piercing metallic overtones while keeping natural stick transient weight.
 - **Master Bus & Room-Resonance Cleanup:** Subtle `Depth` (`0.15–0.35`) with long `Persist` gently relaxing congested low-mid room modes without thinning the bassline.
 
@@ -471,14 +476,14 @@ Designed to separate harsh, narrow-band whistles and room rings from broad tonal
 ### WD Horse Girl
 
 **Sonic Character & Archetype**
-`WD Horse Girl` is a zero-latency two-channel coupled EQ and saturation processor for resolving frequency collisions—either blending two tracks together into one cohesive voice or carving room between competing instruments. Link two instances across tracks via shared memory (`Pair A`–`H`) or process `Mid/Side` and `Left/Right` on a single stereo bus, with a bit-exact passthrough when `EQ Glue` and `Sat Glue` are zeroed.
+`WD Horse Girl` is a zero-latency two-channel coupled EQ and saturation processor for resolving frequency collisions—either blending two tracks together into one cohesive voice or carving room between competing instruments. Link two instances across tracks via link bus (`Pair A`–`H`) or process `Mid/Side` and `Left/Right` on a single stereo bus, with a clean passthrough when `EQ Glue` and `Sat Glue` are zeroed.
 
 **Modes, Models & Controls**
 - **`Axis` (`2-TRK / LO-HI` / `MID / SIDE` / `L / R`):** `2-TRK / LO-HI` links two tracks across `Pair A`–`H` (assigning `Role` `TRK 1 (LO)` vs. `TRK 2 (HI)`) or splits a single stereo track around `Pivot` (`80–600 Hz`); `MID / SIDE` and `L / R` balance stereo components internally.
 - **`Mode` (`GLUE` vs. `SEPARATE`):** `GLUE` draws both channels toward shared harmonic and tonal cohesion; `SEPARATE` carves reciprocal space so low-end weight and upper-mid presence stay out of each other's way.
 - **6 Coupled Moves (`EQ Glue` `0–100%` / `Sat Glue` `0–100%`):**
   - **EQ Moves:** `OCTAVE` (harmonic octave coupling), `ZIPPER` (interleaved reciprocal notch/boost spacing), and `MOAT` (protective dip carving space around the pivot zone).
-  - **Saturation Moves:** `BRIDGE` (cross-coupled harmonic texture), `WINDOW` (spectral saturation balance), and `SAG LOCK` (coupled rail-style dynamic compression between channels).
+  - **Saturation Moves:** `BRIDGE` (cross-coupled harmonic texture), `WINDOW` (spectral saturation balance), and `SAG LOCK` (coupled rail-style dynamic compression between channels), plus rear `Chassis Frame` (`OFF`, `1–4`) routing.
 
 **Studio Use Cases**
 - **Kick & Bass Separation:** `2-TRK / LO-HI` across `Pair A` (`TRK 1 LO` on Kick, `TRK 2 HI` on Bass) in `SEPARATE` mode (`MOAT` + `ZIPPER` + `SAG LOCK`) so sub punch and bass growl sit together without masking.
@@ -490,7 +495,7 @@ Designed to separate harsh, narrow-band whistles and room rings from broad tonal
 ### WD VU
 
 **Sonic Character & Archetype**
-Modeled directly on IEC 60268-17 needle mechanics, `WD VU` is a zero-latency, bit-exact passthrough stereo ballistic VU and peak meter bridge. Instead of drawing damped digital bar meters, it solves the physical second-order meter movement (`300 ms` rise to `99%`, `1.25%` overshoot, and end-stop peg bounce restitution) driven by a `4x` oversampled full-wave rectifier and inter-sample peak detector.
+`WD VU` is a zero-latency, uncolored stereo analog VU and peak meter bridge modeled directly on classic studio meter ballistics. Instead of drawing damped digital bar meters, it solves the physical second-order meter movement (`300 ms` rise to `99%`, `1.25%` overshoot, and end-stop peg bounce restitution) driven by a `4x` oversampled full-wave rectifier and inter-sample peak detector.
 
 **Modes, Models & Controls**
 - **`Mode` (`L/R` / `Mono` / `M/S`):** Displays standard left/right stereo channels, summed mono level, or Mid-Side center vs. width balance.
@@ -502,9 +507,9 @@ Modeled directly on IEC 60268-17 needle mechanics, `WD VU` is a zero-latency, bi
 
 ---
 
-## Lab / Preview (4 Plugins)
+## Lab / Preview (12 Plugins)
 
-> *Note: Beginning in v0.9.1, all four modules below ship in the main release archive alongside the rest of the suite.*
+> *Note: Beginning in v0.9.1+, all 12 modules below ship in the main release archive alongside the rest of the suite.*
 
 ### WD 1B
 
@@ -530,7 +535,7 @@ Built around matched local-negative-feedback dual-triode stages and wideband Jil
 
 **Modes, Models & Controls**
 - **Stepped `Ratio` & Dynamic Knees:** `1.5:1` (`16 dB` ultra-soft mastering knee), `2:1` (`12 dB` knee), `4:1` (`8 dB` knee), and `10:1` (`4 dB` firm limiting knee), driven against an explicit `Threshold` (`-36` to `0 dB`).
-- **Timing & Lookahead:** Continuous `Attack` (`0.5–100 ms`), continuous `Release` (`40–3000 ms`) or dual-stage `Auto` release (`80 ms` fast + `1200 ms` slow), and `Lookahead` (`0–1.00 ms`) inside the fixed `192`-sample PDC window.
+- **Timing & Lookahead:** Continuous `Attack` (`0.5–100 ms`), continuous `Release` (`40–3000 ms`) or dual-stage `Auto` release (`80 ms` fast + `1200 ms` slow), and `Lookahead` (`0–1.00 ms`) inside the fixed `192`-sample latency window.
 - **Sidechain & Stereo Topology:** Continuously swept `SC HPF` (`Off`, `20.5–250 Hz`), `SC Tilt` (`-6` to `+6 dB` @ `1 kHz` to bias detector sensitivity toward lows or highs), `Channel Mode` (`Linked` / `Dual Mono` / `Mid-Side`), `THD` & `Iron` trims, `Auto` autogain (defaults `On`), `Unit` (`1–8`), `Delta`, and `WD Rack` chassis coupling.
 
 **Studio Use Cases**
@@ -543,11 +548,11 @@ Built around matched local-negative-feedback dual-triode stages and wideband Jil
 ### WD Berth
 
 **Sonic Character & Archetype**
-`WD Berth` is a zero-latency, FFT-free 24-band Cytomic state-variable dynamic spectral spacer that carves real-time room for a lead element inside a competing bed. Using parallel proportional bands rather than FFT windows avoids pre-ringing and latency completely, allowing one sidechain key—either a standard DAW key, `'WBCN' v2` Beacon / `WD Outboard` feed, or a shared `BerthShm` bus (`Bus A`–`H`)—to duck only the frequency bands where the key signal currently peaks.
+`WD Berth` is a zero-latency, FFT-free dynamic spectral spacer that carves real-time room for a lead element inside a competing bed. Using parallel proportional bands rather than FFT windows avoids pre-ringing and latency completely, allowing one sidechain key—either a standard DAW key, `'WBCN' v3` Beacon / `WD Outboard` feed, or a shared link bus (`Bus A`–`H`)—to duck only the frequency bands where the key signal currently peaks.
 
 **Modes, Models & Controls**
-- **`Role` (`Carve` vs. `Send Key`):** `Carve` ducks the local track dynamically against the incoming key; `Send Key` acts as a bit-exact `0.00e+00` passthrough broadcaster feeding one-to-many `Carve` receivers on a shared `Bus A`–`H`.
-- **`Source` (`Ext SC` vs. `Bus A..H`):** Receives from external DAW sidechain (`Ext SC`, or `'WBCN' v2` Beacon / `WD Outboard`) or a named internal `BerthShm` bus (`A`–`H`).
+- **`Role` (`Carve` vs. `Send Key`):** `Carve` ducks the local track dynamically against the incoming key; `Send Key` acts as a clean passthrough broadcaster feeding one-to-many `Carve` receivers on a shared `Bus A`–`H`.
+- **`Source` (`Ext SC` vs. `Bus A..H`):** Receives from external DAW sidechain (`Ext SC`, or `'WBCN' v3` Beacon / `WD Outboard`) or a named internal link bus (`A`–`H`).
 - **`Target` (`Stereo` / `Mid` / `Side`):** Confines spectral carving exclusively to the stereo image, center `Mid` channel (protecting stereo width), or `Side` channels (keeping center punch intact).
 - **Spectral & Key Controls:** `Amount` (`0–100%`, up to `-18 dB` band cut), `Selectivity` (`0%` broad `Q = 1.4` to `100%` narrow `Q = 4.0`), `Low Cut` (`20–5000 Hz`) & `High Cut` (`100–20000 Hz`) boundary curtains, `Attack` (`0.5–50 ms`), `Release` (`20–600 ms`), `Key Trim` (`±24 dB`), `Link` (`0–100%`), `SC Iron` (`18.5 kHz` LPF + `18 Hz` HPF + Permalloy core on the key), `Color` (VCA gain-cell residual), `Key Listen`, `Freeze`, `Mix`, `Delta`, and `Output`.
 
@@ -561,17 +566,122 @@ Built around matched local-negative-feedback dual-triode stages and wideband Jil
 ### WD Outboard
 
 **Sonic Character & Archetype**
-Pairing a zero-latency mastering converter and analog line-stage simulator (`2x` IIR residual oversampling below `88.2 kHz`) with a lock-free 64-slot `'WBCN' v2` Beacon key broadcaster, `WD Outboard` handles two distinct jobs in a mix setup. Print vintage magnetic converter iron, discrete ladder nonlinearity, or transparent AD soft-clipping onto stems and master buses—or run it as a bit-exact calibration bridge publishing zero-latency key audio to `WD VCA`, `WD Duress`, and `WD Berth`.
+Pairing a zero-latency mastering converter and analog line-stage simulator (`2x` oversampling below `88.2 kHz`) with a lock-free 64-slot `'WBCN' v3` Beacon key broadcaster, `WD Outboard` handles two distinct jobs in a mix setup. Print vintage magnetic converter iron, discrete ladder nonlinearity, or transparent AD soft-clipping onto stems and master buses—or run it as an uncolored calibration bridge publishing zero-latency key audio to `WD VCA`, `WD Duress`, and `WD Berth`.
 
 **Modes, Models & Controls**
 - **4 Converter & Color `Flavors`:**
-  1. **`Reference Clean`:** Bit-exact `0.00e+00` passthrough when `Input` and `Output` trims sit at `0 dB` (`Drive`, `Ceiling`, and `Mix` inactive)—acting as a pure digital calibration converter or transparent `'WBCN' v2` Beacon transmitter.
+  1. **`Reference Clean`:** Clean digital passthrough when `Input` and `Output` trims sit at `0 dB` (`Drive`, `Ceiling`, and `Mix` inactive)—acting as a pure digital calibration converter or transparent `'WBCN' v3` Beacon transmitter.
   2. **`Nickel / Iron`:** Shapes response through a gentle `42 Hz` low-end lift (`+0.45 dB`) and `14.5 kHz` air shelf (`-0.35 dB`) into coupled Jiles-Atherton hysteresis driven by `1/f` low-frequency flux and a soft `tanh` headroom knee (`0.85 * Ceiling`). Turning `Color` off reduces the stage to a clean hard ceiling clamp.
   3. **`90s R-2R`:** Models classic analog anti-aliasing warmth (`+0.30 dB @ 9.5 kHz` + `12 dB/oct` LPF), deterministic periodic MSB differential nonlinearity (`DNL`) ladder residuals, and asymmetric op-amp buffer clipping for forward midrange punch and vintage converter bite.
-  4. **`Soft-Clip AD`:** Blends `tanh` saturation into a closed-form ADAA1 piecewise-quadratic clipper (`Color` adds even-harmonic tube asymmetry), lowering ceiling slightly under heavy `WD Rack` chassis sag.
-- **`'WBCN' v2` Beacon TX & Global Controls:** `TX Enable` (publishes stereo audio onto the shared-memory `'WBCN' v2` Beacon bus with customizable publish names; stays active even when `Power` is bypassed), `TX Tap` (`Post-AD` post-nonlinear converter output vs. `Pre-FX` raw pre-input feed), `Input` (`±18 dB`), `Drive` (`0–100%`), `Ceiling` (`-6` to `0 dBFS`), `Mix` (`0–100%`), `Output` (`±18 dB`), `Color`, `Delta`, `Unit` (`1–8`), `Chassis` (`1–4`), `Supply Draw`, and `Output Guard`.
+  4. **`Soft-Clip AD`:** Blends `tanh` saturation into a closed-form antialiased piecewise-quadratic clipper (`Color` adds even-harmonic tube asymmetry), lowering ceiling slightly under heavy `WD Rack` chassis sag.
+- **`'WBCN' v3` Beacon TX & Global Controls:** `TX Enable` (publishes stereo audio onto the `'WBCN' v3` Beacon bus with customizable publish names; stays active even when `Power` is bypassed), `TX Tap` (`Post-AD` post-nonlinear converter output vs. `Pre-FX` raw pre-input feed), `Input` (`±18 dB`), `Drive` (`0–100%`), `Ceiling` (`-6` to `0 dBFS`), `Mix` (`0–100%`), `Output` (`±18 dB`), `Color`, `Delta`, `Unit` (`1–8`), `Chassis` (`1–4`), `Supply Draw`, and `Output Guard`.
 
 **Studio Use Cases**
 - **Master Bus Converter Weight & Peak Shaving:** `Soft-Clip AD` (`Ceiling -0.3` to `-1.0 dBFS`) to trim stray snare/kick overs before a mastering limiter, or `Nickel / Iron` at `25–45%` `Drive` for cohesive transformer depth.
 - **Forward Drum & Vocal Stems:** `90s R-2R` bringing snappy midrange presence and subtle converter grit to drums, synths, and vocals.
 - **Zero-Latency Cross-Track Beacon Keying:** Inserting `WD Outboard` (`Reference Clean`, `TX Enable` on) on a kick, snare, or vocal track to feed `WD VCA`, `WD Duress`, or `WD Berth` across any bus routing.
+
+---
+
+### WD Transient
+
+**Sonic Character & Archetype**
+Zero-latency, level-independent transient shaper with **Attack** and **Sustain** controls, **Speed** detector timing, sidechain **SC HPF** and **SC Tilt** filtering, optional external sidechain (**Ext SC** / Beacon), and a post-VCA **Soft Clip** stage.
+
+**Modes, Models & Controls**
+- **Three Detector `Speed` Profiles:** `Fast` (tight percussive snap), `Med` (balanced studio transient window), and `Slow` (broad bus and room shaping) — plus `SC Listen`, `Auto Gain`, and `Delta` monitoring.
+
+**Studio Use Cases**
+- Adding snare crack or kick punch without chasing a threshold, pulling back room wash on drum overheads, sculpting acoustic guitar pick attack, and tightening percussive buses across varying input levels.
+
+---
+
+### WD Dimension
+
+**Sonic Character & Archetype**
+Zero-latency four-voice stereo chorus with interlocking push-button modes, bass-preserving wet crossover, complementary companding, and wide cross-channel spatial depth that holds together in mono.
+
+**Modes, Models & Controls**
+- **Eight Interlocking Voicings:** `Off / Wire` (clean passthrough), `Mode I–IV` (progressively faster modulation rates, wider depth, and richer wet balance), `Mode I+IV` and `Mode II+III` (dual-rate interlocking blends), and `All Buttons` (dense four-voice ensemble with subtle cross-coupled feedback).
+
+**Studio Use Cases**
+- Widening mono vocals, acoustic guitars, electric pianos, and synth pads into a lush stereo halo that collapses cleanly to mono without hollow comb-filter cancellation.
+
+---
+
+### WD Airframe
+
+**Sonic Character & Archetype**
+Zero-latency parallel-band vocal and bus equalizer with five broad musical bands (**Sub 10Hz**, **40Hz**, **Low-Mid 160Hz**, **650Hz**, **2.5kHz**) paired with an open top-end **Air Shelf** (**2.5** to **40 kHz**).
+
+**Modes, Models & Controls**
+- **Top-End Air Shelf & Output Stages:** Preserves the open high-shelf curve all the way to the top of the spectrum at 44.1 and 48 kHz; switchable `Stereo`, `Mid`, or `Side` routing, `Clean`, `Op-Amp`, or `Iron` output stages, and `Auto Gain`.
+
+**Studio Use Cases**
+- Silky 20–40 kHz vocal sheen, master-bus sub-weight and top-end openness, acoustic instrument sparkle, and Side-channel stereo air widening.
+
+---
+
+### WD Sub
+
+**Sonic Character & Archetype**
+Zero-latency dual-band subharmonic synthesizer with trigger gating, low-frequency mono-maker, infrasonic tight cut, and transformer iron punch.
+
+**Modes, Models & Controls**
+- **Bands & Controls:** `Low Sub` (24–36 Hz from 48–72 Hz) and `High Sub` (36–56 Hz from 72–112 Hz) octave dividers with resonant smoothing, `Trigger Gate` (-60 to -12 dB) to keep noise out of the trigger, `Tight Cut` (18–45 Hz) infrasonic HPF, `Mono Below` (40–160Hz) centered low-end summing, `Iron Punch` LF saturation, `Dry Low` trim, and `Auto-Gain`.
+
+**Studio Use Cases**
+- Restoring missing octave weight on thin kicks and bass guitars, locking synth-bass and sub-bass fundamentals into centered mono, and tightening club low end without rumble.
+
+---
+
+### WD Reel
+
+**Sonic Character & Archetype**
+Dual-reel through-zero tape flanger and automatic double tracker (`ADT`) built around a fixed reference deck and a varispeed servo deck with interactive thumb-flange braking, fixed 1920-sample latency across all sample rates.
+
+**Modes, Models & Controls**
+- **Three Modes:** `TZF Flange` (LFO sweep crossing smoothly through exact `0.00 ms` delay), `ADT Double` (15–45 ms studio double tracking with stereo spread), and `Manual` (hands-on tape offset and thumb-brake flanging).
+- **Tape & Deck Controls:** `Invert (-)` / `Sum (+)` polarity for deep through-zero cancellations or resonant comb swells, `15 IPS` / `30 IPS` head contour, **Flux** (-6 to +9 dB) dual-deck tape saturation leaving a warm magnetic halo at the zero crossing, interactive **Thumb Brake** with flywheel overshoot, **Feedback**, **Flutter**, **Bass Cut**, **Width**, **Mix**, **Auto Gain**, and **Delta**.
+
+**Studio Use Cases**
+- Sweeping guitars, drums, vocals, and full mixes cleanly through zero with real dual-machine tape saturation, dialing in classic 15–45 ms stereo vocal doubling, and riding the thumb brake live on transitions.
+
+---
+
+### WD MasterQ
+
+**Sonic Character & Archetype**
+Zero-latency 5-band mastering equalizer and tonal reference matcher with open top-end response at 44.1 and 48 kHz, an 18 dB/oct **Low Cut**, and an elliptical **Mono Below** bass mono-maker.
+
+**Modes, Models & Controls**
+- Four mastering EQ models — **Baxandall**, **Passive Tube**, **Discrete Iron**, and **Vari-Q Master** — with **Stereo**, **Mid**, and **Side** routing, **Clean**/**Triode**/**Iron** output stages, **Auto Gain**, **Delta** monitoring, and tonal **Match** against built-in reference curves or an external sidechain track.
+
+**Studio Use Cases**
+- Final stereo bus tonal balancing, broad-shelf sheen and low-end weight, independent mid/side air and sub-bass focus, and quick tonal reference matching without surgical ringing.
+
+---
+
+### WD Deck
+
+**Sonic Character & Archetype**
+Direct-drive turntable transport and platter inertia effect built around a 12-second stereo platter buffer. At default Play with zero jog and wear, it runs as a zero-latency pass-through until transport torque, platter scrubbing, or MIDI performance keys pull the head across the buffer.
+
+**Modes, Models & Controls**
+- Five transport states (**Play**, **Brake**, **Half-Speed**, **Reverse**, **Stutter**) shaped by **Brake Time** (0.05–2.5 s) and **Start Time** (0.03–1.5 s) motor torque with smooth catch-up back to live audio, beat-synced **Stutter Division** (1/4 to 1/32), bipolar **Jog Scrub** platter control, **Vinyl Wear** (stylus saturation, HF roll-off, wobble, and dust), MIDI note triggers (C2–G2), parallel **Mix**, and **Auto-Gain**.
+
+**Studio Use Cases**
+- Automatable vinyl spin-downs on transitions and drops, rhythmic half-time chops and reverse backspins triggered from a MIDI track, tempo-locked stutter fills, and dusty crate texture.
+
+---
+
+### WD Plate
+
+**Sonic Character & Archetype**
+Studio plate reverb pairing tube driver saturation, metal-sheet reflections, and a dense stereo tail with a mechanical felt damper.
+
+**Modes, Models & Controls**
+- **Steel Sheet** (bright, crisp splash and upper-mid shimmer) and **Gold Foil** (denser, darker high-frequency damping and silky vocal sustain) plate metals; **Drive**, **Pre-Delay** (0–150 ms), **Decay** (0.4–6.0 s) coupled to the **Damper**, wet **Low Cut** and **High Cut** filters, dual-pickup **Width** (0–150%), internal **Ducking**, **Mix**, and **Auto-Gain**.
+
+**Studio Use Cases**
+- Wrapping lead vocals in lush studio sheen that stays out of the way via internal ducking, adding metallic splash to snare drums, and gluing mix buses with dense, zero-latency plate space.

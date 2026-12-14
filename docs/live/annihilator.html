@@ -15,9 +15,9 @@ mountLiveDemo({
   title: 'WD Annihilator',
   wasm: 'wd-annihilator.wasm',
   defaultStem: 0,
-  blurb: 'Three-band exact-reconstruction distortion frame compiled to WebAssembly with eight selectable nonlinear circuit topologies per band (Triode, Iron, Tape, Class A, Op-Amp, Diode, Negative Iron, and Quantum Rail), Wreck drive, Supply Voltage, Current Feed, Band Routing, and Match Bypass autogain.',
+  blurb: 'Three-band exact-reconstruction distortion frame compiled to WebAssembly with eleven selectable nonlinear circuit topologies per band (Triode, Iron, Tape, Class A, Op-Amp, Diode, Negative Iron, Quantum Rail, Pentode, Wavefolder, and BJT Fuzz), Wreck drive, Supply Voltage, Current Feed, Band Routing, and Match Bypass autogain.',
   defaults: { [P.power]: 1, [P.cLo]: 6, [P.cMi]: 0, [P.cHi]: 4, [P.dLo]: 0.55, [P.dMi]: 0.55, [P.dHi]: 0.45, [P.xLo]: 220, [P.xHi]: 2600, [P.punish]: 0.25, [P.rail]: 0.5, [P.starve]: 0.5, [P.tone]: 0, [P.route]: 0, [P.input]: 0, [P.mix]: 100, [P.output]: 0, [P.color]: 1, [P.ag]: 1, [P.cal]: 1, [P.unit]: 1, [P.denorm]: 1 },
-  modes: { param: P.cMi, labels: ['Triode', 'Iron', 'Tape', 'Class A', 'Op-Amp', 'Diode', 'Neg Iron', 'Q-Rail'] },
+  modes: { param: P.cMi, labels: ['Triode', 'Iron', 'Tape', 'Class A', 'Op-Amp', 'Diode', 'Neg Iron', 'Q-Rail', 'Pentode', 'Wavefold', 'BJT Fuzz'] },
   knobs: [
     { id: P.dLo,    name: 'Lo Drive',  min: 0,   max: 1,   def: 0.55, fmt: v => (v * 100).toFixed(0) + ' %' },
     { id: P.dMi,    name: 'Mid Drive', min: 0,   max: 1,   def: 0.55, fmt: v => (v * 100).toFixed(0) + ' %' },
