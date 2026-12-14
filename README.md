@@ -1,9 +1,11 @@
-# Werewolf Dynamics — Analog Collection (v0.9.2)
+# Werewolf Dynamics — Analog Collection (v0.9.3)
 ![Downloads](https://img.shields.io/github/downloads/xBombjackx/werewolf-dynamics-releases/total)
 
-Analog gear, simulated from the circuit up. Thirty free audio plugins (**22 Core + 8 Preview Mode**) built as live circuit solvers — VST3, CLAP, and AU for Windows, macOS, and Linux Beta.
+Analog gear, simulated from the circuit up. Thirty-eight free audio plugins (**22 Core + 16 Preview Mode**) built as live circuit solvers with native JUCE 8 vector UIs — VST3 and CLAP for Windows and Linux x86_64 Beta, plus macOS Universal (v0.9.2 macOS remains available while v0.9.3 macOS builds follow).
 
 Most "analog modeled" plugins take a static measurement and fit waveshapers over it. These solve the circuit while your audio runs through it: tube bias shifts under load, transformer cores saturate from magnetic flux (so lows saturate before highs), and optical cells remember program history. If a meter moves or a transfer curve bends on screen, the running circuit caused it.
+
+In **v0.9.3**, we switched off WebView to native vector UIs across all 38 plugins (so Linux no longer needs `WebKit2GTK`), added 8 new Preview modules, and published the illustrated **[Studio & Console Workflow Guide (PDF)](https://xbombjackx.github.io/werewolf-dynamics-releases/WerewolfDynamics-Studio-Guide.pdf)**. Linux testing has only been done on a couple of distros so far, so beta testing feedback on your distro and DAW is very welcome.
 
 Grab the latest installers and bundles from the **[Itch.io release page](https://xbombjackx.itch.io/analog-collection)** or **[GitHub Releases](https://github.com/xBombjackx/werewolf-dynamics-releases/releases)**.
 
@@ -12,7 +14,7 @@ Grab the latest installers and bundles from the **[Itch.io release page](https:/
 Run real C++ plugin engines directly inside your browser using WebAssembly (no uploads, local file drop supported):
 
 - **[WD Opto — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/opto.html)** — optical cell chemistry + tube/transformer stage (`Match` autogain)
-- **[WD Mu — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/mu.html)** — 6386 variable-mu compressor with bias, 6 time constants & `Auto` autogain
+- **[WD Mu — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/mu.html)** — remote-cutoff dual-triode variable-mu compressor with bias, 6 time constants & `Auto` autogain
 - **[WD 1B — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/1b.html)** — all-tube optical compressor (`12 dB` soft knee, Fixed / Fix-Man / Manual timing)
 - **[WD T-Bar — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/tbar.html)** — mastering variable-mu compressor (`~0.035%` THD, `0–1 ms` lookahead)
 - **[WD FET — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/fet.html)** — microsecond JFET limiter + All-Buttons ratio network
@@ -43,7 +45,7 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 
 <img src="assets/wd-opto-front.png" width="340" alt="WD Opto faceplate">
 
-**WD Mu** — variable-mu compressor built around a simulated 6386 push-pull stage, six time constants, front-panel bias control, and rear-panel mismatched tube trims.
+**WD Mu** — variable-mu compressor built around a simulated remote-cutoff dual-triode push-pull stage, six time constants, front-panel bias control, and rear-panel mismatched tube trims.
 
 <img src="assets/wd-mu-front.png" width="340" alt="WD Mu faceplate">
 
@@ -123,9 +125,9 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 
 <img src="assets/wd-delta-send-front.png" width="220" alt="WD Delta Send faceplate"> <img src="assets/wd-delta-return-front.png" width="220" alt="WD Delta Return faceplate">
 
-## Preview Mode (8 Plugins — 4 New in v0.9.1)
+## Preview Mode (16 Plugins — 8 New in v0.9.3)
 
-Included in all v0.9.2 bundles for everyday mixing while visual polish and edge behaviors continue toward v1.0:
+Included in all v0.9.3 bundles for everyday mixing while visual polish and edge behaviors continue toward v1.0:
 
 **WD Horse Girl** — linked two-channel spectral sculptor operating across `LO / HI`, `MID / SIDE`, or `LEFT / RIGHT` axes with live energy blobs and zone listener telemetry.
 
@@ -159,18 +161,50 @@ Included in all v0.9.2 bundles for everyday mixing while visual polish and edge 
 
 <img src="assets/wd-outboard-front.png" width="600" alt="WD Outboard faceplate">
 
+**WD Transient** — dual-band analog transient shaper with fast/slow attack and sustain shaping plus transformer saturation.
+
+<img src="assets/wd-transient-front.png" width="600" alt="WD Transient faceplate">
+
+**WD Dimension** — four-button stereo chorus with bucket-brigade delay lines, stereo cross-blend, and mono-safe low end.
+
+<img src="assets/wd-dimension-front.png" width="600" alt="WD Dimension faceplate">
+
+**WD Airframe** — parallel high-frequency air and presence EQ with selectable air bands, sub band, and harmonic sheen.
+
+<img src="assets/wd-airframe-front.png" width="600" alt="WD Airframe faceplate">
+
+**WD Sub** — analog subharmonic generator adding octave-down weight across two crossover bands with transformer drive.
+
+<img src="assets/wd-sub-front.png" width="600" alt="WD Sub faceplate">
+
+**WD Reel** — dual-deck tape flanger and automatic double-tracker with through-zero sweep, manual varispeed, and tape saturation.
+
+<img src="assets/wd-reel-front.png" width="600" alt="WD Reel faceplate">
+
+**WD MasterQ** — mastering EQ with clean and analog circuit curves, Mid/Side shaping, dynamic bands, and tonal reference matching.
+
+<img src="assets/wd-masterq-front.png" width="600" alt="WD MasterQ faceplate">
+
+**WD Deck** — turntable transport effect with vinyl stop/start brake curves, motor flutter, cartridge color, and surface noise.
+
+<img src="assets/wd-deck-front.png" width="600" alt="WD Deck faceplate">
+
+**WD Plate** — steel plate reverb with variable damper pad, pre-delay, stereo width, and tube drive.
+
+<img src="assets/wd-plate-front.png" width="600" alt="WD Plate faceplate">
+
 ## Requirements & Install
 
-- **Windows 10 / 11 (64-bit VST3 + CLAP):** Run `WerewolfDynamics-v0.9.2-Windows-Installer.exe`, or copy `.vst3` bundles into `C:\Program Files\Common Files\VST3` and `.clap` files into `C:\Program Files\Common Files\CLAP`.
-- **macOS 10.15+ (Universal VST3 + AU):** Copy `.vst3` into `/Library/Audio/Plug-Ins/VST3` and `.component` into `/Library/Audio/Plug-Ins/Components`, then run the single `xattr` quarantine command inside `INSTALL.txt` (these builds are not notarized yet).
-- **Linux x86_64 (Beta, VST3 + CLAP):** Requires glibc 2.35+ and WebKitGTK 4.1 (`sudo apt install libwebkit2gtk-4.1-0`). Extract into `~/.vst3` and `~/.clap`.
+- **Windows 10 / 11 (64-bit VST3 + CLAP):** Run `WerewolfDynamics-v0.9.3-Windows-Installer.exe`, or copy `.vst3` bundles into `C:\Program Files\Common Files\VST3` and `.clap` files into `C:\Program Files\Common Files\CLAP`.
+- **macOS 10.15+ (Universal VST3 + AU):** Copy `.vst3` into `/Library/Audio/Plug-Ins/VST3` and `.component` into `/Library/Audio/Plug-Ins/Components`, then run the single `xattr` quarantine command inside `INSTALL.txt` (these builds are not notarized yet; v0.9.2 macOS remains available while v0.9.3 macOS builds follow).
+- **Linux x86_64 (Beta, VST3 + CLAP):** Requires glibc 2.35+ and X11 (`WebKit2GTK` is no longer required). Extract `WerewolfDynamics-v0.9.3-Linux-x86_64-VST3-CLAP.tar.gz` into `~/.vst3` and `~/.clap`. Linux testing has only been done on a couple of distros so far — beta feedback on your distro or DAW is very welcome.
 
 ## Host Notes
 
-- **Latency & PDC behavior:** 29 of 30 plugins hold constant latency across all parameter moves during playback so DAW plugin delay compensation never drops out. Only `WD Delta Return` updates reported delay (on the message thread) when toggling `LOOK` (`0` vs. `850 ms` lookahead). In Bitwig, `WD Delta Return` is best used in VST3 format while toggling `LOOK`; `WD Pre` and `WD Damper` set sample-rate latency strictly at `prepareToPlay` and hold constant during playback.
+- **Latency & PDC behavior:** 37 of 38 plugins hold constant latency across all parameter moves during playback so DAW plugin delay compensation never drops out. Only `WD Delta Return` updates reported delay (on the message thread) when toggling `LOOK` (`0` vs. `850 ms` lookahead). In Bitwig, `WD Delta Return` is best used in VST3 format while toggling `LOOK`; `WD Pre` and `WD Damper` set sample-rate latency strictly at `prepareToPlay` and hold constant during playback.
 - **Settings-based Auto autogain:** Compressors, `WD Pre`, and `WD Annihilator` evaluate deterministic settings-based makeup/compensation from reference levels — no pumping on sustained notes or silence.
-- **Direct keyboard entry:** Double-click (or single-click on readout) any parameter readout to type an exact numerical value (`k`, `kHz`, `Hz`, `dB`, `ms`, `s`, `%`), plus Light/Dark faceplate modes across all 30 plugins.
-- **Guides & verification:** See [docs/RACK_GUIDE.md](docs/RACK_GUIDE.md), [docs/PLUGIN_CHARACTER_GUIDE.md](docs/PLUGIN_CHARACTER_GUIDE.md), and [docs/ACCURACY.md](docs/ACCURACY.md).
+- **Direct keyboard entry:** Double-click (or single-click on readout) any parameter readout to type an exact numerical value (`k`, `kHz`, `Hz`, `dB`, `ms`, `s`, `%`), plus Light/Dark faceplate modes across all 38 plugins.
+- **Guides & verification:** See the illustrated [Studio & Console Workflow Guide (PDF)](docs/WerewolfDynamics-Studio-Guide.pdf), [docs/CONSOLE_WORKFLOW_GUIDE.md](docs/CONSOLE_WORKFLOW_GUIDE.md), [docs/RACK_GUIDE.md](docs/RACK_GUIDE.md), [docs/PLUGIN_CHARACTER_GUIDE.md](docs/PLUGIN_CHARACTER_GUIDE.md), and [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Bugs & License
 
