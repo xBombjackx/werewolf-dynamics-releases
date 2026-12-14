@@ -30,10 +30,10 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 - **[WD AX — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/ax.html)** — phase-aligned harmonic exciter + dynamic sub-bass `Girth`
 - **[WD 361 — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/361.html)** — four-band upward compander encoder & decode processor
 - **[WD Span — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/span.html)** — transformer difference-channel stereo widener with bit-exact mono fold
-- **[WD Summer Channel — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/sumch.html)** — zero-latency five-console channel strip with deterministic drift
+- **[WD Summer Channel — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/sumch.html)** — zero-latency five-console channel strip with per-track tolerance variation
 - **[WD Summer — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/summer.html)** — summing bus amp modeling shared desk density & transformer saturation
-- **[WD Annihilator — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/annihilator.html)** — three-band saturation lab (`Triode`, `Diode`, `Negative Iron`, `Tape`, `Wreck`, `Quantum Rail`) with `Match Bypass` autogain & calibrated `TAPE` drive
-- **[WD Damper — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/damper.html)** — prominence-aware dynamic resonance suppressor
+- **[WD Annihilator — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/annihilator.html)** — three-band saturation lab across eleven drive circuits (Triode, Diode, Iron, Tape, Pentode, Wavefolder, BJT Fuzz, and more) with `Match Bypass` autogain
+- **[WD Damper — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/damper.html)** — dynamic resonance suppressor that cuts narrow whistles while keeping vocal body intact
 - **[WD Outboard — Live](https://xbombjackx.github.io/werewolf-dynamics-releases/live/outboard.html)** — mastering converter simulator (`Reference Clean`, `Nickel/Iron`, `90s R-2R`, `Soft-Clip AD`)
 - **[17 Sample-Locked A/B Audio Demos](https://xbombjackx.github.io/werewolf-dynamics-releases/demos/)** ([full website tour](https://xbombjackx.github.io/werewolf-dynamics-releases/)) — switch circuits mid-phrase with a 12 ms crossfade, loudness-matched.
 
@@ -93,7 +93,7 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 
 <img src="assets/wd-strip-front.png" width="820" alt="WD Strip faceplate">
 
-**WD Summer Channel** — zero-latency per-track desk channel with five selectable console topologies, deterministic component spread, and loudness-neutral overdrive.
+**WD Summer Channel** — zero-latency per-track desk channel with five selectable console voicings, per-track component variation, and loudness-neutral overdrive.
 
 <img src="assets/wd-sumch-front.png" width="340" alt="WD Summer Channel faceplate">
 
@@ -129,35 +129,35 @@ Run real C++ plugin engines directly inside your browser using WebAssembly (no u
 
 Included in all v0.9.3 bundles for everyday mixing while visual polish and edge behaviors continue toward v1.0:
 
-**WD Horse Girl** — linked two-channel spectral sculptor operating across `LO / HI`, `MID / SIDE`, or `LEFT / RIGHT` axes with live energy blobs and zone listener telemetry.
+**WD Horse Girl** — linked two-channel collision controller operating across `LO / HI`, `MID / SIDE`, or `LEFT / RIGHT` axes with live energy meters.
 
 <img src="assets/wd-horsegirl-front.png" width="620" alt="WD Horse Girl faceplate">
 
-**WD Damper** — adaptive resonance suppressor separating sharp narrow ringing lines from wide intentional vocal and mix weight across 64 smoothed bands or minimum-phase FFT.
+**WD Damper** — resonance suppressor that separates narrow ringing whistles from wide intentional vocal and mix weight.
 
 <img src="assets/wd-damper-front.png" width="620" alt="WD Damper faceplate">
 
-**WD Annihilator** — three-band saturation lab running independent analog and synthetic circuits (`Triode`, `Iron`, `Tape`, `Class A`, `Op-Amp`, `Diode`, `Negative Iron`, `Quantum Rail`) on one shared sagging power rail, now with `Match` autogain and calibrated `TAPE` drive taper.
+**WD Annihilator** — three-band saturation box running eleven independent drive circuits (`Triode`, `Iron`, `Tape`, `Class A`, `Op-Amp`, `Diode`, `Pentode`, `Wavefolder`, `BJT Fuzz`, and more) on one shared sagging power rail, with `Match` autogain.
 
 <img src="assets/wd-annihilator-front.png" width="600" alt="WD Annihilator faceplate">
 
-**WD VU** — calibrated ballistic analog VU and PPM peak meter bridge with selectable studio headroom reference points.
+**WD VU** — calibrated analog VU and peak meter bridge with selectable studio headroom reference points.
 
 <img src="assets/wd-vu-front.png" width="280" alt="WD VU faceplate">
 
-**WD 1B** — all-tube optical compressor built around a 12 dB soft-knee LED/LDR divider, push-pull twin-triode gain stage, wideband transformer, and switchable Fixed / Fix-Man / Manual timing.
+**WD 1B** — all-tube optical compressor built around a 12 dB soft-knee LED/LDR cell, push-pull twin-triode gain stage, wideband transformer, and switchable Fixed / Fix-Man / Manual timing.
 
 <img src="assets/wd-1b-front.png" width="600" alt="WD 1B faceplate">
 
-**WD T-Bar** — mastering variable-mu compressor using matched local-negative-feedback dual triodes (~0.035% nominal THD), stepped 1.5:1–10:1 ratios, 0–1 ms lookahead inside a fixed 192-sample window, and Mid-Side routing.
+**WD T-Bar** — mastering vari-mu tube compressor with low distortion (~0.035% THD), stepped 1.5:1–10:1 ratios, 0–1 ms lookahead inside a fixed 192-sample window, and Mid-Side routing.
 
 <img src="assets/wd-tbar-front.png" width="600" alt="WD T-Bar faceplate">
 
-**WD Berth** — zero-latency, FFT-free 24-band dynamic spectral spacer carving space via DAW external sidechain, eight shared buses (`Bus A–H`), or `WD Outboard` Beacon feeds.
+**WD Berth** — zero-latency 24-band dynamic spacer that ducks clashing frequencies via DAW external sidechain, eight shared buses (`Bus A–H`), or `WD Outboard` Beacon feeds without FFT smear.
 
 <img src="assets/wd-berth-front.png" width="600" alt="WD Berth faceplate">
 
-**WD Outboard** — zero-latency mastering converter and analog line-stage simulator (`Reference Clean`, `Nickel/Iron`, `90s R-2R`, `Soft-Clip AD`) paired with lock-free Beacon sidechain broadcasting.
+**WD Outboard** — zero-latency mastering converter and analog line-stage simulator (`Reference Clean`, `Nickel/Iron`, `90s R-2R`, `Soft-Clip AD`) paired with a built-in Beacon sidechain send.
 
 <img src="assets/wd-outboard-front.png" width="600" alt="WD Outboard faceplate">
 
@@ -202,7 +202,7 @@ Included in all v0.9.3 bundles for everyday mixing while visual polish and edge 
 ## Host Notes
 
 - **Latency & PDC behavior:** 37 of 38 plugins hold constant latency across all parameter moves during playback so DAW plugin delay compensation never drops out. Only `WD Delta Return` updates reported delay (on the message thread) when toggling `LOOK` (`0` vs. `850 ms` lookahead). In Bitwig, `WD Delta Return` is best used in VST3 format while toggling `LOOK`; `WD Pre` and `WD Damper` set sample-rate latency strictly at `prepareToPlay` and hold constant during playback.
-- **Settings-based Auto autogain:** Compressors, `WD Pre`, and `WD Annihilator` evaluate deterministic settings-based makeup/compensation from reference levels — no pumping on sustained notes or silence.
+- **Settings-based Auto autogain:** Compressors, `WD Pre`, and `WD Annihilator` calculate makeup gain from your knob positions instead of riding live level, so sustained notes and silence stay steady.
 - **Direct keyboard entry:** Double-click (or single-click on readout) any parameter readout to type an exact numerical value (`k`, `kHz`, `Hz`, `dB`, `ms`, `s`, `%`), plus Light/Dark faceplate modes across all 38 plugins.
 - **Guides & verification:** See the illustrated [Studio & Console Workflow Guide (PDF)](docs/WerewolfDynamics-Studio-Guide.pdf), [docs/CONSOLE_WORKFLOW_GUIDE.md](docs/CONSOLE_WORKFLOW_GUIDE.md), [docs/RACK_GUIDE.md](docs/RACK_GUIDE.md), [docs/PLUGIN_CHARACTER_GUIDE.md](docs/PLUGIN_CHARACTER_GUIDE.md), and [docs/ACCURACY.md](docs/ACCURACY.md).
 
