@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Werewolf Dynamics — 40 Free Circuit-Solved Analog Plugins</title>
-<meta name="description" content="Forty free circuit-solved analog plugins (40 Core, 0 Preview) with native vector UIs, WD Rack 2.0 8-slot chainer, 22 live WebAssembly browser demos, 17 A/B demos, and an illustrated Studio Guide PDF. VST3, AU, and CLAP for Windows, macOS Universal, and Linux x86_64 (Beta).">
+<title>Werewolf Dynamics — 40 Free Analog Plugins</title>
+<meta name="description" content="Forty free circuit-modeled analog plugins with native vector UIs, WD Rack 2.0 8-slot chainer, 22 live WebAssembly browser demos, 17 A/B demos, and an illustrated Studio Guide PDF. VST3, AU, and CLAP for Windows, macOS Universal, and Linux x86_64 (Beta).">
 <style>
   :root {
     --room: #0B0C0E; --panel: #17181B; --chassis: #121316; --well: #101114;
@@ -120,7 +120,7 @@
 <header class="hero">
   <div class="mark">WEREWOLF <span>DYNAMICS</span></div>
   <div class="sub">v1.0.0-beta &middot; Analog gear, simulated from the circuit up</div>
-  <p class="tag">Forty free Core audio plugins (0 Preview) with native vector UIs<br>
+  <p class="tag">Forty free analog plugins with native vector UIs<br>
      that solve the actual circuit while your audio runs through it.</p>
   <div class="cta">
     <a class="btn primary" href="https://xbombjackx.itch.io/analog-collection">Download v1.0.0-beta &mdash; free</a>
@@ -134,98 +134,99 @@
 <div class="wrap">
 
 <section>
-  <p class="lead">Werewolf Dynamics plugins solve the underlying analog circuit
-  while your audio runs through it. Tube bias shifts when you lean on a rail,
-  transformer cores saturate from magnetic flux so low end warms up before highs,
-  and optical cells hold onto program memory across phrases. Every meter and
-  transfer curve reads straight from the running circuit.</p>
-  <p class="dim">Flip any module to the rear service panel to adjust supply
-  sag, bias trim, calibration drive, <strong>Pair Drift</strong>, <strong>Unit 1&ndash;8</strong>
-  serial selection, or, on 35 hardware-modeled plugins, the <strong>LIFE</strong> hardware
-  movement switch (<code>ON</code> adds subtle natural movement so repeated passes never
-  render identically; <code>OFF</code> locks renders sample-for-sample for null tests and
-  stem bounces).</p>
+  <p class="lead">The hardware-modeled plugins solve the analog circuit while
+  your audio runs through them. Tube bias shifts when you lean on the input,
+  transformer cores saturate from low-frequency magnetic flux before the highs
+  break up, and optical cells remember the last phrase. The meters and transfer
+  curves read directly from the running circuit.</p>
+  <p class="dim">Flip a module around to its rear service panel for circuit
+  notes and internal trims &mdash; depending on the circuit, supply sag, bias,
+  calibration drive, <strong>Pair Drift</strong>, <strong>Unit 1&ndash;8</strong>
+  serials, or, on 35 hardware-modeled plugins, the <strong>LIFE</strong> switch
+  (<code>ON</code> adds subtle natural movement so repeated passes and stacked
+  tracks don't render the exact same way twice; <code>OFF</code> locks renders
+  sample-for-sample for null tests and stem bounces).</p>
 </section>
 
 <section id="live-wasm">
-  <h2>Run 22 Plugins Live in Your Browser (WebAssembly)</h2>
-  <p class="dim" style="margin:0">Zero uploads, zero installs. Every WebAssembly engine below is compiled straight from the native C++ DSP headers and processes built-in stems or your own dropped WAV/MP3 files right inside your browser.</p>
+  <h2>Try 22 Plugins Live in Your Browser (WebAssembly)</h2>
+  <p class="dim" style="margin:0">No uploads, no install. Every browser plugin below is compiled from the C++ DSP headers and runs on the built-in stems or any WAV/MP3 you drop in.</p>
   <div class="live-grid">
     <a class="live-card" href="live/opto.html"><span class="name">WD Opto</span><span class="desc">Optical cell + tube output stage with Match autogain.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/mu.html"><span class="name">WD Mu</span><span class="desc">Remote-cutoff dual-triode variable-mu compressor with bias, 6 time constants &amp; Auto autogain.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/mu.html"><span class="name">WD Mu</span><span class="desc">Tube variable-mu compressor with front Bias, 6 time constants &amp; Auto autogain.</span><span class="go">Launch live &rarr;</span></a>
     <a class="live-card" href="live/1b.html"><span class="name">WD 1B</span><span class="desc">All-tube optical compressor with 12 dB soft knee &amp; Fixed/Man timing.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/tbar.html"><span class="name">WD T-Bar</span><span class="desc">Mastering variable-mu compressor (~0.035% THD, 0&ndash;1 ms lookahead).</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/fet.html"><span class="name">WD FET</span><span class="desc">Microsecond JFET limiter with four laws &amp; All-Buttons ratio.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/tbar.html"><span class="name">WD T-Bar</span><span class="desc">Low-distortion mastering variable-mu (~0.035% THD, 0&ndash;1 ms lookahead).</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/fet.html"><span class="name">WD FET</span><span class="desc">Fast JFET limiter with four circuit laws &amp; All-Buttons ratio.</span><span class="go">Launch live &rarr;</span></a>
     <a class="live-card" href="live/vca.html"><span class="name">WD VCA</span><span class="desc">Stereo VCA bus compressor: Console Bus, RMS Punch &amp; Tilt Bus.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/duress.html"><span class="name">WD Duress</span><span class="desc">Eight compression curve families, British Mode, residual drive.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/duress.html"><span class="name">WD Duress</span><span class="desc">Eight ratio curves, British Mode, and harmonic drive.</span><span class="go">Launch live &rarr;</span></a>
     <a class="live-card" href="live/tec.html"><span class="name">WD Tec</span><span class="desc">Passive program &amp; midrange tube EQ with saturating inductors.</span><span class="go">Launch live &rarr;</span></a>
     <a class="live-card" href="live/xq.html"><span class="name">WD XQ</span><span class="desc">Five console &amp; inductor EQ circuits with dynamic bands &amp; line drive.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/pre.html"><span class="name">WD Pre</span><span class="desc">Seven preamp topologies behind one stepped input stage.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/tape.html"><span class="name">WD Tape</span><span class="desc">Magnetic hysteresis record/reproduce machine (3.75&ndash;30 ips).</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/echo.html"><span class="name">WD Echo</span><span class="desc">Motor-driven magnetic tape loop with 3 heads &amp; spring tank.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/brigade.html"><span class="name">WD Brigade</span><span class="desc">Bucket-brigade delay where time drives clock rate &amp; analog filters.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/spring.html"><span class="name">WD Spring</span><span class="desc">Dispersive steel spring tank with nonlinear chirp &amp; drive.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/ax.html"><span class="name">WD AX</span><span class="desc">Phase-aligned harmonic exciter + dynamic sub-bass Girth.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/361.html"><span class="name">WD 361</span><span class="desc">Single-ended 4-band upward compander encoder &amp; decode processor.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/span.html"><span class="name">WD Span</span><span class="desc">Difference-channel transformer stereo widener with exact mono sum.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/sumch.html"><span class="name">WD Summer Channel</span><span class="desc">Zero-latency five-console track channel with per-track tolerance variation.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/summer.html"><span class="name">WD Summer</span><span class="desc">Five-console summing bus modeling bus density &amp; transformer drive.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/annihilator.html"><span class="name">WD Annihilator</span><span class="desc">Three-band saturation box across eleven drive circuits with Match Bypass autogain.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/damper.html"><span class="name">WD Damper</span><span class="desc">Dynamic resonance suppressor that cuts narrow whistles while keeping vocal body.</span><span class="go">Launch live &rarr;</span></a>
-    <a class="live-card" href="live/outboard.html"><span class="name">WD Outboard</span><span class="desc">Mastering AD converter &amp; line-stage simulator across four laws.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/pre.html"><span class="name">WD Pre</span><span class="desc">Seven preamp circuits behind one stepped gain stage.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/tape.html"><span class="name">WD Tape</span><span class="desc">Tape machine from 3.75 to 30 ips with magnetic hysteresis.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/echo.html"><span class="name">WD Echo</span><span class="desc">Motor-driven tape loop delay with 3 heads &amp; spring tank.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/brigade.html"><span class="name">WD Brigade</span><span class="desc">Bucket-brigade delay where time sets clock rate &amp; darkens repeats.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/spring.html"><span class="name">WD Spring</span><span class="desc">Steel spring tank with natural chirp &amp; coil drive.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/ax.html"><span class="name">WD AX</span><span class="desc">Harmonic exciter + dynamic sub-bass Girth.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/361.html"><span class="name">WD 361</span><span class="desc">Four-band upward compander encoder &amp; decoder.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/span.html"><span class="name">WD Span</span><span class="desc">Side-channel transformer stereo widener with exact mono sum.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/sumch.html"><span class="name">WD Summer Channel</span><span class="desc">Zero-latency five-console track channel with per-track drift.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/summer.html"><span class="name">WD Summer</span><span class="desc">Five-console summing bus with shared sag &amp; transformer drive.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/annihilator.html"><span class="name">WD Annihilator</span><span class="desc">Three-band saturator with eleven drive circuits &amp; Match Bypass.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/damper.html"><span class="name">WD Damper</span><span class="desc">Resonance suppressor that pulls down narrow whistles cleanly.</span><span class="go">Launch live &rarr;</span></a>
+    <a class="live-card" href="live/outboard.html"><span class="name">WD Outboard</span><span class="desc">Mastering AD converter &amp; line-stage simulator with four modes.</span><span class="go">Launch live &rarr;</span></a>
   </div>
   <div class="demo-strip">
     <div class="t">
       <h3>17 Sample-Locked A/B Circuit Demos</h3>
-      <p class="dim" style="margin:0">One mechanism per demo — switch circuits mid-phrase with a 12&nbsp;ms sample-locked crossfade and loudness-matched levels, including new comparisons for WD Brigade, WD 361, and WD Annihilator.</p>
+      <p class="dim" style="margin:0">One circuit behavior per demo. Switch variants mid-phrase with a 12&nbsp;ms crossfade and matched levels, including WD Brigade, WD 361, and WD Annihilator.</p>
     </div>
     <a class="btn primary" href="demos/">&#9654; Open 17 A/B Demos</a>
   </div>
 </section>
 
 <section>
-  <h2>Core Lineup (40 Plugins &middot; 0 Preview)</h2>
-  <p class="dim" style="margin-top:-6px">Every module has graduated to Core in v1.0.0-beta. Click any faceplate for controls and circuit notes.</p>
+  <h2>The 40 Plugins</h2>
+  <p class="dim" style="margin-top:-6px">Click any faceplate for controls and circuit notes.</p>
   <div class="grid">
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-opto-front.png" alt="WD OPTO" data-mod="wd-opto"><h3>WD OPTO</h3><span class="type">Compressor &middot; optical tube</span><p>Photocell leveling amplifier with program-dependent optical cell memory, tube WD-2A and solid-state WD-3A voicings.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-mu-front.png" alt="WD MU" data-mod="wd-mu"><h3>WD MU</h3><span class="type">Compressor &middot; variable-mu</span><p>Simulated remote-cutoff dual-triode push-pull variable-mu tube stage with six time constants and rear-panel tube mismatch trims.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-fet-front.png" alt="WD FET" data-mod="wd-fet"><h3>WD FET</h3><span class="type">Compressor &middot; FET</span><p>Four FET limiting laws in one box with microsecond attack and coupled All-Buttons ratio network.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vca-front.png" alt="WD VCA" data-mod="wd-vca"><h3>WD VCA</h3><span class="type">Compressor &middot; VCA bus</span><p>Stereo VCA gain cell offering precision console glue, RMS punch, and American discrete tilt detection.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-duress-front.png" alt="WD DURESS" data-mod="wd-duress"><h3>WD DURESS</h3><span class="type">Compressor &middot; curve family</span><p>Eight distinct compression curves from 1:1 warm color to brickwall Nuke, plus British Mode override.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-clamp-front.png" alt="WD CLAMP" data-mod="wd-clamp"><h3>WD CLAMP</h3><span class="type">Compressor rack &middot; three slots</span><p>Three reorderable compressor slots (Opto, Mu, FET, VCA) sharing one power supply, with -10 / -20 dB input pad.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tec-front.png" alt="WD TEC" data-mod="wd-tec"><h3>WD TEC</h3><span class="type">Equalizer &middot; passive tube</span><p>Passive program low/high shelf and midrange dip/peak sections through live tube makeup and inductor cores.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-xq-front.png" alt="WD XQ" data-mod="wd-xq"><h3>WD XQ</h3><span class="type">Equalizer &middot; parametric, five circuits</span><p>Five selectable analog and digital EQ topologies with per-band dynamic EQ and input transformer saturation.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-pre-front.png" alt="WD PRE" data-mod="wd-pre"><h3>WD PRE</h3><span class="type">Preamp &middot; seven circuits</span><p>Seven preamp topologies (clean precision through Class A 73, op-amp 12, tube 76, porta deck, clean E, tube tone).</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tape-front.png" alt="WD TAPE" data-mod="wd-tape"><h3>WD TAPE</h3><span class="type">Tape machine</span><p>Complete record head, bias oscillator, magnetic hysteresis, head bump, gap loss, and reproduce stage.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-ax-front.png" alt="WD AX" data-mod="wd-ax"><h3>WD AX</h3><span class="type">Exciter</span><p>Synthesizes phase-aligned upper harmonics for clarity plus decay-focused low-end weight without EQ buildup.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-361-front.png" alt="WD 361" data-mod="wd-361"><h3>WD 361</h3><span class="type">Compander &middot; encode processor</span><p>Single-ended four-band upward compander encoder for classic open-ended vocal sparkle and whisper density.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-strip-front.png" alt="WD STRIP" data-mod="wd-strip"><h3>WD STRIP</h3><span class="type">Channel strip</span><p>Standalone desk strip uniting 7 preamps, console EQ filters, compressor models, gate, tilt, and shared rail.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-sumch-front.png" alt="WD SUMMER CHANNEL" data-mod="wd-sumch"><h3>WD SUMMER CHANNEL</h3><span class="type">Console channel</span><p>Zero-latency per-track desk channel with five selectable console voicings and per-track unit variation.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-summer-front.png" alt="WD SUMMER" data-mod="wd-summer"><h3>WD SUMMER</h3><span class="type">Console bus &middot; summing</span><p>Summing bus partner whose active channel load and power supply sag shift glue across five console desks.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-rack-front.png" alt="WD RACK" data-mod="wd-rack"><h3>WD RACK</h3><span class="type">8-Slot Chainer &middot; 500-series rack</span><p>8-slot in-process 500-series chainer with shared power rail, neighbor bleed, two-way Macro 1&ndash;8 links, and optional rear External Frame 1&ndash;4.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-echo-front.png" alt="WD ECHO" data-mod="wd-echo"><h3>WD ECHO</h3><span class="type">Delay &middot; tape loop echo</span><p>Motor-driven continuous tape loop with three repro heads, physical splice, spring tank, and time arrow.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-brigade-front.png" alt="WD BRIGADE" data-mod="wd-brigade"><h3>WD BRIGADE</h3><span class="type">Delay &middot; bucket brigade</span><p>Analog BBD delay where delay time sets clock rate and closes anti-alias filters naturally into dark repeats.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-spring-front.png" alt="WD SPRING" data-mod="wd-spring"><h3>WD SPRING</h3><span class="type">Reverb &middot; spring tank</span><p>Dispersive steel spring tank where highs outrun lows to produce genuine nonlinear chirp and mechanical drip.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-span-front.png" alt="WD SPAN" data-mod="wd-span"><h3>WD SPAN</h3><span class="type">Stereo widener &middot; transformer</span><p>Difference-channel magnetic core widener: stereo lows fold back toward center cleanly with bit-exact mono sum.</p></div>
-    <div class="card"><div class="imgs"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-delta-send-front.png" alt="WD DELTA SEND / RETURN" data-mod="wd-delta"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-delta-return-front.png" alt="WD DELTA SEND / RETURN" data-mod="wd-delta"></div><h3>WD DELTA SEND / RETURN</h3><span class="type">Monitoring utility &middot; chain difference</span><p>Auto-aligned loudness-matched delta audition and clickless chain bypass across any third-party or WD chain.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-horsegirl-front.png" alt="WD HORSE GIRL" data-mod="wd-horsegirl"><h3>WD HORSE GIRL</h3><span class="type">Collision controller &middot; glue/separate</span><p>Upgraded cross-track frequency collision controller across LO/HI, MID/SIDE, or LEFT/RIGHT axes with live zone meters.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-damper-front.png" alt="WD DAMPER" data-mod="wd-damper"><h3>WD DAMPER</h3><span class="type">Resonance suppressor</span><p>Dynamic resonance suppressor that cuts sharp narrow whistles while leaving wide vocal and mix body intact.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-annihilator-front.png" alt="WD ANNIHILATOR" data-mod="wd-annihilator"><h3>WD ANNIHILATOR</h3><span class="type">Three-band saturator</span><p>Per-band saturation across eleven drive circuits (triode, iron, tape, Class A, op-amp, diode, pentode, wavefolder, BJT fuzz, and more) with Match Bypass autogain.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vu-front.png" alt="WD VU" data-mod="wd-vu"><h3>WD VU</h3><span class="type">Studio meter bridge</span><p>Calibrated VU and peak program meter bridge with switchable studio headroom reference levels.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-1b-front.png" alt="WD 1B" data-mod="wd-1b"><h3>WD 1B</h3><span class="type">Compressor &middot; all-tube optical</span><p>12 dB soft-knee LED/LDR optical cell feeding a push-pull twin-triode stage and wideband transformer with Fixed/Fix-Man/Manual timing.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tbar-front.png" alt="WD T-BAR" data-mod="wd-tbar"><h3>WD T-BAR</h3><span class="type">Compressor &middot; mastering vari-mu</span><p>Low-distortion mastering vari-mu tube compressor (~0.035% THD), stepped 1.5:1&ndash;10:1 ratios, 0&ndash;1 ms lookahead, and Mid-Side routing.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-berth-front.png" alt="WD BERTH" data-mod="wd-berth"><h3>WD BERTH</h3><span class="type">Dynamic spacer &middot; zero latency</span><p>Zero-latency 24-band dynamic spacer ducking clashing frequencies over DAW external sidechain, eight shared buses, or WD Outboard Beacon.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-outboard-front.png" alt="WD OUTBOARD" data-mod="wd-outboard"><h3>WD OUTBOARD</h3><span class="type">Converter &amp; Beacon broadcaster</span><p>Zero-latency mastering converter and line-stage simulator (Reference Clean, Nickel/Iron, 90s R-2R, Soft-Clip AD) with Beacon key send.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-transient-front.png" alt="WD TRANSIENT" data-mod="wd-transient"><h3>WD TRANSIENT</h3><span class="type">Transient shaper</span><p>Broadband analog transient shaper with fast/slow attack and sustain shaping plus transformer saturation.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-dimension-front.png" alt="WD DIMENSION" data-mod="wd-dimension"><h3>WD DIMENSION</h3><span class="type">Stereo chorus</span><p>Four-button analog stereo chorus with bucket-brigade delay lines, stereo cross-blend, and mono-safe low end.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-airframe-front.png" alt="WD AIRFRAME" data-mod="wd-airframe"><h3>WD AIRFRAME</h3><span class="type">Parallel air EQ</span><p>Parallel high-frequency air and presence EQ with selectable air bands, sub band, and harmonic sheen.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-opto-front.png" alt="WD OPTO" data-mod="wd-opto"><h3>WD OPTO</h3><span class="type">Compressor &middot; optical tube</span><p>Optical leveling amp with two-stage photocell memory, tube WD-2A and solid-state WD-3A voicings.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-mu-front.png" alt="WD MU" data-mod="wd-mu"><h3>WD MU</h3><span class="type">Compressor &middot; variable-mu</span><p>Tube variable-mu compressor with a push-pull triode stage, six time constants, and rear Unit 1&ndash;8 tube-pair selection.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-fet-front.png" alt="WD FET" data-mod="wd-fet"><h3>WD FET</h3><span class="type">Compressor &middot; FET</span><p>Four FET limiting laws in one box with microsecond attack and a coupled All-Buttons ratio network.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vca-front.png" alt="WD VCA" data-mod="wd-vca"><h3>WD VCA</h3><span class="type">Compressor &middot; VCA bus</span><p>Stereo VCA bus compressor with Console Bus, RMS Punch, and Tilt Bus detectors around one gain cell.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-duress-front.png" alt="WD DURESS" data-mod="wd-duress"><h3>WD DURESS</h3><span class="type">Compressor &middot; curve family</span><p>Eight compression curves from 1:1 warm color to brickwall Nuke, plus British Mode.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-clamp-front.png" alt="WD CLAMP" data-mod="wd-clamp"><h3>WD CLAMP</h3><span class="type">Compressor rack &middot; three slots</span><p>Three reorderable compressor slots (Opto, Mu, FET, VCA) on one shared power rail, with -10 / -20 dB pads.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tec-front.png" alt="WD TEC" data-mod="wd-tec"><h3>WD TEC</h3><span class="type">Equalizer &middot; passive tube</span><p>Passive program low/high shelf and midrange sections with saturating magnetic inductors and tube makeup.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-xq-front.png" alt="WD XQ" data-mod="wd-xq"><h3>WD XQ</h3><span class="type">Equalizer &middot; parametric, five circuits</span><p>Five selectable analog and digital EQ circuits with per-band dynamic EQ and transformer saturation.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-pre-front.png" alt="WD PRE" data-mod="wd-pre"><h3>WD PRE</h3><span class="type">Preamp &middot; seven circuits</span><p>Seven preamp circuits behind one gain stage (Precision, Class A 73, Op-Amp 12, Tube 76, Porta, Clean E, Tube Tone).</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tape-front.png" alt="WD TAPE" data-mod="wd-tape"><h3>WD TAPE</h3><span class="type">Tape machine</span><p>Record head, bias oscillator, magnetic hysteresis, head bump, gap loss, and reproduce stage.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-ax-front.png" alt="WD AX" data-mod="wd-ax"><h3>WD AX</h3><span class="type">Exciter</span><p>Adds upper harmonics for top-end clarity and decay-weighted low-end weight without EQ buildup.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-361-front.png" alt="WD 361" data-mod="wd-361"><h3>WD 361</h3><span class="type">Compander &middot; encode processor</span><p>Four-band upward compander encoder and decoder for vocal air and quiet-detail lift.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-strip-front.png" alt="WD STRIP" data-mod="wd-strip"><h3>WD STRIP</h3><span class="type">Channel strip</span><p>Console strip with 7 preamps, desk and parametric EQs, 5 compressor engines, gate, tilt, and a shared rail.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-sumch-front.png" alt="WD SUMMER CHANNEL" data-mod="wd-sumch"><h3>WD SUMMER CHANNEL</h3><span class="type">Console channel</span><p>Zero-latency track channel with five console voicings and per-track component variation.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-summer-front.png" alt="WD SUMMER" data-mod="wd-summer"><h3>WD SUMMER</h3><span class="type">Console bus &middot; summing</span><p>Summing bus partner whose channel load and supply sag scale with linked WD Summer Channel tracks.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-rack-front.png" alt="WD RACK" data-mod="wd-rack"><h3>WD RACK</h3><span class="type">8-Slot Chainer &middot; 500-series rack</span><p>8-slot 500-series chainer in one window with shared power rail, neighbor bleed, two-way Macro 1&ndash;8 links, and optional rear External Frame 1&ndash;4.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-echo-front.png" alt="WD ECHO" data-mod="wd-echo"><h3>WD ECHO</h3><span class="type">Delay &middot; tape loop echo</span><p>Motor-driven tape loop with three repro heads, a physical splice, a spring tank, and Forward/Palindrome/Reverse playback.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-brigade-front.png" alt="WD BRIGADE" data-mod="wd-brigade"><h3>WD BRIGADE</h3><span class="type">Delay &middot; bucket brigade</span><p>Analog BBD delay where delay time sets the clock rate and closes the filters into dark repeats.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-spring-front.png" alt="WD SPRING" data-mod="wd-spring"><h3>WD SPRING</h3><span class="type">Reverb &middot; spring tank</span><p>Steel spring tank where different frequencies travel at different speeds, smearing sharp transients into a chirp.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-span-front.png" alt="WD SPAN" data-mod="wd-span"><h3>WD SPAN</h3><span class="type">Stereo widener &middot; transformer</span><p>Side-channel transformer widener: heavy lows tighten toward center while the mono sum stays bit-exact.</p></div>
+    <div class="card"><div class="imgs"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-delta-send-front.png" alt="WD DELTA SEND / RETURN" data-mod="wd-delta"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-delta-return-front.png" alt="WD DELTA SEND / RETURN" data-mod="wd-delta"></div><h3>WD DELTA SEND / RETURN</h3><span class="type">Monitoring utility &middot; chain difference</span><p>Auto-aligned loudness-matched delta audition and clickless bypass around any third-party or WD chain.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-horsegirl-front.png" alt="WD HORSE GIRL" data-mod="wd-horsegirl"><h3>WD HORSE GIRL</h3><span class="type">Collision controller &middot; glue/separate</span><p>Two-channel frequency collision controller across LO/HI, MID/SIDE, or LEFT/RIGHT with live zone meters.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-damper-front.png" alt="WD DAMPER" data-mod="wd-damper"><h3>WD DAMPER</h3><span class="type">Resonance suppressor</span><p>Resonance suppressor that pulls down narrow whistles while leaving wide vocal and mix body alone.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-annihilator-front.png" alt="WD ANNIHILATOR" data-mod="wd-annihilator"><h3>WD ANNIHILATOR</h3><span class="type">Three-band saturator</span><p>Three-band saturator with eleven drive circuits (triode, iron, tape, Class A, op-amp, diode, pentode, wavefolder, BJT fuzz, and more) and Match Bypass.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vu-front.png" alt="WD VU" data-mod="wd-vu"><h3>WD VU</h3><span class="type">Studio meter bridge</span><p>Calibrated VU and peak meter bridge with selectable studio headroom reference levels.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-1b-front.png" alt="WD 1B" data-mod="wd-1b"><h3>WD 1B</h3><span class="type">Compressor &middot; all-tube optical</span><p>12 dB soft-knee optical cell feeding a push-pull twin triode and wideband transformer, with Fixed/Fix-Man/Manual timing.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tbar-front.png" alt="WD T-BAR" data-mod="wd-tbar"><h3>WD T-BAR</h3><span class="type">Compressor &middot; mastering variable-mu</span><p>Low-distortion mastering variable-mu (~0.035% THD), stepped 1.5:1&ndash;10:1 ratios, 0&ndash;1 ms lookahead, and Mid-Side routing.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-berth-front.png" alt="WD BERTH" data-mod="wd-berth"><h3>WD BERTH</h3><span class="type">Sidechain ducker &middot; zero latency</span><p>24-band sidechain ducker that clears space for a vocal or kick at zero latency via DAW sidechain, Bus A&ndash;H, or WD Outboard Beacon.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-outboard-front.png" alt="WD OUTBOARD" data-mod="wd-outboard"><h3>WD OUTBOARD</h3><span class="type">Converter &amp; Beacon send</span><p>Zero-latency mastering converter and line stage (Reference Clean, Nickel/Iron, 90s R-2R, Soft-Clip AD) with a Beacon key send.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-transient-front.png" alt="WD TRANSIENT" data-mod="wd-transient"><h3>WD TRANSIENT</h3><span class="type">Transient shaper</span><p>Broadband analog transient shaper with attack and sustain controls plus optional post-VCA soft clipping.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-dimension-front.png" alt="WD DIMENSION" data-mod="wd-dimension"><h3>WD DIMENSION</h3><span class="type">Stereo chorus</span><p>Four-button stereo chorus using bucket-brigade delay lines, stereo cross-blend, and a mono-safe low end.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-airframe-front.png" alt="WD AIRFRAME" data-mod="wd-airframe"><h3>WD AIRFRAME</h3><span class="type">Parallel air EQ</span><p>Parallel air and presence EQ with selectable high air bands, a sub band, and harmonic sheen.</p></div>
     <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-sub-front.png" alt="WD SUB" data-mod="wd-sub"><h3>WD SUB</h3><span class="type">Subharmonic generator</span><p>Analog subharmonic generator adding octave-down weight across two crossover bands with transformer drive.</p></div>
     <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-reel-front.png" alt="WD REEL" data-mod="wd-reel"><h3>WD REEL</h3><span class="type">Tape flanger &amp; doubler</span><p>Dual-deck tape flanger and automatic double-tracker with through-zero sweep, manual varispeed, and tape saturation.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-masterq-front.png" alt="WD MASTERQ" data-mod="wd-masterq"><h3>WD MASTERQ</h3><span class="type">Mastering EQ</span><p>Mastering EQ with clean and analog circuit curves, Mid/Side shaping, and tonal reference matching.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-deck-front.png" alt="WD DECK" data-mod="wd-deck"><h3>WD DECK</h3><span class="type">Turntable transport</span><p>Turntable transport effect with vinyl stop/start brake curves, motor flutter, cartridge color, and surface noise.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-plate-front.png" alt="WD PLATE" data-mod="wd-plate"><h3>WD PLATE</h3><span class="type">Plate reverb</span><p>Steel plate reverb with variable damper pad, pre-delay, stereo width, and tube drive.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-loudness-front.png" alt="WD LOUDNESS" data-mod="wd-loudness"><h3>WD LOUDNESS <span class="badge">NEW</span></h3><span class="type">Upward loudness shaper</span><p>Fixed 42-sample upward loudness shaper with Full and 3-Band split modes, Clip or Open ceiling, and Nickel/Steel transformer iron.</p></div>
-    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-snakecharmer-front.png" alt="WD SNAKECHARMER" data-mod="wd-snakecharmer"><h3>WD SNAKECHARMER <span class="badge">NEW</span></h3><span class="type">Vocal sibilance rider</span><p>Crossoverless full-range vocal sibilance rider with a linear clip-gain Ess fader and isolated tape/nickel softening.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-masterq-front.png" alt="WD MASTERQ" data-mod="wd-masterq"><h3>WD MASTERQ</h3><span class="type">Mastering EQ</span><p>Five-band mastering EQ (Stereo or Mid/Side) with clean and analog circuit curves and reference matching.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-deck-front.png" alt="WD DECK" data-mod="wd-deck"><h3>WD DECK</h3><span class="type">Turntable transport</span><p>Turntable transport effect with vinyl brake/spin-up curves, motor flutter, cartridge color, and surface noise.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-plate-front.png" alt="WD PLATE" data-mod="wd-plate"><h3>WD PLATE</h3><span class="type">Plate reverb</span><p>Steel plate reverb with a variable damper pad, pre-delay, stereo width, and tube drive.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-loudness-front.png" alt="WD LOUDNESS" data-mod="wd-loudness"><h3>WD LOUDNESS <span class="badge">NEW</span></h3><span class="type">Upward loudness shaper</span><p>Brings up quiet body and detail without squashing peaks. Full or 3-Band, Clip or Open ceiling, Nickel or Steel iron, 42-sample latency.</p></div>
+    <div class="card"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-snakecharmer-front.png" alt="WD SNAKECHARMER" data-mod="wd-snakecharmer"><h3>WD SNAKECHARMER <span class="badge">NEW</span></h3><span class="type">Vocal sibilance rider</span><p>Vocal de-esser that rides harsh "S" sounds down with a plain clip-gain fader and optional tape and nickel rounding.</p></div>
   </div>
 
   <dialog class="deep" id="deepDlg">
@@ -239,161 +240,161 @@
   <script>
   const DEEP = {
     "wd-opto": { name: "WD OPTO", type: "Compressor · optical tube", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-opto-front.png",
-      is: "A photocell optical leveling amplifier with tube and solid-state voicings.",
-      does: "Smooth, slow leveling for vocals, bass, and guitars. Set Peak Reduction, adjust makeup gain, and push THD or Iron when you want weight.",
-      more: "The optical cell models fast and slow carrier states plus deep-trap memory. Two voicings (tube WD-2A and solid-state WD-3A) pair with a 4x oversampled tube and saturating transformer core." },
+      is: "An optical leveling amp with tube and solid-state voicings.",
+      does: "Smooth, slow leveling for vocals, bass, and guitars. Turn up Peak Reduction, set makeup gain, and lean on THD or Iron when you want weight.",
+      more: "The photocell models fast and slow decay plus deep-trap memory. Tube (WD-2A) and solid-state (WD-3A) voicings pair with an oversampled tube and saturating output transformer." },
     "wd-mu": { name: "WD MU", type: "Compressor · variable-mu", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-mu-front.png",
-      is: "A variable-mu tube compressor built around a simulated remote-cutoff dual-triode push-pull stage.",
-      does: "Bus and stereo mix glue. Bias controls operating point directly instead of a separate digital threshold, letting tubes lean back smoothly.",
-      more: "Six program-dependent time constants, center and cold bias ranges, and rear-panel per-side tube mismatch trims mean two instances never saturate identically." },
+      is: "A tube variable-mu compressor built around a push-pull dual-triode stage.",
+      does: "Mix-bus and stereo glue. Front-panel Bias sets the tube operating point directly instead of a separate digital threshold.",
+      more: "Six program-dependent time constants, center and cold bias ranges, and rear Unit 1-8 tube-pair selection with Pair Drift." },
     "wd-tec": { name: "WD TEC", type: "Equalizer · passive tube", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tec-front.png",
-      is: "A passive program low/high equalizer paired with a dedicated passive midrange section.",
-      does: "Musical weight and air — including simultaneous low boost and attenuation to tighten sub lows around the kick.",
-      more: "Inductors contain magnetic cores that respond with frequency-dependent flux saturation, feeding a live push-pull tube makeup stage." },
+      is: "A passive program low/high EQ paired with a passive midrange section.",
+      does: "Low-end weight and top air, including simultaneous low boost and cut to tighten sub lows around the kick.",
+      more: "Filter inductors use magnetic cores that saturate from low-frequency flux, feeding a push-pull tube makeup stage." },
     "wd-tape": { name: "WD TAPE", type: "Tape machine", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tape-front.png",
-      is: "A studio and portable magnetic tape transport simulation from record head to reproduce amp.",
-      does: "Head bump, bias saturation, speed-linked top rolloff, wow/flutter, and transport pitch slews across 3.75, 7.5, 15, and 30 ips.",
-      more: "Calibrated across reference, Swiss, American, tube, and Japanese transports with NAB/CCIR EQ, 456/GP9/Old Reel formulations, and hysteresis integration." },
+      is: "A studio and portable magnetic tape machine from record head to reproduce amp.",
+      does: "Head bump, bias saturation, speed-linked top rolloff, wow/flutter, and transport pitch slews at 3.75, 7.5, 15, and 30 ips.",
+      more: "Calibrated across reference, Swiss, American, tube, and Japanese machines with NAB/CCIR EQ, 456/GP9/Old Reel formulations, and hysteresis." },
     "wd-xq": { name: "WD XQ", type: "Equalizer · parametric, five circuits", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-xq-front.png",
-      is: "A parametric equalizer running five selectable analog and digital circuit topologies under one panel.",
-      does: "Shape mixes cleanly or swap between two console circuits, a stepped American graphic/bell design, and a 1973 inductor law with dynamic bands on every circuit.",
-      more: "Switching circuits constrains centers, Q interaction, and saturation behavior to match each hardware family rather than drawing generic digital curves." },
+      is: "A parametric EQ running five selectable analog and digital circuits under one panel.",
+      does: "Clean surgical EQ or switch between two British console circuits, a stepped American discrete design, and a 1973 inductor law, with dynamic bands on every mode.",
+      more: "Changing circuits clamps frequency stops, Q interaction, and saturation to match each hardware family rather than drawing generic digital curves." },
     "wd-fet": { name: "WD FET", type: "Compressor · FET", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-fet-front.png",
-      is: "A JFET shunt limiting amplifier with four circuit laws and three output stages.",
-      does: "Grab transients in microseconds on drums, vocals, and room mics — including true All-Buttons ratio bias collapse.",
-      more: "Solves the coupled four-switch resistor ladder directly so multi-button combinations alter bias threshold, knee, and distortion naturally across Class A, Push-Pull, and Triode output stages." },
+      is: "A JFET shunt limiter with four circuit laws and three output stages.",
+      does: "Catches fast transients on drums, vocals, and room mics, including real All-Buttons bias collapse.",
+      more: "Solves the coupled four-switch resistor ladder directly so multi-button combos shift threshold, knee, and distortion across Class A, Push-Pull, and Triode output stages." },
     "wd-vca": { name: "WD VCA", type: "Compressor · VCA bus", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vca-front.png",
-      is: "A stereo VCA bus compressor offering three detector architectures on one gain cell.",
-      does: "Controlled mix-bus glue in Console Bus mode, percussive drum snap in RMS Punch mode, or American discrete bus tilt detection.",
-      more: "Coupled detector rails cause supply sag to move compression depth slightly under sustained heavy program, plus Auto Release and high-pass sidechain tilt shaping." },
+      is: "A stereo VCA bus compressor with three detector modes on one gain cell.",
+      does: "Mix-bus glue in Console Bus mode, drum snap in RMS Punch mode, or tilted sidechain detection in Tilt Bus mode.",
+      more: "Supply sag shifts compression depth slightly under sustained heavy program, paired with Auto Release and sidechain HPF/tilt." },
     "wd-duress": { name: "WD DURESS", type: "Compressor · curve family", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-duress-front.png",
-      is: "An eight-curve compressor where each ratio detent switches underlying knee, detector, and envelope topology.",
-      does: "Warm 1:1 nonlinear color without gain reduction, punchy 4:1/6:1 drum control, opto-style 10:1 leveling, and brickwall Nuke room crush.",
-      more: "Includes switchable Dist 2/Dist 3 harmonic modes, detector high-pass/band-emphasis filtering, and British Mode envelope override." },
+      is: "An eight-curve compressor where each ratio position switches the knee, detector, and envelope behavior.",
+      does: "Warm 1:1 color with zero compression, punchy 4:1/6:1 drums, slow opto-style 10:1 leveling, and brickwall Nuke room crush.",
+      more: "Includes Dist 2/Dist 3 harmonic modes, sidechain HPF and band emphasis, and British Mode." },
     "wd-clamp": { name: "WD CLAMP", type: "Compressor rack · three slots", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-clamp-front.png",
-      is: "Three serial compressor slots (Opto, Mu, FET, VCA) bolted onto a shared internal power supply.",
-      does: "Dial complex vocal and drum chains in one window, reorder slots freely, or tame hot stems with -10 / -20 dB input pad.",
-      more: "Heavy current draw in slot 1 sags the rail feeding slots 2 and 3, while live measured transfer curves plot the real operating point." },
+      is: "Three serial compressor slots (Opto, Mu, FET, VCA) bolted onto one shared power supply.",
+      does: "Build vocal and drum chains in one window, reorder slots freely, or pad hot stems by -10 or -20 dB.",
+      more: "Heavy current draw in slot 1 sags the rail feeding slots 2 and 3, while live transfer curves plot the actual operating point." },
     "wd-pre": { name: "WD PRE", type: "Preamp · seven circuits", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-pre-front.png",
-      is: "Seven mic/line preamp topologies controlled by one stepped input gain stage and output trim.",
-      does: "Dial subtle transformer weight or drive Console Class A 73, Op-Amp 12, Tube 76, and Porta channels hard with calibrated Match autogain.",
-      more: "Stepped gain reconfigures stage structure and transformer toast rather than applying static waveshaping." },
+      is: "Seven mic/line preamp circuits behind one stepped input gain stage and output trim.",
+      does: "Add light transformer weight or drive Class A 73, Op-Amp 12, Tube 76, and Porta channels hard with Match autogain.",
+      more: "Stepped gain shifts inter-stage headroom and transformer saturation rather than running a static waveshaper." },
     "wd-echo": { name: "WD ECHO", type: "Delay · tape loop echo", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-echo-front.png",
-      is: "A simulated continuous tape loop transport with three playback heads, physical splice, and spring reverb tank.",
-      does: "Create dub repeats, runaway feedback self-oscillation, and motor-bent pitch throws in Forward, Palindrome, or Reverse playback.",
-      more: "Repeats physically live on the moving tape array — turning Rate bends time and pitch of existing echoes simultaneously." },
+      is: "A continuous tape loop delay with three playback heads, a physical splice, and a spring reverb tank.",
+      does: "Dub repeats, runaway feedback, and motor-bent pitch throws in Forward, Palindrome, or Reverse.",
+      more: "Repeats sit on a moving tape buffer, so turning Rate bends the speed and pitch of echoes already on the loop." },
     "wd-ax": { name: "WD AX", type: "Exciter", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-ax-front.png",
-      is: "A phase-shifted harmonic exciter paired with a decay-triggered low-end enhancer.",
-      does: "Add top-end air without boosting harsh treble resonances and thicken bass tails without eating transient headroom.",
-      more: "Synthesizes upper sidebands mixed softly with clean dry fundamentals while shaping bass decay via dynamic gating." },
+      is: "A harmonic exciter paired with a decay-triggered low-end enhancer.",
+      does: "Adds top-end air without boosting harsh treble peaks, and thickens bass tails without eating transient headroom.",
+      more: "Generates upper sidebands blended lightly over the dry fundamental while gating low-end lift onto note tails." },
     "wd-rack": { name: "WD RACK", type: "8-Slot Chainer · 500-series rack", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-rack-front.png",
-      is: "An 8-slot in-process 500-series chainer with a pinned slot strip, compact overview, and two-way Macro 1-8 bindings.",
-      does: "Drop up to eight Werewolf modules into one WD Rack window on a shared power rail with real sag, bus-bar drop, neighbor bleed, and per-slot/master/PSU Delta — or flip to the rear panel for optional External Frame 1-4 cross-track bridging.",
-      more: "Active-mode Macro filtering keeps bindings focused on the modes loaded in each slot and honors linked controls like Link I/O and WD Tec Boost/Atten." },
+      is: "An 8-slot 500-series chainer in one window with a pinned slot bar, compact overview, and two-way Macro 1-8 links.",
+      does: "Load up to eight Werewolf modules in one window on a shared power rail with sag, bus-bar drop, neighbor bleed, and per-slot/master/PSU Delta. Flip to the rear panel for optional External Frame 1-4 bridging across tracks.",
+      more: "Macro menus filter to the modes loaded in each slot and respect linked controls like Link I/O and WD Tec Boost/Atten." },
     "wd-strip": { name: "WD STRIP", type: "Channel strip", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-strip-front.png",
-      is: "An integrated console channel strip coupling preamp, desk/parametric EQ, compressor, gate, tilt, and bus output driver.",
-      does: "Sculpt full tracks on one face while preamp current draw interacts with downstream compressor headroom.",
-      more: "Pairs all 7 WD Pre circuits, desk/parametric EQ curves, 5 compressor engines, and live measured transfer telemetry inside a fixed-latency wrapper." },
+      is: "A console channel strip combining preamp, desk/parametric EQ, compressor, gate, tilt, and console output driver.",
+      does: "Run a whole track on one panel while preamp current draw interacts with downstream compressor headroom.",
+      more: "Combines all 7 WD Pre circuits, desk and parametric EQs, 5 compressor engines, and live EQ/transfer meters in a fixed-latency wrapper." },
     "wd-sumch": { name: "WD SUMMER CHANNEL", type: "Console channel", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-sumch-front.png",
-      is: "A lightweight zero-latency per-track console channel spanning five console topologies.",
-      does: "Drop across every mix track for subtle nominal console polish or hot channel overdrive with automatic loudness neutrality.",
-      more: "Hashes track/channel tolerances into subtle per-instance component spread and couples rail draw to matching WD Summer groups." },
+      is: "A lightweight zero-latency track channel with five console voicings.",
+      does: "Drop across mix tracks for subtle console color or hot channel overdrive with loudness-neutral gain staging.",
+      more: "Keys subtle component spread to the track name and feeds rail draw to matching WD Summer groups." },
     "wd-summer": { name: "WD SUMMER", type: "Console bus · summing", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-summer-front.png",
-      is: "A summing bus amplifier receiving summed headroom and rail loading from linked WD Summer Channel instances.",
-      does: "Experience real mix-bus density that changes organically with active track count across five desk architectures.",
-      more: "Tracks active channel names on the front face and models both transformer saturation and power-rail bus modulation." },
+      is: "A summing bus amp that receives channel count and rail load from linked WD Summer Channel tracks.",
+      does: "As you add more channels to a group, shared supply sag builds up so a busy mix leans into the bus earlier than a sparse one.",
+      more: "Lists active channel names on the front panel and models both bus transformer saturation and power-rail sag." },
     "wd-span": { name: "WD SPAN", type: "Stereo widener · transformer", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-span-front.png",
-      is: "A transformer-coupled stereo width processor operating cleanly on the Side difference component.",
-      does: "Widen guitars, drums, and busses while keeping the mono sum bit-identical and letting heavy low end center itself.",
-      more: "Low-frequency magnetic flux saturates the difference transformer first, tightening sub weight automatically with zero crossovers." },
+      is: "A transformer stereo widener running strictly on the Side signal.",
+      does: "Widens guitars, drums, and buses while keeping the mono fold bit-identical and letting heavy low end center itself.",
+      more: "Low-frequency flux saturates the Side transformer first, tightening sub weight toward center with no crossover." },
     "wd-spring": { name: "WD SPRING", type: "Reverb · spring tank", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-spring-front.png",
-      is: "A dispersive waveguide spring reverb across Combo Pan, Studio Outboard, and Tall Console tank sizes.",
-      does: "Dial surf drip, slap tension snaps, and dark console springs with controllable tank motion.",
-      more: "Dispersive steel spring models delay highs and lows at different speeds so transients unravel into authentic spring chirp." },
+      is: "A steel spring reverb with Combo Pan, Studio Outboard, and Tall Console tanks.",
+      does: "Surf drip, slap tension snaps, and dark console springs with controllable tank motion.",
+      more: "Different frequencies travel through the spring at different speeds, so sharp transients smear into a chirp." },
     "wd-361": { name: "WD 361", type: "Compander · encode processor", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-361-front.png",
-      is: "An open-ended multiband compander encode/decode processor offering four-band A-type, broadband, and treble B-type modes.",
-      does: "Lift quiet vocal air and acoustic sparkle upward without dulling or squashing loud transients.",
-      more: "Implements sliding-band upward companding and decode modes faithfully across calibrated threshold windows." },
+      is: "A multiband compander encoder and decoder with four-band A-type, broadband, and treble B-type modes.",
+      does: "Lifts quiet vocal air and acoustic sparkle without dulling or squashing loud transients.",
+      more: "Encode lifts low-level signal; Decode applies the matching downward expansion." },
     "wd-brigade": { name: "WD BRIGADE", type: "Delay · bucket brigade", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-brigade-front.png",
-      is: "An analog bucket-brigade delay where delay length directly drives sample clock frequency.",
-      does: "Dial bright short slapback or long, dark, dissolving clock-filtered repeats plus pitch-gliding manual time throws.",
-      more: "Variable clock stages shift reconstruction filters dynamically with delay length and compander tracking noise reduction." },
+      is: "An analog bucket-brigade delay where delay length sets the clock frequency.",
+      does: "Bright short slapback or long, dark repeats that dissolve into the mix, plus pitch-gliding manual time throws.",
+      more: "Lowering the clock pulls the anti-aliasing filters down with it, paired with compander noise reduction." },
     "wd-delta": { name: "WD DELTA SEND / RETURN", type: "Monitoring utility · chain difference", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-delta-send-front.png",
-      is: "A universal cross-plugin difference monitor and auto-aligned loudness-matched A/B pair.",
-      does: "Hear strictly what any third-party or WD plugin chain adds or removes without level bias or bypass latency clicks.",
-      more: "Correlates returning audio against the send tap to align chain delay automatically; LOOK mode trades lookahead latency for instant post-change leveling." },
+      is: "A chain-wide difference monitor and auto-aligned loudness-matched bypass pair.",
+      does: "Hear exactly what any third-party or WD plugin chain adds or removes without level bias or bypass latency clicks.",
+      more: "Measures chain delay by correlation against the send tap. LOOK mode adds lookahead for steady post-change leveling." },
     "wd-horsegirl": { name: "WD HORSE GIRL", type: "Collision controller · glue/separate", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-horsegirl-front.png",
-      is: "A linked two-channel collision controller operating across LO/HI, MID/SIDE, or LEFT/RIGHT axes.",
-      does: "Blend or carve space between competing tracks such as kick vs. bass or vocals vs. guitars with live zone and partner meters.",
-      more: "Shares lightweight cross-track level envelopes between paired tracks so EQ and saturation move together." },
+      is: "A linked two-channel collision controller working across LO/HI, MID/SIDE, or LEFT/RIGHT.",
+      does: "Glue or carve space between competing tracks like kick and bass or vocals and guitars, with live zone and partner meters.",
+      more: "Shares cross-track level envelopes between paired tracks so EQ and saturation move together." },
     "wd-damper": { name: "WD DAMPER", type: "Resonance suppressor", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-damper-front.png",
-      is: "A dynamic resonance suppressor that checks peak width before cutting.",
-      does: "Identify and tame harsh narrow ringing whistles while leaving broad intentional mix weight and vocal warmth intact.",
-      more: "Measures peak sharpness across smoothed dynamic bands so narrow ringing drops out without thinning the main tone." },
+      is: "A resonance suppressor that checks peak width before cutting.",
+      does: "Pulls down sharp narrow whistles and ringing while leaving wide vocal warmth and mix weight alone.",
+      more: "Measures peak sharpness across smoothed bands so narrow rings drop out without hollowing out the main tone." },
     "wd-annihilator": { name: "WD ANNIHILATOR", type: "Three-band saturator", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-annihilator-front.png",
-      is: "A three-band multiband saturation processor putting separate drive stages on Low, Mid, and High.",
+      is: "A three-band saturation box with separate drive circuits on Low, Mid, and High.",
       does: "Mix across eleven drive circuits (triode, diode clipper, iron, tape, Class A, op-amp, pentode, wavefolder, BJT fuzz, and more) with Match Bypass autogain.",
-      more: "Runs independent crossover or parallel lanes inside one shared sagging rail with Stereo, Mid-Side, Mid Only, and Side Only routing." },
+      more: "Runs crossover or parallel bands on one shared sagging rail with Stereo, Mid-Side, Mid Only, and Side Only routing." },
     "wd-vu": { name: "WD VU", type: "Studio meter bridge", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-vu-front.png",
       is: "A calibrated analog VU and peak meter utility.",
-      does: "Verify gain staging across mixes with authentic 300 ms needle ballistics and peak holds.",
+      does: "Check gain staging with 300 ms VU needle ballistics and peak holds.",
       more: "Zero-latency meter bridge calibrated to standard studio headroom reference levels." },
     "wd-1b": { name: "WD 1B", type: "Compressor · all-tube optical", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-1b-front.png",
-      is: "An all-tube optical compressor combining a smooth 12 dB soft-knee LED/LDR optical cell with a push-pull twin triode and wideband output iron.",
-      does: "Shape vocals, bass, and guitars smoothly across Fixed, Fix/Man, and Manual attack/release modes with continuous 2:1 to 10:1 ratio and Match autogain.",
-      more: "Pairs optical cell timing with selectable sidechain HPF, THD, Iron, and full WD Rack chassis rail coupling." },
-    "wd-tbar": { name: "WD T-Bar", type: "Compressor · mastering vari-mu", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tbar-front.png",
-      is: "A low-distortion mastering vari-mu tube compressor (~0.035% THD).",
-      does: "Deliver open, steady mix-bus and mastering glue with stepped 1.5:1–10:1 ratios, 0–1 ms lookahead inside a fixed 192-sample window, swept HPF/Tilt, and Mid-Side balance.",
-      more: "Dual-stage Auto release prevents pumping on complex program while preserving punch inside a fixed-latency wrapper." },
-    "wd-berth": { name: "WD Berth", type: "Dynamic spacer · zero latency", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-berth-front.png",
-      is: "A zero-latency 24-band dynamic spacer for mix collision control.",
-      does: "Duck clashing frequencies inside a competing bed over DAW external sidechain, eight internal shared buses (Bus A–H), or WD Outboard Beacon without smearing transients.",
-      more: "Runs purely in the time domain with variable Q selectivity, Stereo/Mid/Side targeting, boundary curtains, and SC Iron key conditioning." },
-    "wd-outboard": { name: "WD Outboard", type: "Converter & Beacon broadcaster", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-outboard-front.png",
-      is: "A zero-latency mastering converter and analog line-stage simulator with a built-in Beacon sidechain key send.",
-      does: "Audition Reference Clean (bit-exact passthrough), Nickel/Iron hysteresis, 90s R-2R ladder color, or Soft-Clip AD while feeding pre-FX or post-AD keys to WD VCA, WD Duress, and WD Berth.",
-      more: "Integrates directly with WD Rack frames at zero latency." },
+      is: "An all-tube optical compressor with a 12 dB soft-knee LED/LDR cell, push-pull twin triode, and wideband output transformer.",
+      does: "Smooth leveling on vocals, bass, and guitars across Fixed, Fix/Man, and Manual timing, 2:1 to 10:1 ratio, and Match autogain.",
+      more: "Pairs optical cell timing with sidechain HPF, THD and Iron trims, and WD Rack rail coupling." },
+    "wd-tbar": { name: "WD T-Bar", type: "Compressor · mastering variable-mu", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-tbar-front.png",
+      is: "A low-distortion mastering variable-mu tube compressor (~0.035% THD).",
+      does: "Steady mix-bus and mastering compression with stepped 1.5:1-10:1 ratios, 0-1 ms lookahead inside a fixed 192-sample window, swept HPF/Tilt, and Mid-Side balance.",
+      more: "Dual-stage Auto release keeps complex mixes from pumping while keeping punch intact." },
+    "wd-berth": { name: "WD Berth", type: "Sidechain ducker · zero latency", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-berth-front.png",
+      is: "A zero-latency 24-band sidechain ducker for clearing mix clutter.",
+      does: "Ducks clashing frequencies inside a busy bed via DAW external sidechain, eight shared buses (Bus A-H), or WD Outboard's Beacon send without smearing transients.",
+      more: "Time-domain filter bank with adjustable Q, Stereo/Mid/Side targeting, frequency curtains, and SC Iron key conditioning." },
+    "wd-outboard": { name: "WD Outboard", type: "Converter & Beacon send", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-outboard-front.png",
+      is: "A zero-latency mastering converter and line-stage simulator with a built-in Beacon sidechain send.",
+      does: "Switch between Reference Clean (bit-exact passthrough), Nickel/Iron hysteresis, 90s R-2R ladder color, or Soft-Clip AD while sending pre-FX or post-AD keys to WD VCA, WD Duress, and WD Berth.",
+      more: "Runs at zero latency and couples into WD Rack frames." },
     "wd-transient": { name: "WD Transient", type: "Transient shaper", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-transient-front.png",
-      is: "A broadband analog transient shaper with fast/slow envelope timing and transformer saturation.",
-      does: "Add punch or soften sharp hits on drums, acoustic guitars, and percussion independently across attack and sustain.",
-      more: "Pairs level-independent differential envelope detection with an output transformer stage and WD Rack rail coupling." },
+      is: "A broadband analog transient shaper with fast/slow timing and optional post-VCA soft clipping.",
+      does: "Add punch or soften sharp hits on drums, acoustic guitars, and percussion across independent attack and sustain controls.",
+      more: "Level-independent envelope detection with optional post-VCA soft clipping and WD Rack rail coupling." },
     "wd-dimension": { name: "WD Dimension", type: "Stereo chorus", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-dimension-front.png",
-      is: "A four-button analog stereo chorus modeled on dual bucket-brigade delay lines.",
-      does: "Widen vocals, guitars, synths, and pads cleanly with four classic button combinations and mono-safe low end.",
-      more: "Cross-blends quadrature-modulated BBD delay lines with analog companding and output transformer warmth." },
+      is: "A four-button analog stereo chorus built on dual bucket-brigade delay lines.",
+      does: "Widens vocals, guitars, synths, and pads with four button combinations and a mono-safe low end.",
+      more: "Cross-blends modulated BBD lines with analog companding and adjustable BBD drive." },
     "wd-airframe": { name: "WD Airframe", type: "Parallel air EQ", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-airframe-front.png",
-      is: "A parallel high-frequency air and presence equalizer with sub band and harmonic sheen.",
-      does: "Open up vocals, acoustic instruments, and mixes with smooth top-end lift without harsh sibilance.",
-      more: "Parallel band summing preserves phase coherence while a dedicated air shelf and sub band shape top and bottom weight." },
+      is: "A parallel air and presence equalizer with a sub band and harmonic sheen.",
+      does: "Opens up vocals, acoustic instruments, and mixes with smooth high-end lift without harsh sibilance.",
+      more: "Parallel band summing keeps phase clean while a dedicated air shelf and sub band shape top and bottom weight." },
     "wd-sub": { name: "WD Sub", type: "Subharmonic generator", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-sub-front.png",
-      is: "An analog subharmonic synthesizer with two split octave-down frequency bands.",
-      does: "Add controlled low-end weight to thin kicks, basslines, and mixes without muddying the midrange.",
-      more: "Tracks fundamental zero-crossings cleanly across two crossover bands and runs the synthesized sub through a saturating iron core." },
+      is: "An analog subharmonic generator with two split octave-down frequency bands.",
+      does: "Adds low-end weight to thin kicks, basslines, and mixes without muddying the midrange.",
+      more: "Tracks fundamental zero-crossings across two crossover bands and runs the generated sub through a saturating iron core." },
     "wd-reel": { name: "WD Reel", type: "Tape flanger & doubler", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-reel-front.png",
       is: "A dual-deck tape flanger and automatic double-tracker with through-zero sweep and manual varispeed.",
-      does: "Create classic dual-machine through-zero flanging, wide vocal/guitar doubling, and subtle tape chorus.",
-      more: "Models two synchronized tape transports with speed inertia, head saturation, and polarity-invertable comb cancellation." },
+      does: "Classic dual-machine through-zero flanging, wide vocal and guitar doubling, and subtle tape chorus.",
+      more: "Models two tape decks with speed inertia, head saturation, and a polarity switch for deeper cancellation." },
     "wd-masterq": { name: "WD MasterQ", type: "Mastering EQ", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-masterq-front.png",
-      is: "A mastering equalizer combining clean and analog circuit curves, Mid/Side shaping, and tonal reference matching.",
-      does: "Balance full mixes and masters with smooth shelves, gentle bells, and Match curves that stay intact across transport resets.",
-      more: "Pairs transparent mastering filters with selectable analog iron/tube coloration and persistent reference-curve matching." },
+      is: "A five-band mastering EQ with clean and analog circuit curves, Mid/Side shaping, and tonal reference matching.",
+      does: "Balances mixes and masters with smooth shelves, gentle bells, and Match curves that stay put when playback restarts.",
+      more: "Pairs clean mastering filters with selectable iron/tube coloration and persistent reference-curve matching." },
     "wd-deck": { name: "WD Deck", type: "Turntable transport", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-deck-front.png",
       is: "A vinyl turntable transport effect with platter brake/spin-up curves, motor flutter, cartridge voicing, and surface noise.",
-      does: "Perform rhythmic tape-stop drops, add subtle platter drift, or dial warm vinyl texture on loops and stems.",
-      more: "Simulates platter rotational inertia, tonearm cartridge frequency response, and subtle mechanical wow and flutter." },
+      does: "Tape-stop style platter drops, subtle pitch drift, or warm vinyl texture on loops and stems.",
+      more: "Models platter inertia, cartridge frequency response, and mechanical wow and flutter." },
     "wd-plate": { name: "WD Plate", type: "Plate reverb", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-plate-front.png",
-      is: "A mechanical steel plate reverb with variable damper pad, pre-delay, stereo width, and tube drive.",
-      does: "Place vocals, snares, and guitars in a dense, bright metallic tail that sits cleanly in a mix.",
-      more: "Models dispersive bending waves across a tensioned steel sheet with frequency-dependent damping and a tube input/output stage." },
+      is: "A steel plate reverb with a variable damper pad, pre-delay, stereo width, and tube drive.",
+      does: "Puts vocals, snares, and guitars in a dense, bright metallic tail that sits well in a mix.",
+      more: "Models dispersive waves across a tensioned steel sheet with frequency-dependent damping and a tube-driven input stage." },
     "wd-loudness": { name: "WD Loudness", type: "Upward loudness shaper", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-loudness-front.png",
-      is: "A fixed 42-sample latency upward loudness shaper with Full and 3-Band split modes.",
-      does: "Lift quiet detail, body, and perceived loudness without compressor pumping using Clip or Open ceiling behavior and Nickel/Steel transformer iron.",
-      more: "Separates upward body lift from peak control inside a constant-latency wrapper with rear LIFE movement and Pair Drift." },
+      is: "An upward loudness shaper with Full and 3-Band split modes and 42 samples of latency.",
+      does: "Brings up quiet detail and body from underneath without squashing peaks or pumping, with a Clip or Open ceiling and Nickel or Steel output iron.",
+      more: "Separates upward body lift from peak control at fixed latency, with rear LIFE movement and Unit 1-8." },
     "wd-snakecharmer": { name: "WD Snakecharmer", type: "Vocal sibilance rider", img: "https://cdn.jsdelivr.net/gh/xBombjackx/werewolf-dynamics-releases@main/assets/wd-snakecharmer-front.png",
-      is: "A crossoverless full-range vocal sibilance rider with a linear clip-gain Ess fader and isolated tape/nickel softening.",
-      does: "Step harsh sibilants back cleanly without dulling vocal air in Mix (3 ms) or live Track (0 ms) mode.",
-      more: "Applies wideband level riding paired with isolated harmonic softening so ess energy tucks in naturally." }
+      is: "A vocal de-esser that rides harsh 'S' sounds down with a plain clip-gain Ess fader instead of a crossover or compressor.",
+      does: "Pulls sharp sibilants back without dulling vocal air, with optional tape and nickel rounding on just the sibilants (Mix 3 ms or live Track 0 ms mode).",
+      more: "Separates sibilants from voiced audio cleanly so the Ess fader and Soften control only touch harsh bursts." }
   };
   document.querySelectorAll(".card img").forEach(el => {
     el.addEventListener("click", () => {
@@ -414,19 +415,19 @@
 <section>
   <h2>How do we know it's accurate?</h2>
   <p class="dim"><a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/docs/ACCURACY.md">ACCURACY.md</a>
-  explains the whole method: published engineering specs we calibrate against, the automated bench that measures every build, and parity gates across every release. <a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/docs/RACK_GUIDE.md">RACK_GUIDE.md</a> covers shared-rail frame routing.</p>
+  explains the method: the published hardware specs we calibrate against, the automated test bench run on every build, and the checks run before each release. <a href="https://github.com/xBombjackx/werewolf-dynamics-releases/blob/main/docs/RACK_GUIDE.md">RACK_GUIDE.md</a> covers WD Rack and shared-rail routing.</p>
 </section>
 
 <section>
   <h2>Requirements &amp; Host Notes</h2>
-  <p class="dim"><strong>v1.0.0-beta (40 Core Plugins):</strong> All 40 plugins ship with native JUCE 8 vector UIs, matched L/R defaults (<code>Unit 1</code>, <code>Pair Drift 0%</code>), rear <code>LIFE</code> movement on 35 hardware-modeled plugins, and zero <code>WebKit2GTK</code> dependency on Linux. <strong>Upgrading from v0.9.x:</strong> v1.0.0-beta resets the parameter layout baseline, so saved v0.9.x automation lanes may shift or disconnect and recalled levels or tone can differ — bounce stems or back up active v0.9.x mixes first. <strong>Windows 10/11 (64-bit):</strong> VST3 + CLAP + Inno Setup installer. <strong>macOS 10.15+ (Universal <code>arm64 + x86_64</code>):</strong> VST3 + AU + CLAP + <code>.pkg</code> installer (not yet notarized; for the <code>.pkg</code> right-click &rarr; Open and run <code>sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3 /Library/Audio/Plug-Ins/Components /Library/Audio/Plug-Ins/CLAP</code>, or for the zip use the <code>~/Library</code> <code>xattr</code> commands in <code>INSTALL.txt</code>). <strong>Linux (x86_64 Beta):</strong> VST3 + CLAP, glibc 2.35+ and X11, verified on Ubuntu 22.04 with <code>pluginval</code> strictness 10, <code>clap-validator</code>, and Linux REAPER 7.86 (distro/DAW feedback welcome). <strong>Latency:</strong> Constant during playback in <code>Mix</code> mode; switching <code>Latency Mode</code> on WD Pre, WD Tape, WD Damper, WD Reel, WD T-Bar, or WD Snakecharmer (or changing slots in WD Rack, or toggling <code>LOOK</code> on WD Delta Return) updates reported delay, and in <code>Tracking</code> mode WD Damper (<code>Mode</code>/<code>Lookahead</code>) and WD Tape (<code>Quality</code>/<code>Flutter</code>) adjust latency dynamically. <strong>Manual:</strong> <a href="WerewolfDynamics-Studio-Guide.pdf">WerewolfDynamics-Studio-Guide.pdf</a>.</p>
+  <p class="dim"><strong>v1.0.0-beta:</strong> All 40 plugins ship with native JUCE 8 vector UIs, matched L/R defaults (<code>Unit 1</code>, <code>Pair Drift 0%</code>) on plugins with those controls, rear <code>LIFE</code> movement on 35 hardware-modeled plugins, and no <code>WebKit2GTK</code> dependency on Linux. <strong>Upgrading from v0.9.x:</strong> v1.0.0-beta cleans up parameter layouts for 1.0, so saved v0.9.x automation lanes won't line up and old sessions can open at different levels or tone. Finish or bounce stems on active v0.9.x mixes first. <strong>Windows 10/11 (64-bit):</strong> VST3 + CLAP + Inno Setup installer. <strong>macOS 10.15+ (Universal <code>arm64 + x86_64</code>):</strong> VST3 + AU + CLAP + <code>.pkg</code> installer (not yet notarized; for the <code>.pkg</code>, try to open it then go to System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway, or right-click &rarr; Open on macOS 14 and earlier, and run <code>sudo xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3 /Library/Audio/Plug-Ins/Components /Library/Audio/Plug-Ins/CLAP</code>; for the zip use the <code>~/Library</code> <code>xattr</code> commands in <code>INSTALL.txt</code>). <strong>Linux (x86_64 Beta):</strong> VST3 + CLAP, glibc 2.35+ and X11, tested on Ubuntu 22.04 with <code>pluginval</code> strictness 10, <code>clap-validator</code>, and Linux REAPER 7.86 (distro/DAW feedback welcome). <strong>Latency:</strong> Fixed during playback in <code>Mix</code> mode; switching <code>Latency Mode</code> on WD Pre, WD Tape, WD Damper, WD Reel, WD T-Bar, or WD Snakecharmer (or changing slots in WD Rack, or toggling <code>LOOK</code> on WD Delta Return) updates reported delay, and in <code>Tracking</code> mode WD Damper (<code>Mode</code>/<code>Lookahead</code>) and WD Tape (<code>Quality</code>/<code>Flutter</code>) adjust latency dynamically. <strong>Manual:</strong> <a href="WerewolfDynamics-Studio-Guide.pdf">WerewolfDynamics-Studio-Guide.pdf</a>.</p>
 </section>
 
 </div>
 
 <footer>
   <div class="wrap">
-    <div>WEREWOLF DYNAMICS &middot; 40 free circuit-solved plugins (v1.0.0-beta)</div>
+    <div>WEREWOLF DYNAMICS &middot; 40 free analog plugins (v1.0.0-beta)</div>
     <div>
       <a href="https://xbombjackx.itch.io/analog-collection">itch.io</a> &middot;
       <a href="demos/">17 A/B Demos</a> &middot;
