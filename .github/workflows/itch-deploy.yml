@@ -129,7 +129,7 @@ jobs:
           esac
           case "$CHANNELS" in
             all|mac-and-linux|mac)
-              push_channel mac '*macOS*.zip'
+              push_channel mac '*[mM][aA][cC][oO][sS]*.zip'
               ;;
           esac
           case "$CHANNELS" in

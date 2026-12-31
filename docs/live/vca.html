@@ -17,9 +17,9 @@ mountLiveDemo({
   title: 'WD VCA',
   wasm: 'wd-vca.wasm',
   defaultStem: 0,
-  blurb: 'Three-detector discrete VCA compressor compiled to WebAssembly: switch between Console Bus glue, RMS leveler, and Thrust Bus sidechain tilt with feed-forward or feedback topology and 2x oversampled discrete op-amp color.',
+  blurb: 'Three-detector discrete VCA compressor compiled to WebAssembly: switch between Console Bus glue, RMS leveler, and Tilt Bus sidechain tilt with feed-forward or feedback topology and 2x oversampled discrete op-amp color.',
   defaults: { [P.power]: 1, [P.model]: 0, [P.cell]: 1, [P.thresh]: -18, [P.ratio]: 4, [P.atk]: 4, [P.rel]: 4, [P.knee]: 1, [P.hpf]: 0, [P.thrust]: 1, [P.oldtype]: 0, [P.makeup]: 0, [P.input]: 0, [P.mix]: 100, [P.output]: 0, [P.cal]: 1, [P.ag]: 1, [P.color]: 1, [P.unit]: 1, [P.denorm]: 1 },
-  modes: { param: P.model, labels: ['Console Bus', 'RMS Glue', 'Thrust Bus'] },
+  modes: { param: P.model, labels: ['Console Bus', 'RMS Glue', 'Tilt Bus'] },
   knobs: [
     { id: P.thresh, name: 'Thresh',  min: -60, max: 0,   def: -18, fmt: v => v.toFixed(1) + ' dB' },
     { id: P.ratio,  name: 'Ratio',   min: 1,   max: 100, def: 4,   fmt: v => v.toFixed(1) + ':1' },
@@ -30,7 +30,7 @@ mountLiveDemo({
   ],
   switches: [
     { param: P.ag, labels: ['MATCH: OFF', 'MATCH: ON'] },
-    { param: P.thrust, values: [0, 1, 2], labels: ['THRUST: NORM', 'THRUST: MED', 'THRUST: LOUD'] },
+    { param: P.thrust, values: [0, 1, 2], labels: ['TILT: NORM', 'TILT: MED', 'TILT: LOUD'] },
     { param: P.hpf, values: [0, 1, 2, 3], labels: ['HPF: OFF', 'HPF: 60 HZ', 'HPF: 100 HZ', 'HPF: 200 HZ'] },
     { param: P.power, label: 'POWER', power: true },
   ],

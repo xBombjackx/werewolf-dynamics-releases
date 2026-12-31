@@ -138,7 +138,7 @@
   <a href="annihilator.html">WD Annihilator</a>
   <a href="damper.html">WD Damper</a>
   <a href="outboard.html">WD Outboard</a>
-  <a href="../player/">17 A/B Demos</a>
+  <a href="../demos/">17 A/B Demos</a>
   <a href="../">Home</a>
 </nav>
 
@@ -276,6 +276,7 @@ class Knob {
       this.set(this.dragV + (this.dragY - e.clientY) / scale * range);
     });
     this.cv.addEventListener('pointerup', () => { this.dragY = undefined; });
+    this.cv.addEventListener('pointercancel', () => { this.dragY = undefined; });
     this.cv.addEventListener('dblclick', () => this.set(this.spec.def));
     this.draw();
   }
@@ -327,28 +328,48 @@ volEl.addEventListener('input', () => {
   if (master) master.gain.setTargetAtTime(volGain(), ctx.currentTime, 0.02);
 });
 
-async function ensureEngine () {
-  if (node) return true;
+let ensureEnginePromise = null;
+
+async function ensureEngine (waitForResume = true) {
   try {
-    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
-    status('fetching engine…');
-    const resp = await fetch('wd-duress.wasm');
-    if (!resp.ok) throw new Error(`Could not load wd-duress.wasm (HTTP ${resp.status})`);
-    wasmBytes = await resp.arrayBuffer();
-    status('compiling…');
-    wasmModule = await WebAssembly.compile(wasmBytes);
-    status('starting worklet…');
-    await ctx.audioWorklet.addModule('wd-worklet.js');
-    node = await makeNode();
-    master = ctx.createGain();
-    master.gain.value = 0;
-    node.connect(master);
-    master.connect(ctx.destination);
-    status('');
-    return true;
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    }
+    const resumeP = (ctx.state === 'suspended') ? ctx.resume() : null;
+    if (!ensureEnginePromise) {
+      ensureEnginePromise = (async () => {
+        if (!node) {
+          status('fetching engine…');
+          const resp = await fetch('wd-duress.wasm');
+          if (!resp.ok) throw new Error(`Could not load wd-duress.wasm (HTTP ${resp.status})`);
+          wasmBytes = await resp.arrayBuffer();
+          status('compiling…');
+          wasmModule = await WebAssembly.compile(wasmBytes);
+          status('starting worklet…');
+          await ctx.audioWorklet.addModule('wd-worklet.js');
+          node = await makeNode();
+          master = ctx.createGain();
+          master.gain.value = 0;
+          node.connect(master);
+          master.connect(ctx.destination);
+          status('');
+        }
+        return true;
+      })().catch(err => {
+        status(`engine failed — ${err.message}`);
+        node = null;
+        ensureEnginePromise = null;
+        return false;
+      });
+    }
+    const ok = await ensureEnginePromise;
+    if (ok && waitForResume && resumeP) await resumeP;
+    if (ok && waitForResume && ctx && ctx.state === 'suspended') await ctx.resume();
+    return ok;
   } catch (err) {
     status(`engine failed — ${err.message}`);
     node = null;
+    ensureEnginePromise = null;
     return false;
   }
 }
@@ -468,8 +489,14 @@ function position () {
 
 async function toggle () {
   if (playing) { pause(); return; }
-  if (!(await ensureEngine())) return;
-  try { await loadStem(activeStem); } catch (err) { status(err.message); return; }
+  if (!(await ensureEngine(true))) return;
+  try {
+    let target = activeStem;
+    do {
+      target = activeStem;
+      await loadStem(target);
+    } while (target !== activeStem);
+  } catch (err) { status(err.message); return; }
   if (ctx.state === 'suspended') await ctx.resume();
   spinUp(startOffset >= (duration || Infinity) ? 0 : startOffset);
   playing = true;
@@ -541,6 +568,7 @@ async function selectStem (i) {
   if (node) node.port.postMessage({ t: 'reset' });
   if (playing) {
     try { await loadStem(i); } catch (err) { status(err.message); return; }
+    if (activeStem !== i || !playing) return;
     startOffset = 0;
     spinUp(0);
   }
@@ -572,7 +600,7 @@ stemsEl.append(fileBtn, fileInput);
 STEMS.forEach(addStemButton);
 
 async function loadUserClip (file) {
-  if (!(await ensureEngine())) return;
+  if (!(await ensureEngine(false))) return;
   status(`decoding ${file.name}…`);
   let decoded;
   try {
@@ -583,6 +611,7 @@ async function loadUserClip (file) {
   }
   const label = (file.name.replace(/\.[^.]+$/, '') || 'your clip').slice(0, 18);
   const i = STEMS.push({ label, buffer: decoded }) - 1;
+  buffers[i] = decoded;
   addStemButton(STEMS[i], i);
   status(`${file.name} · ${decoded.duration.toFixed(1)}s · local only`);
   activeStem = i;

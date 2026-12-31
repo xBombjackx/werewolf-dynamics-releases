@@ -71,10 +71,10 @@ Stop routing every track straight to the Stereo Out. Build eight submix buses in
    - **What `CROWD` does:** A real console bus does not sum channels cleanly in isolation. When kick, snare, bass, and guitars all fire together on a chorus downbeat, the active channels pull against the same group supply rail. `CROWD` scales bus saturation and rail sag with how many channels are actively driving the group.
    - **Automatic channel spread:** **WD Summer Channel** hashes your DAW track name automatically so Channel 1 ("Kick") and Channel 2 ("Snare") get slightly different component tolerances without you touching a knob.
 2. **WD Strip (tracks, with `Console Out` on) + WD Summer (bus):** If you want a complete fixed-latency channel strip (Preamp, Desk EQ, Compressor, Output Clipper, and internal supply rail) in one window, load **WD Strip** on your tracks and engage its rear-panel **`Console Out`** assigned to the matching `Group 1..8`.
-   - **Stagger `Unit 1..8` on neighboring tracks:** On **WD Strip** and standalone modules, flip to the rear panel and set neighboring tracks to different **`Unit`** numbers (for example, Kick = `Unit 1`, Snare = `Unit 2`, Overheads = `Unit 3`, Bass = `Unit 4`, plus a touch of **`Pair Drift`** on stereo tracks). That breaks up sterile digital symmetry across your stereo field.
-3. **WD Rack (`Chassis 1..4`) vs. WD Summer (`Group 1..8`):** Keep the two shared-power systems straight in your head:
+   - **Default L/R match — open up stereo tracks with `Pair Drift` and `Unit 1..8`:** Out of the box (`Unit 1`, `Pair Drift` at `0%`), Left and Right channels are calibrated to match so center elements never pull to one side. Once your balance is set, flip to the rear panel and turn up **`Pair Drift`** on stereo tracks, overheads, keyboards, or buses to differentiate Left and Right component tolerances—or stagger **`Unit 1..8`** across neighboring tracks and dual-mono L/R pairs (for example, Kick = `Unit 1`, Snare = `Unit 2`, Left Guitar = `Unit 3`, Right Guitar = `Unit 5`) so each side runs through a different box and breaks up sterile digital symmetry across your stereo field.
+3. **WD Rack 2.0 (8-Slot In-Process Lunchbox & `External Frame 1..4`) vs. WD Summer (`Group 1..8`):** Keep the two shared-power systems straight in your head:
    - **`Group 1..8` (WD Summer)** is **the mixing console** — channels pushing into a shared summing amplifier and group rail.
-   - **`Chassis 1..4` (WD Rack)** is **the outboard hardware rack** sitting next to the desk — up to eight slots sharing one power supply, copper bus-bar voltage drop (Slot 1 stiffest, Slot 8 softest), and subtle capacitive bleed between adjacent slots. For example, assign your lead vocal and bass outboard chain (**WD Pre**, **WD FET**, **WD Opto**, **WD Tec**) to `Chassis 1` so those specific boxes share a power supply while your console channels sum through `Group 1..8`. See [docs/RACK_GUIDE.md](RACK_GUIDE.md) for full chassis details.
+   - **WD Rack 2.0** is **the 8-slot in-process 500-series lunchbox** sitting next to the desk — load up to eight Werewolf modules serially (`Slot 1 -> Slot 8`) inside one plugin over one shared power supply, copper bus-bar voltage drop (Slot 1 stiffest, Slot 8 softest), adjacent-bay capacitive bleed, `Macro 1–8`, constant-PDC bypass/solo, and `Bus 1` sidechain/MIDI forwarding, 100% Track-Freeze and single-stem bounce safe with zero shared memory. For standalone plugins on separate DAW tracks that should share a chassis across the session, opt into the rear-panel **`External Frame 1..4`** bridge. See [docs/RACK_GUIDE.md](RACK_GUIDE.md) for full chassis details.
 
 ---
 
@@ -143,11 +143,11 @@ Treat these as starting templates, not rigid rules. Set input trim around `0 VU`
 #### Individual Shells
 - **Kick:** **WD Sub** (only if a thin kick needs synthesized low-end weight — short `Decay`, blended lightly) -> **WD Transient** (`+Attack` for click, slight `-Sustain` to dry out room boom) -> **WD Strip** (`American Discrete Op-Amp` pre, `FET` catching `2–3 dB`, `American Proportional-Q Steel EQ` `Post Comp` boosting `50–60 Hz` and `4 kHz` beater click while dipping `300 Hz` cardboard, `Clip` shaving `1.5 dB`, `Console Out -> Group 1`, `Unit 1`) -> **WD Outboard** (`Reference Clean`, **`TX Enable: ON`**, Beacon named `"Kick"`).
 - **Snare:** **WD Damper** (only if a resonant overtone rings too hard) -> **WD Strip** (`American Discrete Op-Amp` pre, `FET` with medium-slow attack so the crack gets past the detector before clamping, `American Proportional-Q Steel EQ` adding `180–220 Hz` body and `5–8 kHz` snare wires, `Clip` catching top stick peaks, `Console Out -> Group 1`, `Unit 2`).
-- **Overheads & Rooms:** **WD Pre** (`Class-A British Console` on overheads for midrange meat; `Dirty British FET Limiter` on room mics for explosive trash) -> **WD Mu** or **WD Duress** on room mics to make the room bloom between snare hits -> **WD Summer Channel** (`Group 1`).
+- **Overheads & Rooms:** **WD Pre** (`Class-A British Console` on overheads for midrange meat; `German Broadcast Pentode` pushed hard on room mics for explosive trash) -> **WD Mu** or **WD Duress** on room mics to make the room bloom between snare hits -> **WD Summer Channel** (`Group 1`).
 
 #### Drum Bus (`Group 1`)
 1. **WD Summer** (`Group 1`, **`WD-A US STEEL`**, moderate `Drive` so shells hit iron together).
-2. **WD VCA** (`Thrust Bus`, `4:1`, `10–30 ms` attack so kick and snare punch through, fast or `Auto` release, **`2–3 dB`** gain reduction).
+2. **WD VCA** (`Tilt Bus`, `4:1`, `10–30 ms` attack so kick and snare punch through, fast or `Auto` release, **`2–3 dB`** gain reduction).
 3. **WD Tec** — gentle `60 Hz` boost-and-attenuate low-end weight + broad `10 kHz` shelf for cymbal air.
 4. **WD Tape** (`15 ips`, `American` formula for rock low-end thump).
 
@@ -194,7 +194,7 @@ Duplicate the bass track into two channels feeding `Group 2`:
 ### E. Lead Vocal (`Group 5`) & Backing Vocals (`Group 6`)
 
 #### Lead Vocal Chain
-1. **WD Damper** — light cleanup of harsh room rings or whistling sibilance (`3–7 kHz`) before compression.
+1. **WD Damper** — light cleanup of harsh room rings or boxy resonance before compression, followed by **WD Snakecharmer** (crossoverless sibilance rider) to ride unvoiced "S" bursts cleanly with `Ess Level` and optional `Soften` without dulling voiced consonants or air.
 2. **WD Pre** — `Class-A British Console` for forward rock/pop authority, or `German Broadcast Pentode` for intimate, silky presence.
 3. **WD FET** — `4:1`, fast release, catching **`2–3 dB`** on loud consonants and belt peaks.
 4. **WD 1B** or **WD Opto** — **`3–4 dB`** of smooth optical leveling so quiet verse lines stay right up front.
@@ -231,11 +231,12 @@ Instead of loading 20 separate reverb inserts, build four stereo Aux tracks at *
 #### 2-Bus Chain (`Group 8`)
 1. **WD Summer** (`Group 8`, **`WD-S BIG CLEAN`** for tight modern clarity or **`WD-N BRIT IRON`** for warm vintage weight; `Bleed Floor 5–15%`).
 2. **WD VCA** (`Console Bus`, `2:1`, `10–30 ms` attack, `Auto` release, internal **`SC HPF 80–100 Hz`** so heavy kick/sub does not pump the cymbals, kissing just **`1–2 dB`** of gain reduction) — **or** **WD T-Bar** when you want velvety vari-mu tube density instead of crisp VCA snap.
-3. **WD MasterQ** — broad `0.5–1.5 dB` tonal tilt, elliptical **`Mono Maker`** below `80–100 Hz` to center sub energy, and optional `Match` curve against a reference track (your solved curve stays intact across DAW stop/start resets and project saves). Add **WD Airframe** (`40 kHz` `Air` band) if you want effortless open sheen.
-4. **WD Span** (optional) — subtle transformer M/S width enhancement when the chorus needs an extra 5–10% reach without phase drift.
-5. **WD Tape** (`30 ips`, `Mastering` or `Swiss` formula, needles kissing `0 VU`; leave in **`ECO`** while mixing and let it auto-switch to 16x **`HQ`** on offline export).
-6. **WD Outboard** (`Nickel / Iron` or `Soft-Clip AD`, shaving just the final `0.5–1.5 dB` of stray peaks ahead of your final brickwall ceiling).
-7. **WD VU** — last slot monitor to confirm average headroom and true peaks.
+3. **WD MasterQ** — broad `0.5–1.5 dB` tonal tilt, elliptical **`Mono Below`** below `80–100 Hz` to center sub energy, and optional `Match` curve against a reference track (your solved curve stays intact across DAW stop/start resets and project saves). Add **WD Airframe** (`40 kHz` `Air` band) if you want effortless open sheen.
+4. **WD Loudness** (optional) — `Full` or `3-Band` at `20–45%` `Effect` with `Nickel` `Iron` and `Open +6 dB` for steady upward density on the 2-Bus or stems ahead of tape and final limiting.
+5. **WD Span** (optional) — subtle transformer M/S width enhancement when the chorus needs an extra 5–10% reach without phase drift.
+6. **WD Tape** (`30 ips`, `Swiss` or `Reference` machine with `GP9` or `456` stock, needles kissing `0 VU`; leave in **`ECO`** while mixing and let it auto-switch to 16x **`HQ`** on offline export).
+7. **WD Outboard** (`Nickel / Iron` or `Soft-Clip AD`, shaving just the final `0.5–1.5 dB` of stray peaks ahead of your final brickwall ceiling).
+8. **WD VU** — last slot monitor to confirm average headroom and true peaks.
 
 #### Bonus 2-Stem Trick (`WD Horse Girl`)
 If you mix into two main stems — **Instruments** and **Vocals** — insert **WD Horse Girl** across the pair. Its coupled two-channel EQ and shared saturation let the backing track and vocal dynamically push and pull against each other so the vocal sits *inside* the mix instead of pasted on top.
@@ -258,8 +259,8 @@ Every DAW handles external sidechains differently. The Werewolf suite gives you 
 2. **WD Berth (`Send Key` `Bus A..H`):**
    - Drop **WD Berth** set to **`Role: Send Key`** on your anchor tracks (`Bus A` = Kick, `Bus B` = Lead Vocal). Passthrough is bit-exact and zero-latency.
    - Drop **WD Berth** set to **`Role: Carve`** on Bass (`Bus A`, `Stereo`, `30–220 Hz`) and Guitars/Keys (`Bus B`, `Mid`, `400 Hz–4 kHz`).
-3. **Standard DAW `Ext SC`:**
-   - Still available on **WD Strip**, **WD Clamp**, **WD FET**, **WD VCA**, and **WD Duress** whenever you want to trigger compression from a muted ghost-kick track or custom DAW bus.
+3. **Standard DAW `Ext SC` (`Bus 1`, self-contained and Track-Freeze safe):**
+   - Available across **WD Opto**, **WD 1B**, **WD Mu**, **WD T-Bar**, **WD FET**, **WD VCA**, **WD Duress**, **WD Strip**, **WD Clamp**, **WD Damper**, **WD Plate**, **WD Snakecharmer**, **WD Horse Girl**, **WD Delta Return**, and **WD Berth** (and forwarded to hosted slots inside **WD Rack 2.0**) whenever you want to key dynamics, ducking, carving, or delta reference directly from a DAW sidechain bus or muted ghost-kick track.
 
 ---
 
@@ -271,9 +272,9 @@ Every DAW handles external sidechains differently. The Werewolf suite gives you 
 | **Loudness-matched chain A/B** | First + last slot of any chain | **WD Delta Send** + **WD Delta Return** | Enable `Match`; flip `Delta` to hear only what changed |
 | **Make soft synths/keys feel analog** | Slot 1 on instrument track | **WD Outboard** -> **WD Pre** | `90s R-2R` or `Nickel / Iron` into `Tube` / `Pentode` |
 | **Remove harsh ring before saturation** | Slot 2 (before comp/drive) | **WD Damper** | Catch whistle/cab nodes lightly before nonlinear stages |
-| **Smooth, loud lead vocal** | Vocal insert slots 3–6 | **WD FET** -> **WD 1B**/**WD Opto** -> **WD 361** | `2–3 dB` fast catch -> `3–4 dB` slow ride -> light `Type A` air |
-| **Punchy, glued drum bus** | `Group 1` bus | **WD Summer** -> **WD VCA** -> **WD Tape** | `WD-A US STEEL`, `Thrust Bus` (`2–3 dB` GR), `15 ips` tape |
+| **Smooth, loud lead vocal** | Vocal insert slots 3–6 | **WD Snakecharmer** -> **WD FET** -> **WD 1B**/**WD Opto** -> **WD 361** | Clean sibilance ride -> `2–3 dB` fast catch -> `3–4 dB` slow ride -> light `Type A` air |
+| **Punchy, glued drum bus** | `Group 1` bus | **WD Summer** -> **WD VCA** -> **WD Tape** | `WD-A US STEEL`, `Tilt Bus` (`2–3 dB` GR), `15 ips` tape |
 | **Kick & bass lock cleanly** | Kick (`Send`) + Bass (`Carve`) | **WD Outboard** (`'WBCN'`) or **WD Berth** | Carve `30–220 Hz` `2–3 dB` on Bass keyed from Kick |
 | **Vocal pocket in huge guitars** | Lead Vox (`Bus B`) + Guitar Bus | **WD Berth** (`Target: Mid`) | Carve `400 Hz–4 kHz` `1.5–2.5 dB` in `Mid` only |
 | **One cohesive room across the mix** | 4 Aux Sends -> `Group 7` | **WD Plate**, **WD Echo**/**WD Brigade**, **WD Spring**, **WD Reel** | 100% wet returns, `Low Cut` + `High Cut` on plate, ducking on |
-| **Analog 2-Bus glue & print** | `Group 8` (Master Bus) | **WD Summer** -> **WD VCA**/**WD T-Bar** -> **WD MasterQ** -> **WD Tape** -> **WD Outboard** | `1–2 dB` bus GR (`SC HPF 80–100 Hz`), `30 ips` (`ECO` live -> `HQ` bounce), `0.5–1.5 dB` final soft-clip |
+| **Analog 2-Bus glue & print** | `Group 8` (Master Bus) | **WD Summer** -> **WD VCA**/**WD T-Bar** -> **WD MasterQ** -> **WD Loudness** -> **WD Tape** -> **WD Outboard** | `1–2 dB` bus GR (`SC HPF 80–100 Hz`), `25–40%` upward density, `30 ips` (`ECO` live -> `HQ` bounce), `0.5–1.5 dB` final soft-clip |

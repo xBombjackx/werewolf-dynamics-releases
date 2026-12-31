@@ -17,26 +17,27 @@ fingerprint, the build fails.
 
 Three kinds of sources, in order of authority:
 
-1. **Manufacturer spec sheets and service manuals.** The Teletronix LA-2A
-   class sheet says less than 0.5% distortion at +10 dBm. The Fairchild 670
-   manual says 20 Hz to 15 kHz within 1 dB and under 1% distortion at 0 to
-   30 dB of limiting. The Pultec EQP-1A manual says 0.15% at +10 dBm with
-   the second harmonic dominant, and its output transformer measures -3 dB
-   at 10 Hz. The UREI 1176 sheet says 20 Hz to 20 kHz within 1 dB, under
-   0.5% distortion with the LN circuit. These are the primary anchors.
+1. **Original spec sheets and service manuals.** The classic tube optical
+   leveler class sheet says less than 0.5% distortion at +10 dBm. The
+   dual-channel vari-mu limiter manual says 20 Hz to 15 kHz within 1 dB and
+   under 1% distortion at 0 to 30 dB of limiting. The passive program
+   equalizer manual says 0.15% at +10 dBm with the second harmonic dominant,
+   and its output transformer measures -3 dB at 10 Hz. The classic FET
+   limiter sheet says 20 Hz to 20 kHz within 1 dB, under 0.5% distortion
+   with the low-noise linearization circuit. These are the primary anchors.
 2. **Published research.** Several cores are built directly from
    peer-reviewed papers: the tape machine from the DAFx magnetic-recording
-   literature (Jiles-Atherton hysteresis, bias recording), the Fairchild
-   from Raffensperger's DAFx-12 circuit analysis, the Pultec network from
-   Barrera, Lizarraga-Seijas and Font (SMC 2024), fitted against
-   measurements of a 2019 reissue. Where a paper publishes a curve, our
-   model is calibrated to reproduce that curve.
-3. **Schematics and bench folklore.** The 1176's ratio network is read
-   directly off the 1973 UREI drawing, resistor by resistor. The FET
-   linearization trick that makes it "low noise" is the exact
-   resistor-divider feedback published in the Siliconix FET application
-   note. Where magazine bench tests of real units exist, they set the
-   plausible range for behavior the sheets don't cover.
+   literature (Jiles-Atherton hysteresis, bias recording), the vari-mu
+   limiter from Raffensperger's DAFx-12 circuit analysis, and the passive
+   program equalizer network from Barrera, Lizarraga-Seijas and Font (SMC
+   2024), fitted against measurements of a 2019 hardware reissue. Where a
+   paper publishes a curve, our model is calibrated to reproduce that curve.
+3. **Schematics and bench folklore.** The FET limiter's ratio network is
+   read directly off the 1973 schematic drawing, resistor by resistor. The
+   FET linearization trick that makes it "low noise" is the exact
+   resistor-divider feedback published in the classic JFET application note.
+   Where magazine bench tests of real units exist, they set the plausible
+   range for behavior the sheets don't cover.
 
 Every module has an anchors document in this folder (TAPE_ANCHORS.md,
 VARIMU_ANCHORS.md, and so on) that lists its sources and the exact numbers
@@ -47,11 +48,12 @@ method, with what each was used for — is [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md).
 
 The modules are physical models, not effect recipes. The compression in
 WD Mu is not a gain curve somebody drew: it is the anode current law of a
-6386 remote-cutoff triode, solved against the real plate load, with the
-sidechain rectifier dragging the grid bias exactly as the 670's circuit
-does. The tape machine records through a hysteresis loop with a real
-ultrasonic bias oscillator. The Pultec filters are the actual passive RLC
-networks solved by nodal analysis, component values from the schematic.
+remote-cutoff vari-mu dual triode, solved against the real plate load, with the
+sidechain rectifier dragging the grid bias exactly as the classic vari-mu
+circuit does. The tape machine records through a hysteresis loop with a real
+ultrasonic bias oscillator. The passive program filters are the actual
+passive RLC networks solved by nodal analysis, component values from the
+schematic.
 
 Why does that matter for accuracy? Because a physical model gets the
 behavior BETWEEN the published data points right for free. A curve fit hits
@@ -65,31 +67,32 @@ value produces confidently wrong physics. So every model faces the bench.
 
 ## The bench
 
-The test suite contains 79 automated test suites. They compile with the
-plugins, run in minutes, and every one must pass before any change ships.
-Among the things they measure, with the published number beside each gate:
+The test suite contains 149 registered CTests across the 40-plugin v1.0.0
+suite. They compile with the plugins, run in minutes, and every one must
+pass before any change ships. Among the things they measure, with the
+published number beside each gate:
 
 - WD Opto's shipped defaults measure 0.485% distortion at the mapped
   +10 dBm point. The class sheet says under 0.5%. The gate fails if a
   change pushes it over.
-- WD Mu measures -0.50 dB at 20 Hz against the 670's published 1 dB window,
-  and its third-harmonic character lands within 1 dB of the paper's
-  measured value at the paper's own test point.
+- WD Mu measures -0.50 dB at 20 Hz against the vari-mu hardware's published
+  1 dB window, and its third-harmonic character lands within 1 dB of the
+  paper's measured value at the paper's own test point.
 - WD Tec's line amps each measure the published "-3 dB at 10 Hz" corner and
   the 0.15% / second-harmonic-dominant profile. Full-scale 50 Hz lands in
   the 1-2% maximum-output class, exactly where the hardware saturates.
-- WD FET holds the 1176's 1 dB window at both band edges, sits at 0.048%
-  where the LN promise says under 0.5%, and its push-pull output stage
-  measurably cancels even harmonics against the class-A stage. That last
-  behavior comes directly from the rev F output-stage topology, verified
-  mathematically.
+- WD FET holds the FET limiter's 1 dB window at both band edges, sits at
+  0.048% where the low-noise spec says under 0.5%, and its push-pull output
+  stage measurably cancels even harmonics against the class-A stage. That
+  last behavior comes directly from the rev F output-stage topology,
+  verified mathematically.
 - WD Tape's head bump sits centered in the published 40-60 Hz region at
   15 ips, moves up an octave when the speed doubles, and its worst in-band
   aliasing product on hot high-frequency program measures -53 dB, gated at
   the frequency where aliasing actually hides.
 - WD Duress passes signal at 1:1 with exactly 0.00 dB of gain reduction,
-  because the Distressor manual says 1:1 does not compress. Its distortion
-  modes sit inside the published 0.02%-20% range at real levels.
+  because the curve-family compressor spec says 1:1 does not compress. Its
+  distortion modes sit inside the published 0.02%-20% range at real levels.
 
 There are hundreds more gates like these: wow and flutter inside rated
 hardware classes, noise floors that scale with tape speed, erase ghosts at
@@ -115,12 +118,12 @@ in FINGERPRINT_AUDIT.md, including what it found. It found real problems:
   the published spec. The transformer's corner frequencies had been placed
   an octave too high. Fixed, and the fix made the published numbers land
   without refitting anything else.
-- The Fairchild model was -5.5 dB at 20 Hz against a sheet that says
+- The vari-mu limiter model was -5.5 dB at 20 Hz against a sheet that says
   within 1 dB. Two filter corners were parked at the spec frequency
   instead of below it. Fixed; the bottom octave is real now.
 - WD Tec's tubes were being fed digital sample values as if they were
-  volts, which ran them 19 dB colder than the hardware. The famous Pultec
-  pass-through glow was unreachable from the front panel. Fixed by
+  volts, which ran them 19 dB colder than the hardware. The classic passive
+  EQ tube pass-through glow was unreachable from the front panel. Fixed by
   declaring the level map: 0 dBFS is 8 volts peak at the module plane.
 - The tape machine's bias oscillator sat at 48 kHz where real electronics
   run above 100 kHz, which put its intermodulation products inside the
@@ -137,7 +140,7 @@ module at build time.
 
 In August 2026 we measured aliasing across all seventeen instrumented
 modules (15 nominal defaults are listed below; WD Annihilator and WD Brigade
-are documented separately in [ALIASING_CENSUS_2026-08-24.md](ALIASING_CENSUS_2026-08-24.md))
+were measured separately)
 because the question kept coming up and the honest answer is a table, not
 a policy. Method: a sine parked just under 12 kHz — chosen because at
 44.1 kHz every distortion product of that tone folds, making it the worst

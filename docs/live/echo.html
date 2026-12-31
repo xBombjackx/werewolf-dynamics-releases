@@ -133,7 +133,7 @@
   <a href="annihilator.html">WD Annihilator</a>
   <a href="damper.html">WD Damper</a>
   <a href="outboard.html">WD Outboard</a>
-  <a href="../player/">17 A/B Demos</a>
+  <a href="../demos/">17 A/B Demos</a>
   <a href="../">Home</a>
 </nav>
 
@@ -272,6 +272,7 @@ class Knob {
       this.set(this.dragV + (this.dragY - e.clientY) / scale * range);
     });
     this.cv.addEventListener('pointerup', () => { this.dragY = undefined; });
+    this.cv.addEventListener('pointercancel', () => { this.dragY = undefined; });
     this.cv.addEventListener('dblclick', () => this.set(this.spec.def));
     this.draw();
   }
@@ -312,6 +313,7 @@ let startTime = 0, offset = 0, loop = true, customName = null;
 function setParam(id, v) {
   state[id] = v;
   if (worklet) worklet.port.postMessage({ t: 'p', id, v });
+  startTick();
 }
 
 function pushAllParams() {
@@ -400,6 +402,8 @@ async function loadWasmBytes() {
   wasmMod = await WebAssembly.compile(wasmBytes);
 }
 
+let ensureAudioPromise = null;
+
 async function ensureAudio() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
@@ -407,37 +411,47 @@ async function ensureAudio() {
     outGain.gain.value = document.getElementById('vol').value / 100;
     outGain.connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') await ctx.resume();
-  if (!worklet) {
-    status('loading wasm engine…');
-    await loadWasmBytes();
-    await ctx.audioWorklet.addModule('wd-worklet.js');
-    try {
-      worklet = new AudioWorkletNode(ctx, 'wd-live', {
-        numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { module: wasmMod },
-      });
-    } catch {
-      worklet = new AudioWorkletNode(ctx, 'wd-live', {
-        numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { bytes: wasmBytes.slice(0) },
-      });
-    }
-    worklet.connect(outGain);
-    worklet.port.onmessage = ({ data: m }) => {
-      if (m.t === 'ready') {
-        pushAllParams();
-        status(customName ? `playing custom clip: ${customName}` : `ready · ${STEMS[activeStem].label} · live at ${ctx.sampleRate} Hz`);
-      } else if (m.t === 'error') {
-        status(`worklet error: ${m.message}`);
-      } else if (m.t === 'meters') {
-        const sat = Math.max(0, Math.min(20, m.gr));
-        document.getElementById('grfill').style.width = `${(sat / 20) * 100}%`;
-        document.getElementById('readout').textContent = `Sat ${sat.toFixed(1)} · ${m.tube.toFixed(1)} ips · Loop ${(m.ag * 100).toFixed(0)}%`;
-        smokeStamp();
+  const resumeP = (ctx.state === 'suspended') ? ctx.resume() : null;
+  if (!ensureAudioPromise) {
+    ensureAudioPromise = (async () => {
+      if (!worklet) {
+        status('loading wasm engine…');
+        await loadWasmBytes();
+        await ctx.audioWorklet.addModule('wd-worklet.js');
+        try {
+          worklet = new AudioWorkletNode(ctx, 'wd-live', {
+            numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+            processorOptions: { module: wasmMod },
+          });
+        } catch {
+          worklet = new AudioWorkletNode(ctx, 'wd-live', {
+            numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+            processorOptions: { bytes: wasmBytes.slice(0) },
+          });
+        }
+        worklet.connect(outGain);
+        worklet.port.onmessage = ({ data: m }) => {
+          if (m.t === 'ready') {
+            pushAllParams();
+            status(customName ? `playing custom clip: ${customName}` : `ready · ${STEMS[activeStem].label} · live at ${ctx.sampleRate} Hz`);
+          } else if (m.t === 'error') {
+            status(`worklet error: ${m.message}`);
+          } else if (m.t === 'meters') {
+            const sat = Math.max(0, Math.min(20, m.gr));
+            document.getElementById('grfill').style.width = `${(sat / 20) * 100}%`;
+            document.getElementById('readout').textContent = `Sat ${sat.toFixed(1)} · ${m.tube.toFixed(1)} ips · Loop ${(m.ag * 100).toFixed(0)}%`;
+            smokeStamp();
+          }
+        };
       }
-    };
+    })().catch(err => {
+      ensureAudioPromise = null;
+      throw err;
+    });
   }
+  await ensureAudioPromise;
+  if (resumeP) await resumeP;
+  if (ctx && ctx.state === 'suspended') await ctx.resume();
 }
 
 async function loadStemBuffer(idx) {
@@ -477,10 +491,11 @@ function startPlayback(fromSec) {
   startTime = ctx.currentTime;
   playing = true;
   srcNode.onended = () => {
-    if (!loop) { playing = false; offset = 0; syncPlayBtn(); smokeStamp(); }
+    if (!loop) { playing = false; offset = 0; syncPlayBtn(); updatePlayhead(); smokeStamp(); }
   };
   srcNode.start(0, offset);
   syncPlayBtn();
+  startTick();
   status(customName ? `custom clip: ${customName} · live @ ${ctx.sampleRate} Hz` : `${STEMS[activeStem].label} · live @ ${ctx.sampleRate} Hz`);
 }
 
@@ -553,7 +568,7 @@ document.getElementById('bar').onclick = e => {
   const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
   const target = frac * curBuf.duration;
   if (playing) startPlayback(target);
-  else offset = target;
+  else { offset = target; updatePlayhead(); }
 };
 
 window.addEventListener('dragover', e => e.preventDefault());
@@ -573,16 +588,24 @@ function fmtTime(s) {
   s = Math.max(0, s);
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 }
-function tick() {
+let rafId = null;
+function updatePlayhead() {
   if (curBuf) {
     const p = curPos(), pct = curBuf.duration > 0 ? (p / curBuf.duration) * 100 : 0;
     document.querySelector('#bar .fill').style.width = `${pct}%`;
     document.querySelector('#bar .head').style.left = `${pct}%`;
     document.querySelector('#bar .time').textContent = fmtTime(p);
   }
-  requestAnimationFrame(tick);
 }
-tick();
+function tick() {
+  rafId = null;
+  updatePlayhead();
+  if (playing) rafId = requestAnimationFrame(tick);
+}
+function startTick() {
+  if (rafId === null) rafId = requestAnimationFrame(tick);
+}
+updatePlayhead();
 
 loadWasmBytes().then(() => status('ready — press play')).catch(e => status(`load error: ${e.message}`));
 if (SMOKE) { smokeStamp(); setTimeout(() => togglePlay(), 50); }

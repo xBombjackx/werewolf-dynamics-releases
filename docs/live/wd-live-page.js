@@ -152,6 +152,7 @@ class Knob {
       this.set(this.dragV + (this.dragY - e.clientY) / scale * range);
     });
     this.cv.addEventListener('pointerup', () => { this.dragY = undefined; });
+    this.cv.addEventListener('pointercancel', () => { this.dragY = undefined; });
     this.cv.addEventListener('dblclick', () => this.set(this.spec.def));
     this.set(spec.def, true);
   }
@@ -203,7 +204,7 @@ export function mountLiveDemo(cfg) {
     <div class="keys">Space = play/pause &middot; drag &amp; drop your own clip anywhere &middot; real circuit engine compiled to WebAssembly, not a recording</div>
     <nav class="nav" aria-label="Live engines">
       ${navLinks}
-      <a href="../player/">17 A/B Demos</a>
+      <a href="../demos/">17 A/B Demos</a>
       <a href="../">Home</a>
     </nav>
     <section class="demo">
@@ -238,6 +239,8 @@ export function mountLiveDemo(cfg) {
   const stemBufs = new Map();
   let activeStem = cfg.defaultStem ?? 0;
   let startTime = 0, offset = 0, loop = true, customName = null;
+  let rafId = null, lastMeterPct = 0, settledFrames = 4;
+  const SETTLE_EPS = 1e-3, SETTLE_FRAMES = 4;
 
   const smokeStamp = () => {
     if (SMOKE) {
@@ -248,6 +251,8 @@ export function mountLiveDemo(cfg) {
   const setParam = (id, v) => {
     state[id] = v;
     if (worklet) worklet.port.postMessage({ t: 'p', id, v });
+    settledFrames = 0;
+    startTick();
   };
   const pushAllParams = () => {
     if (!worklet) return;
@@ -341,6 +346,8 @@ export function mountLiveDemo(cfg) {
     wasmMod = await WebAssembly.compile(wasmBytes);
   }
 
+  let ensureAudioPromise = null;
+
   async function ensureAudio() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
@@ -348,37 +355,53 @@ export function mountLiveDemo(cfg) {
       outGain.gain.value = document.getElementById('vol').value / 100;
       outGain.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') await ctx.resume();
-    if (!worklet) {
-      status('loading wasm engine...');
-      await loadWasmBytes();
-      await ctx.audioWorklet.addModule('wd-worklet.js');
-      try {
-        worklet = new AudioWorkletNode(ctx, 'wd-live', {
-          numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-          processorOptions: { module: wasmMod },
-        });
-      } catch {
-        worklet = new AudioWorkletNode(ctx, 'wd-live', {
-          numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
-          processorOptions: { bytes: wasmBytes.slice(0) },
-        });
-      }
-      worklet.connect(outGain);
-      worklet.port.onmessage = ({ data: m }) => {
-        if (m.t === 'ready') {
-          pushAllParams();
-          status(customName ? `playing custom clip: ${customName}` : `ready · ${STEMS[activeStem].label} · live at ${ctx.sampleRate} Hz`);
-        } else if (m.t === 'error') {
-          status(`worklet error: ${m.message}`);
-        } else if (m.t === 'meters') {
-          const pct = Math.max(0, Math.min(100, cfg.meter.pct(m)));
-          document.getElementById('grfill').style.width = `${pct.toFixed(1)}%`;
-          document.getElementById('readout').textContent = cfg.meter.text(m);
-          smokeStamp();
+    const resumeP = (ctx.state === 'suspended') ? ctx.resume() : null;
+    if (!ensureAudioPromise) {
+      ensureAudioPromise = (async () => {
+        if (!worklet) {
+          status('loading wasm engine...');
+          await loadWasmBytes();
+          await ctx.audioWorklet.addModule('wd-worklet.js');
+          try {
+            worklet = new AudioWorkletNode(ctx, 'wd-live', {
+              numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+              processorOptions: { module: wasmMod },
+            });
+          } catch {
+            worklet = new AudioWorkletNode(ctx, 'wd-live', {
+              numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+              processorOptions: { bytes: wasmBytes.slice(0) },
+            });
+          }
+          worklet.connect(outGain);
+          worklet.port.onmessage = ({ data: m }) => {
+            if (m.t === 'ready') {
+              pushAllParams();
+              status(customName ? `playing custom clip: ${customName}` : `ready · ${STEMS[activeStem].label} · live at ${ctx.sampleRate} Hz`);
+            } else if (m.t === 'error') {
+              status(`worklet error: ${m.message}`);
+            } else if (m.t === 'meters') {
+              const pct = Math.max(0, Math.min(100, cfg.meter.pct(m)));
+              const changed = Math.abs(pct - lastMeterPct) > SETTLE_EPS;
+              lastMeterPct = pct;
+              document.getElementById('grfill').style.width = `${pct.toFixed(1)}%`;
+              document.getElementById('readout').textContent = cfg.meter.text(m);
+              if (changed) {
+                settledFrames = 0;
+                startTick();
+              }
+              smokeStamp();
+            }
+          };
         }
-      };
+      })().catch(err => {
+        ensureAudioPromise = null;
+        throw err;
+      });
     }
+    await ensureAudioPromise;
+    if (resumeP) await resumeP;
+    if (ctx && ctx.state === 'suspended') await ctx.resume();
   }
 
   async function loadStemBuffer(idx) {
@@ -421,6 +444,7 @@ export function mountLiveDemo(cfg) {
     srcNode.onended = () => { if (!loop) { playing = false; offset = 0; syncPlayBtn(); smokeStamp(); } };
     srcNode.start(0, offset);
     syncPlayBtn();
+    startTick();
     status(customName ? `custom clip: ${customName} · live @ ${ctx.sampleRate} Hz` : `${STEMS[activeStem].label} · live @ ${ctx.sampleRate} Hz`);
   }
   async function togglePlay() {
@@ -456,7 +480,7 @@ export function mountLiveDemo(cfg) {
     if (!curBuf) return;
     const r = e.currentTarget.getBoundingClientRect();
     const target = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * curBuf.duration;
-    if (playing) startPlayback(target); else offset = target;
+    if (playing) startPlayback(target); else { offset = target; updatePlayhead(); }
   };
   window.addEventListener('dragover', e => e.preventDefault());
   window.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) loadCustomFile(f); });
@@ -466,16 +490,29 @@ export function mountLiveDemo(cfg) {
     }
   });
   const fmtTime = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
-  function tick() {
+  function updatePlayhead() {
     if (curBuf) {
       const p = curPos(), pct = curBuf.duration > 0 ? (p / curBuf.duration) * 100 : 0;
       document.querySelector('#bar .fill').style.width = `${pct}%`;
       document.querySelector('#bar .head').style.left = `${pct}%`;
       document.querySelector('#bar .time').textContent = fmtTime(p);
     }
-    requestAnimationFrame(tick);
   }
-  tick();
+  function tick() {
+    rafId = null;
+    updatePlayhead();
+    if (playing) {
+      settledFrames = 0;
+      rafId = requestAnimationFrame(tick);
+    } else if (settledFrames < SETTLE_FRAMES) {
+      settledFrames++;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+  function startTick() {
+    if (rafId === null) rafId = requestAnimationFrame(tick);
+  }
+  updatePlayhead();
   loadWasmBytes().then(() => status('ready \u2014 press play')).catch(e => status(`load error: ${e.message}`));
   if (SMOKE) { smokeStamp(); setTimeout(() => togglePlay(), 50); }
 }
